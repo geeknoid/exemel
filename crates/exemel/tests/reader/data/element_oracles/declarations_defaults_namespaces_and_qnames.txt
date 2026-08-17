@@ -1,0 +1,80 @@
+split_name: "" some "" ""
+split_name namespaces: "" some "" ""
+split_name: a some "" a
+split_name namespaces: a some "" a
+split_name: :a some "" :a
+split_name namespaces: :a none
+split_name: a: some "" a:
+split_name namespaces: a: none
+split_name: a:b some "" a:b
+split_name namespaces: a:b some a b
+split_name: a:b:c some "" a:b:c
+split_name namespaces: a:b:c none
+split_name: "a:\u{80}" some "" "a:\u{80}"
+split_name namespaces: "a:\u{80}" none
+split_name: "a:é" some "" "a:é"
+split_name namespaces: "a:é" some a "é"
+split_name: "é:a" some "" "é:a"
+split_name namespaces: "é:a" some "é" a
+resolve_prefix: "" ok urn:u
+resolve_prefix: p ok urn:u
+resolve_prefix: xml ok http://www.w3.org/XML/1998/namespace
+resolve_prefix: xmlns error "well-formedness constraint violated"
+resolve_prefix unbound: missing "undeclared namespace prefix"
+resolve_prefix bound_to_empty: missing "undeclared namespace prefix"
+direct_defaults shape=0: some 1 explicit-none
+direct_defaults shape=1: none explicit-none
+direct_defaults shape=2: none explicit-none
+direct_defaults shape=3: none explicit-none
+direct_defaults shape=4: none explicit-none
+direct_defaults shape=5: some 1 explicit-none
+attlist_defaults direct: "<r/>" start r r empty=true attributes=19 a0 a0 v0 a1 a1 v1 a2 a2 v2 a3 a3 v3 a4 a4 v4 a5 a5 v5 a6 a6 v6 a7 a7 v7 a8 a8 v8 a9 a9 v9 a10 a10 v10 a11 a11 v11 a12 a12 v12 a13 a13 v13 a14 a14 v14 a15 a15 v15 a16 a16 v16 a17 a17 v17 a18 a18 v18 namespaces=0 pos=4 depth=1 root=true open=[r] ns=[] pending_end=true pending=0 preserve=false ids=[] idrefs=[] frames=0
+attlist_defaults tokenized_last: "<r/>" start r r empty=true attributes=19 a0 a0 v0 a1 a1 v1 a2 a2 v2 a3 a3 v3 a4 a4 v4 a5 a5 v5 a6 a6 v6 a7 a7 v7 a8 a8 v8 a9 a9 v9 a10 a10 v10 a11 a11 v11 a12 a12 v12 a13 a13 v13 a14 a14 v14 a15 a15 v15 a16 a16 v16 a17 a17 v17 a18 a18 "x y" namespaces=0 pos=4 depth=1 root=true open=[r] ns=[] pending_end=true pending=0 preserve=false ids=[] idrefs=[] frames=0
+push_attribute: a0 false 0 1
+push_attribute: a1 false 0 2
+push_attribute: a2 false 0 3
+push_attribute: a3 false 0 4
+push_attribute: a4 false 0 5
+push_attribute: a5 false 0 6
+push_attribute: a6 false 0 7
+push_attribute: a7 false 0 8
+push_attribute: a8 false 0 9
+push_attribute: a9 false 0 10
+push_attribute: a10 false 0 11
+push_attribute: a11 false 0 12
+push_attribute: a12 false 0 13
+push_attribute: a13 false 0 14
+push_attribute: a14 false 0 15
+push_attribute: a15 false 0 16
+push_attribute: a16 false 0 17
+push_attribute: a17 true 18 18
+push_attribute: a18 true 19 19
+push_attribute duplicate: a0 error "duplicate attribute" a0
+push_default_attribute: d0 false 0
+push_default_attribute: d1 false 0
+push_default_attribute: d2 false 0
+push_default_attribute: d3 false 0
+push_default_attribute: d4 false 0
+push_default_attribute: d5 false 0
+push_default_attribute: d6 false 0
+push_default_attribute: d7 false 0
+push_default_attribute: d8 false 0
+push_default_attribute: d9 false 0
+push_default_attribute: d10 false 0
+push_default_attribute: d11 false 0
+push_default_attribute: d12 false 0
+push_default_attribute: d13 false 0
+push_default_attribute: d14 false 0
+push_default_attribute: d15 false 0
+push_default_attribute: d16 false 0
+push_default_attribute: d17 true 18
+push_default_attribute: d18 true 19
+write_qname: seed/p:local local
+namespace_declaration: xmlns:p binding xmlns p urn:input
+namespace_declaration: xmlns binding "" xmlns urn:default-input
+namespace_declaration: "default#0:xmlns:r" binding xmlns r urn:default
+namespace_declaration: "default#0:xmlns" binding "" xmlns urn:default
+namespace_declaration: a none
+normalize_tokenized NMTOKENS: " one   two " "one two"
+validate_element_start missing_required: error "well-formedness constraint violated" "required attribute is missing"
+validate_element EMPTY: start_ok end-ok pos=0 depth=0 root=false open=[] ns=[] pending_end=false pending=0 preserve=false ids=[] idrefs=[] frames=0

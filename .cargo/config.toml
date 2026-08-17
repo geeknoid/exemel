@@ -1,0 +1,2 @@
+[alias]
+bench-all = "bench --workspace --all-features"

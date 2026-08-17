@@ -1,0 +1,30 @@
+# Build artifacts
+target/
+
+# Bolero keeps evolving corpora and crash inputs beside each test target.
+**/__fuzz__/
+
+# Backup files
+**/*.rs.bk
+**/*.orig_backup
+
+# Scratch work. Refactors of the very large modules are driven by throwaway Python that dumps
+# intermediate state to the repository root; none of it is part of the build. Committed tooling
+# lives in crates/exemel/scripts/, so keep the root clear of it.
+/*.py
+/*.pkl
+__pycache__/
+
+# Stray rustc/doctest output
+/rust_out
+
+# Conformance corpora working trees: the vendored `crates/exemel_test_corpus/corpus/<suite>/<suite>.tar.zst` archives
+# (Git LFS) are committed; the decompressed `unpacked/` trees are regenerated at test time by the
+# `exemel_test_corpus` crate and must not be committed. Vendored trees are versioned so existing readers
+# retain their paths during refresh; OASIS is fetched into `unpacked/`.
+/crates/exemel_test_corpus/corpus/*/unpacked/
+/crates/exemel_test_corpus/corpus/*/unpacked.staging/
+/crates/exemel_test_corpus/corpus/*/unpacked-*/
+/crates/exemel_test_corpus/corpus/*/.extract.lock
+# Digest cache keyed by the archive's size, mtime, device, and inode; differs in every checkout.
+/crates/exemel_test_corpus/corpus/*/.archive.sha256

@@ -1,0 +1,11 @@
+[package]
+name = "exemel-renamed-dependency-test"
+version = "0.0.0"
+edition = "2024"
+publish = false
+
+[workspace]
+
+[dev-dependencies]
+my_exemel = { package = "exemel", path = "../../../exemel", default-features = false, features = ["std", "readwrite-dom", "readonly-dom"] }
+exemel_derive = { path = "../.." }

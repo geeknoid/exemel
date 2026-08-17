@@ -1,0 +1,756 @@
+[package]
+name = "exemel"
+version.workspace = true
+authors.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+autobenches = false
+documentation = "https://docs.rs/exemel"
+description = "Extremely fast and rich XML library"
+keywords.workspace = true
+categories.workspace = true
+readme = "README.md"
+include = [
+    "build.rs", "src/**", "benches/support/internal/**", "examples/**", "README.md", "LICENSE",
+    "docs/SECURITY.md", "docs/SERIALIZATION.md", "docs/DESIGN.md",
+    "docs/CONFORMANCE.md", "docs/TRACEABILITY.md", "docs/PERF.md",
+    "!**/__pycache__/**", "!**/*.pyc", "!**/*.pyo",
+]
+
+[dependencies]
+bytesbuf = { workspace = true }
+exemel_derive = { workspace = true, optional = true }
+memchr = { workspace = true }
+hashbrown = { workspace = true, optional = true, features = ["raw-entry"] }
+smallvec = { workspace = true, features = ["const_generics"] }
+spin = { workspace = true, features = ["spin_mutex", "once"] }
+encoding_rs = { workspace = true }
+compact_str = { workspace = true }
+itoa = { workspace = true }
+libm = { workspace = true, optional = true }
+ibig = { workspace = true, optional = true }
+unicode-general-category = { workspace = true, optional = true }
+base64 = { workspace = true }
+serde = { workspace = true, optional = true, features = ["derive", "rc"] }
+
+# ahash 0.8 seeds `RandomState` from OS entropy through getrandom when `runtime-rng` is on.
+# getrandom supports only these targets, so ahash and internity exist only here. Keep this list in
+# step with `seeded_target` in `build.rs`, which selects seeded hash tables only where ahash exists.
+[target.'cfg(any(target_os = "linux", target_os = "android", target_os = "windows", target_os = "macos", target_os = "ios", target_os = "freebsd", target_os = "openbsd", target_os = "dragonfly", target_os = "solaris", target_os = "illumos", target_os = "fuchsia", target_os = "redox", target_os = "haiku", target_os = "vxworks", target_os = "emscripten", all(target_os = "wasi", any(target_env = "p1", target_env = "p2"))))'.dependencies]
+ahash = { workspace = true, optional = true, features = ["runtime-rng"] }
+internity = { workspace = true, optional = true }
+
+[target.'cfg(loom)'.dev-dependencies]
+loom = { workspace = true }
+
+[dev-dependencies]
+sha2.workspace = true
+ibig.workspace = true
+ryu = { workspace = true }
+bytesbuf = { workspace = true, features = ["test-util"] }
+libc.workspace = true
+criterion = { workspace = true, features = ["html_reports"] }
+metabench = { workspace = true }
+exemel_derive = { workspace = true }
+exemel_derive_impl = { workspace = true }
+exemel_test_corpus = { workspace = true }
+bolero = { workspace = true }
+libloading = { workspace = true }
+sha1 = { workspace = true }
+hmac = { workspace = true }
+serde = { workspace = true, features = ["derive"] }
+serde_json = { workspace = true }
+proc-macro2 = { workspace = true }
+syn = { workspace = true, features = ["full", "visit"] }
+quick-xml = { workspace = true }
+roxmltree = { workspace = true }
+xmltree = { workspace = true }
+xml-rs = { workspace = true }
+fastxml = { workspace = true }
+xrust = { workspace = true }
+sxd-document = { workspace = true }
+sxd-xpath = { workspace = true }
+oxixml-dtd = { workspace = true }
+
+[features]
+# The default adds standard-library support and XML mapping macros.
+# Document and processing features remain opt-in.
+default = ["std", "derive"]
+
+# `std` enables I/O adapters, bytesbuf pools, seeded hash interning, and runtime SIMD detection.
+std = ["bytesbuf/std", "dep:ahash", "dep:hashbrown", "dep:internity", "memchr/std"]
+
+# Event reading, writing, and serialization are always available.
+dom = ["dep:hashbrown"]
+readwrite-dom = ["dom"]
+xpath = ["dom", "dep:libm"]
+xslt = ["xpath", "readwrite-dom"]
+c14n = ["dom"]
+derive = ["dep:exemel_derive"]
+xsd = ["xpath", "readonly-dom", "dep:ibig", "dep:unicode-general-category"]
+schematron = ["xpath", "readonly-dom"]
+dsig = ["c14n", "xpath", "readwrite-dom"]
+
+# XSLT transforms inside XML signatures (`Transform` algorithm
+# `http://www.w3.org/TR/1999/REC-xslt-19991116`). Deliberately NOT implied by `dsig`: a
+# signature's transform chain is attacker-controlled, so enabling this hands an unauthenticated
+# document the ability to run a stylesheet of its choosing. `exemel::dsig` defers all
+# reference dereferencing and transform execution until *after* the signature itself verifies, so
+# this remains a post-authentication but large, rarely-needed attack surface. Enable it only for
+# signatures that genuinely use XSLT transforms.
+dsig-xslt = ["dsig", "xslt"]
+
+# Self-contained, individually toggleable features on top of the base components.
+catalog = []      # OASIS XML Catalog resolution (exemel::Catalog)
+xinclude = ["dom"]     # caller-driven XInclude 1.1 expansion
+readonly-dom = ["dom"]     # the compact read-only ReadOnlyDocument store
+serde = ["dep:serde"]      # serde::Serialize for positions and validation reports
+# Unsupported measurement helpers for the crate's benchmarks.
+internal-bench = []
+
+# docs.rs documents every supported feature; `internal-bench` is unsupported and stays out.
+[package.metadata.docs.rs]
+features = [
+    "std", "derive", "dom", "readwrite-dom", "readonly-dom", "xpath", "xslt", "c14n", "xsd",
+    "schematron", "dsig", "dsig-xslt", "catalog", "xinclude", "serde",
+]
+rustdoc-args = ["--cfg", "docsrs"]
+
+# `libm` and `spin` are required in `no_std` builds; Cargo features cannot express `not(std)`, so
+# some `std` feature combinations compile them without using them.
+[package.metadata.cargo-udeps.ignore]
+normal = ["libm", "spin"]
+
+[lints]
+workspace = true
+
+[[bench]]
+name = "core_pipeline"
+path = "benches/core/pipeline.rs"
+harness = false
+required-features = ["default", "xsd", "schematron", "dsig-xslt", "readonly-dom", "catalog", "xinclude", "internal-bench"]
+
+[[bench]]
+name = "core_comparisons"
+path = "benches/core/comparisons.rs"
+harness = false
+required-features = ["default", "xsd", "schematron", "dsig-xslt", "readonly-dom", "catalog", "xinclude", "internal-bench"]
+
+[[bench]]
+name = "core_memory"
+path = "benches/core/memory.rs"
+harness = false
+required-features = ["default", "xsd", "schematron", "dsig-xslt", "readonly-dom", "catalog", "xinclude", "internal-bench"]
+
+[[bench]]
+name = "reader_attribute_comparisons"
+path = "benches/reader/attribute_comparisons.rs"
+harness = false
+required-features = ["default", "xsd", "schematron", "dsig-xslt", "readonly-dom", "catalog", "xinclude", "internal-bench"]
+
+
+[[bench]]
+name = "dom_construction"
+path = "benches/dom/construction.rs"
+harness = false
+required-features = ["default", "xsd", "schematron", "dsig-xslt", "readonly-dom", "catalog", "xinclude", "internal-bench"]
+
+[[bench]]
+name = "dom_traversal"
+path = "benches/dom/traversal.rs"
+harness = false
+required-features = ["default", "xsd", "schematron", "dsig-xslt", "readonly-dom", "catalog", "xinclude", "internal-bench"]
+
+[[bench]]
+name = "core_capabilities"
+path = "benches/core/capabilities.rs"
+harness = false
+required-features = ["default", "xsd", "schematron", "dsig-xslt", "readonly-dom", "catalog", "xinclude", "internal-bench"]
+
+
+[[bench]]
+name = "core_adversarial"
+path = "benches/core/adversarial.rs"
+harness = false
+required-features = ["default", "xsd", "schematron", "dsig-xslt", "readonly-dom", "catalog", "xinclude", "internal-bench"]
+
+
+[[bench]]
+name = "core_adversarial_memory"
+path = "benches/core/adversarial_memory.rs"
+harness = false
+required-features = ["default", "xsd", "schematron", "dsig-xslt", "readonly-dom", "catalog", "xinclude", "internal-bench"]
+
+[[bench]]
+name = "core_diagnostics"
+path = "benches/core/diagnostics.rs"
+harness = false
+required-features = ["default", "xsd", "schematron", "dsig-xslt", "readonly-dom", "catalog", "xinclude", "internal-bench"]
+
+[[bench]]
+name = "core_layout"
+path = "benches/core/layout.rs"
+harness = false
+required-features = ["default", "xsd", "schematron", "dsig-xslt", "readonly-dom", "catalog", "xinclude", "internal-bench"]
+
+[[bench]]
+name = "xsd_resident_memory"
+path = "benches/xsd/resident_memory.rs"
+harness = false
+required-features = ["default", "xsd", "schematron", "dsig-xslt", "readonly-dom", "catalog", "xinclude", "internal-bench"]
+
+[[bench]]
+name = "xsd_memory"
+path = "benches/xsd/memory.rs"
+harness = false
+required-features = ["default", "xsd", "schematron", "dsig-xslt", "readonly-dom", "catalog", "xinclude", "internal-bench"]
+
+[[bench]]
+name = "core_performance_memory"
+path = "benches/core/performance_memory.rs"
+harness = false
+required-features = ["default", "xsd", "schematron", "dsig-xslt", "readonly-dom", "catalog", "xinclude", "internal-bench"]
+
+[[bench]]
+name = "core_performance_profile"
+path = "benches/core/performance_profile.rs"
+harness = false
+required-features = ["default", "xsd", "schematron", "dsig-xslt", "readonly-dom", "catalog", "xinclude", "internal-bench"]
+
+[[bench]]
+name = "core_profiling"
+path = "benches/core/profiling.rs"
+harness = false
+required-features = ["default", "xsd", "schematron", "dsig-xslt", "readonly-dom", "catalog", "xinclude", "internal-bench"]
+
+[[bench]]
+name = "core_processor_qualification"
+path = "benches/core/processor_qualification.rs"
+harness = false
+required-features = ["default", "xsd", "schematron", "dsig-xslt", "readonly-dom", "catalog", "xinclude", "internal-bench"]
+
+[[bench]]
+name = "core_processor_memory"
+path = "benches/core/processor_memory.rs"
+harness = false
+required-features = ["default", "xsd", "schematron", "dsig-xslt", "readonly-dom", "catalog", "xinclude", "internal-bench"]
+
+[[bench]]
+name = "xslt_number_picture_memory"
+path = "benches/xslt/number_picture_memory.rs"
+harness = false
+required-features = ["default", "xsd", "schematron", "dsig-xslt", "readonly-dom", "catalog", "xinclude", "internal-bench"]
+
+[[bench]]
+name = "c14n_staging_memory"
+path = "benches/c14n/staging_memory.rs"
+harness = false
+required-features = ["default", "xsd", "schematron", "dsig-xslt", "readonly-dom", "catalog", "xinclude", "internal-bench"]
+
+[[bench]]
+name = "schematron_fragment_memory"
+path = "benches/schematron/fragment_memory.rs"
+harness = false
+required-features = ["default", "xsd", "schematron", "dsig-xslt", "readonly-dom", "catalog", "xinclude", "internal-bench"]
+
+[[bench]]
+name = "xsd_enumeration_memory"
+path = "benches/xsd/enumeration_memory.rs"
+harness = false
+required-features = ["default", "xsd", "schematron", "dsig-xslt", "readonly-dom", "catalog", "xinclude", "internal-bench"]
+
+[[bench]]
+name = "reader_attribute_memory"
+path = "benches/reader/attribute_memory.rs"
+harness = false
+required-features = ["default", "xsd", "schematron", "dsig-xslt", "readonly-dom", "catalog", "xinclude", "internal-bench"]
+
+[[bench]]
+name = "reader_stream_memory"
+path = "benches/reader/stream_memory.rs"
+harness = false
+required-features = ["default", "xsd", "schematron", "dsig-xslt", "readonly-dom", "catalog", "xinclude", "internal-bench"]
+
+[[bench]]
+name = "dom_reference_memory"
+path = "benches/dom/reference_memory.rs"
+harness = false
+required-features = ["default", "xsd", "schematron", "dsig-xslt", "readonly-dom", "catalog", "xinclude", "internal-bench"]
+
+[[bench]]
+name = "core_streaming_memory"
+path = "benches/core/streaming_memory.rs"
+harness = false
+required-features = ["default", "xsd", "schematron", "dsig-xslt", "readonly-dom", "catalog", "xinclude", "internal-bench"]
+
+[[bench]]
+name = "streaming_tail_latency"
+path = "benches/core/streaming_tail_latency.rs"
+harness = false
+required-features = ["std", "c14n", "xsd", "xslt", "schematron", "readwrite-dom", "readonly-dom"]
+
+[[bench]]
+name = "contention"
+path = "benches/core/contention.rs"
+harness = false
+required-features = ["std", "xpath", "xslt", "readwrite-dom", "readonly-dom"]
+
+[[bench]]
+name = "contention_memory"
+path = "benches/core/contention_memory.rs"
+harness = false
+required-features = ["std", "xpath", "xslt", "readwrite-dom", "readonly-dom"]
+
+[[bench]]
+name = "dsig_navigator"
+path = "benches/dsig/navigator.rs"
+harness = false
+required-features = ["default", "xsd", "schematron", "dsig-xslt", "readonly-dom", "catalog", "xinclude", "internal-bench"]
+
+[[bench]]
+name = "dsig_events"
+path = "benches/dsig/events.rs"
+harness = false
+required-features = ["default", "xsd", "schematron", "dsig-xslt", "readonly-dom", "catalog", "xinclude", "internal-bench"]
+
+# The examples name specific façade modules, so each declares the features that re-export them.
+# Without this, `--no-default-features --all-targets` fails to build them.
+[[example]]
+name = "pipeline"
+path = "examples/misc/pipeline.rs"
+required-features = ["c14n", "readwrite-dom", "xpath", "std"]
+
+[[example]]
+name = "transform_and_read"
+path = "examples/misc/transform_and_read.rs"
+required-features = ["readwrite-dom", "xslt", "std"]
+
+[[example]]
+name = "dsig_request_driver"
+path = "examples/dsig/request_driver.rs"
+required-features = ["dsig", "std"]
+
+# Component targets retain independently selectable test, benchmark, and example entry points.
+
+[[test]]
+name = "core"
+path = "tests/core/main.rs"
+
+[[bench]]
+name = "core"
+path = "benches/core/main.rs"
+harness = false
+required-features = ["default", "xsd", "schematron", "dsig-xslt", "readonly-dom", "catalog", "xinclude", "internal-bench"]
+
+[[bench]]
+name = "simd"
+path = "benches/simd/main.rs"
+harness = false
+required-features = ["default", "xsd", "schematron", "dsig-xslt", "readonly-dom", "catalog", "xinclude", "internal-bench"]
+
+[[test]]
+name = "reader"
+path = "tests/reader/main.rs"
+required-features = []
+
+[[test]]
+name = "reader_conformance"
+path = "tests/reader/conformance_main.rs"
+required-features = ["std"]
+
+[[bench]]
+name = "reader"
+path = "benches/reader/main.rs"
+harness = false
+required-features = ["default", "xsd", "schematron", "dsig-xslt", "readonly-dom", "catalog", "xinclude", "internal-bench"]
+
+[[test]]
+name = "writer"
+path = "tests/writer/main.rs"
+required-features = []
+
+[[test]]
+name = "serialization"
+path = "tests/serialization/main.rs"
+required-features = []
+
+[[test]]
+name = "derive_allocations"
+path = "tests/derive/allocations.rs"
+required-features = ["std", "readwrite-dom", "derive"]
+
+[[test]]
+name = "derive"
+path = "tests/derive/main.rs"
+required-features = ["std", "readwrite-dom", "derive"]
+
+[[bench]]
+name = "serialization"
+path = "benches/serialization/main.rs"
+harness = false
+required-features = ["default", "xsd", "schematron", "dsig-xslt", "readonly-dom", "catalog", "xinclude", "internal-bench"]
+
+[[bench]]
+name = "serialization_memory"
+path = "benches/serialization/memory.rs"
+harness = false
+required-features = ["std", "readwrite-dom", "derive"]
+
+[[bench]]
+name = "writer"
+path = "benches/writer/main.rs"
+harness = false
+required-features = ["default", "xsd", "schematron", "dsig-xslt", "readonly-dom", "catalog", "xinclude", "internal-bench"]
+
+[[test]]
+name = "dom"
+path = "tests/dom/main.rs"
+required-features = ["readwrite-dom"]
+
+[[bench]]
+name = "dom"
+path = "benches/dom/main.rs"
+harness = false
+required-features = ["default", "xsd", "schematron", "dsig-xslt", "readonly-dom", "catalog", "xinclude", "internal-bench"]
+
+[[test]]
+name = "xpath"
+path = "tests/xpath/main.rs"
+required-features = ["xpath", "readwrite-dom"]
+
+[[test]]
+name = "xpath_conformance"
+path = "tests/xpath/conformance_main.rs"
+required-features = ["xpath", "readwrite-dom"]
+
+[[test]]
+name = "xpath_stress"
+path = "tests/xpath/stress_main.rs"
+required-features = ["xpath", "readwrite-dom"]
+
+[[bench]]
+name = "xpath"
+path = "benches/xpath/main.rs"
+harness = false
+required-features = ["default", "xsd", "schematron", "dsig-xslt", "readonly-dom", "catalog", "xinclude", "internal-bench"]
+
+[[test]]
+name = "xslt"
+path = "tests/xslt/main.rs"
+required-features = ["xslt"]
+
+[[test]]
+name = "xslt_conformance"
+path = "tests/xslt/conformance_main.rs"
+required-features = ["xslt", "c14n", "std"]
+
+[[test]]
+name = "xslt_stress"
+path = "tests/xslt/stress_main.rs"
+required-features = ["xslt"]
+
+[[bench]]
+name = "xslt_pull_profile"
+path = "benches/xslt/pulls.rs"
+harness = false
+required-features = ["std", "readwrite-dom", "xpath", "xslt"]
+
+[[bench]]
+name = "xslt"
+path = "benches/xslt/main.rs"
+harness = false
+required-features = ["default", "xsd", "schematron", "dsig-xslt", "readonly-dom", "catalog", "xinclude", "internal-bench"]
+
+[[test]]
+name = "schematron"
+path = "tests/schematron/main.rs"
+required-features = ["schematron"]
+
+[[test]]
+name = "schematron_conformance"
+path = "tests/schematron/conformance_main.rs"
+required-features = ["schematron"]
+
+[[bench]]
+name = "schematron"
+path = "benches/schematron/main.rs"
+harness = false
+required-features = ["default", "xsd", "schematron", "dsig-xslt", "readonly-dom", "catalog", "xinclude", "internal-bench"]
+
+[[bench]]
+name = "schematron_backend"
+path = "benches/schematron/backend.rs"
+harness = false
+required-features = ["schematron", "readwrite-dom"]
+
+[[bench]]
+name = "schematron_backend_memory"
+path = "benches/schematron/backend_memory.rs"
+harness = false
+required-features = ["schematron", "readwrite-dom"]
+
+[[bench]]
+name = "schematron_memory"
+path = "benches/schematron/memory.rs"
+harness = false
+required-features = ["default", "xsd", "schematron", "dsig-xslt", "readonly-dom", "catalog", "xinclude", "internal-bench"]
+
+[[test]]
+name = "c14n"
+path = "tests/c14n/main.rs"
+required-features = ["c14n", "readwrite-dom"]
+
+[[test]]
+name = "c14n_conformance"
+path = "tests/c14n/conformance_main.rs"
+required-features = ["c14n", "readwrite-dom", "xpath"]
+
+[[bench]]
+name = "c14n"
+path = "benches/c14n/main.rs"
+harness = false
+required-features = ["default", "xsd", "schematron", "dsig-xslt", "readonly-dom", "catalog", "xinclude", "internal-bench"]
+
+[[bench]]
+name = "c14n_memory"
+path = "benches/c14n/memory.rs"
+harness = false
+required-features = ["default", "xsd", "schematron", "dsig-xslt", "readonly-dom", "catalog", "xinclude", "internal-bench"]
+
+[[bench]]
+name = "c14n_dimensions"
+path = "benches/c14n/dimensions.rs"
+harness = false
+required-features = ["default", "xsd", "schematron", "dsig-xslt", "readonly-dom", "catalog", "xinclude", "internal-bench"]
+
+[[test]]
+name = "dsig"
+path = "tests/dsig/main.rs"
+required-features = ["dsig"]
+
+[[test]]
+name = "dsig_conformance"
+path = "tests/dsig/conformance_main.rs"
+required-features = ["dsig"]
+
+[[bench]]
+name = "dsig"
+path = "benches/dsig/main.rs"
+harness = false
+required-features = ["default", "xsd", "schematron", "dsig-xslt", "readonly-dom", "catalog", "xinclude", "internal-bench"]
+
+[[test]]
+name = "xsd"
+path = "tests/xsd/main.rs"
+required-features = ["xsd"]
+
+[[test]]
+name = "xsd_generate"
+path = "tests/xsd/generate_main.rs"
+required-features = ["std", "xsd"]
+
+[[test]]
+name = "xsd_conformance"
+path = "tests/xsd/conformance_main.rs"
+required-features = ["xsd"]
+
+[[test]]
+name = "xsd_stress"
+path = "tests/xsd/stress_main.rs"
+required-features = ["xsd"]
+
+[[test]]
+name = "xsd_allocations"
+path = "tests/xsd/allocations.rs"
+required-features = ["std", "xsd"]
+
+[[bench]]
+name = "xsd"
+path = "benches/xsd/main.rs"
+harness = false
+required-features = ["default", "xsd", "schematron", "dsig-xslt", "readonly-dom", "catalog", "xinclude", "internal-bench"]
+
+[[example]]
+name = "c14n_canon"
+path = "examples/c14n/canon.rs"
+required-features = ["c14n", "std", "readwrite-dom"]
+
+[[example]]
+name = "c14n_modes"
+path = "examples/c14n/modes.rs"
+required-features = ["c14n", "std", "readwrite-dom"]
+
+[[example]]
+name = "core_event_names"
+path = "examples/core/event_names.rs"
+required-features = []
+
+[[example]]
+name = "core_names"
+path = "examples/core/names.rs"
+
+[[example]]
+name = "dom_build"
+path = "examples/dom/build.rs"
+required-features = ["readwrite-dom"]
+
+[[example]]
+name = "dom_catalog"
+path = "examples/dom/catalog.rs"
+required-features = ["readwrite-dom", "catalog"]
+
+[[example]]
+name = "dom_fluent_query"
+path = "examples/dom/fluent_query.rs"
+required-features = ["readwrite-dom"]
+
+[[example]]
+name = "dom_functional"
+path = "examples/dom/functional.rs"
+required-features = ["readwrite-dom"]
+
+[[example]]
+name = "dom_lookup_and_mutate"
+path = "examples/dom/lookup_and_mutate.rs"
+required-features = ["readwrite-dom"]
+
+[[example]]
+name = "dom_xinclude_and_recover"
+path = "examples/dom/xinclude_and_recover.rs"
+required-features = ["readwrite-dom", "xinclude"]
+
+[[example]]
+name = "reader_events"
+path = "examples/reader/events.rs"
+required-features = []
+
+[[example]]
+name = "reader_hardened"
+path = "examples/reader/hardened.rs"
+required-features = []
+
+[[example]]
+name = "reader_namespaces"
+path = "examples/reader/namespaces.rs"
+required-features = []
+
+[[example]]
+name = "reader_raw_namespaces"
+path = "examples/reader/raw_namespaces.rs"
+required-features = []
+
+[[example]]
+name = "reader_raw_tokenize"
+path = "examples/reader/raw_tokenize.rs"
+required-features = []
+
+[[example]]
+name = "schematron_validate"
+path = "examples/schematron/validate.rs"
+required-features = ["schematron"]
+
+[[example]]
+name = "serialization_derive"
+path = "examples/serialization/derive.rs"
+required-features = ["readwrite-dom", "derive"]
+
+[[example]]
+name = "serialization_namespaced"
+path = "examples/serialization/namespaced.rs"
+required-features = ["readwrite-dom", "derive"]
+
+[[example]]
+name = "writer_attributes"
+path = "examples/writer/attributes.rs"
+required-features = ["std"]
+
+[[example]]
+name = "writer_pretty"
+path = "examples/writer/pretty.rs"
+required-features = ["std"]
+
+[[example]]
+name = "writer_write"
+path = "examples/writer/write.rs"
+required-features = ["std"]
+
+[[example]]
+name = "xpath_functions"
+path = "examples/xpath/functions.rs"
+required-features = ["xpath", "readwrite-dom"]
+
+[[example]]
+name = "xpath_query"
+path = "examples/xpath/query.rs"
+required-features = ["xpath", "readwrite-dom"]
+
+[[example]]
+name = "xpath_variables"
+path = "examples/xpath/variables.rs"
+required-features = ["xpath", "readwrite-dom"]
+
+[[example]]
+name = "xsd_generate"
+path = "examples/xsd/generate.rs"
+required-features = ["xsd"]
+
+[[example]]
+name = "xsd_generate_file"
+path = "examples/xsd/generate_file.rs"
+required-features = ["std", "xsd"]
+
+[[example]]
+name = "xsd_validate"
+path = "examples/xsd/validate.rs"
+required-features = ["xsd"]
+
+[[example]]
+name = "xslt_for_each"
+path = "examples/xslt/for_each.rs"
+required-features = ["xslt", "std"]
+
+[[example]]
+name = "xslt_keys_and_sort"
+path = "examples/xslt/keys_and_sort.rs"
+required-features = ["xslt", "std"]
+
+[[example]]
+name = "xslt_transform"
+path = "examples/xslt/transform.rs"
+required-features = ["xslt", "std"]
+
+[[example]]
+name = "reader_byte_chunks"
+path = "examples/reader/byte_chunks.rs"
+required-features = []
+
+[[example]]
+name = "dom_byte_chunks"
+path = "examples/dom/byte_chunks.rs"
+required-features = ["readwrite-dom"]
+
+[[example]]
+name = "dom_read_only"
+path = "examples/dom/read_only.rs"
+required-features = ["readonly-dom", "xpath"]
+
+[[example]]
+name = "serialization_borrowed"
+path = "examples/serialization/borrowed.rs"
+required-features = ["derive"]
+
+[[example]]
+name = "xsd_infer"
+path = "examples/xsd/infer.rs"
+required-features = ["xsd"]
+
+[[example]]
+name = "reader_xml11"
+path = "examples/reader/xml11.rs"
+
+[[example]]
+name = "writer_encoded"
+path = "examples/writer/encoded.rs"
+required-features = ["readwrite-dom", "std"]

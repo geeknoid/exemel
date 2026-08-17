@@ -1,0 +1,32 @@
+fn register(criterion: &mut Criterion) {
+    let mut group = criterion.benchmark_group(SCHEMATRON_GROUP);
+    register_representative_mutable(&mut group);
+    register_representative_readonly(&mut group);
+    register_svrl_rendering(&mut group);
+    register_case_stream_bytes(&mut group);
+    register_case_stream_events(&mut group);
+    register_case_bench_validate(&mut group);
+    register_case_bench_validate_owned(&mut group);
+    register_case_bench_validate_document_reference(&mut group);
+    register_case_bench_validate_fragment_source_borrowed(&mut group);
+    register_case_bench_validate_fragment_count(&mut group);
+    register_case_bench_validate_namespace_count(&mut group);
+    register_case_bench_compile(&mut group);
+    register_case_bench_compile_abstract(&mut group);
+    register_case_bench_validate_abstract(&mut group);
+    register_case_bench_compile_scale(&mut group);
+    register_case_bench_validate_phase(&mut group);
+    register_case_bench_validate_diagnostics(&mut group);
+    register_case_bench_validate_lets(&mut group);
+    register_case_bench_validate_rule_let_inherited(&mut group);
+    register_case_bench_validate_rule_let_inherited_allocations(&mut group);
+    register_case_bench_validate_rules_per_pattern(&mut group);
+    register_case_bench_validate_pattern_count(&mut group);
+    register_case_bench_validate_pattern_count_read_only(&mut group);
+    register_case_bench_validate_unshared_rules(&mut group);
+    register_case_bench_validate_scale(&mut group);
+    register_case_bench_validate_scale_read_only(&mut group);
+    register_case_bench_fanout(&mut group);
+    group.finish();
+    register_locations(criterion);
+}

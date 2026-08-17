@@ -1,0 +1,91 @@
+validate_attribute: CDATA "" ok pos=0 depth=0 root=false open=[] ns=[] pending_end=false pending=0 preserve=false ids=[] idrefs=[] frames=0
+validate_attribute: ID id ok pos=0 depth=0 root=false open=[] ns=[] pending_end=false pending=0 preserve=false ids=[id] idrefs=[] frames=0
+validate_attribute: ID p:id ok pos=0 depth=0 root=false open=[] ns=[] pending_end=false pending=0 preserve=false ids=[p:id] idrefs=[] frames=0
+validate_attribute: ID 1bad error "well-formedness constraint violated" "ID value is not a valid name" pos=0 depth=0 root=false open=[] ns=[] pending_end=false pending=0 preserve=false ids=[] idrefs=[] frames=0
+validate_attribute: IDREF ref ok pos=0 depth=0 root=false open=[] ns=[] pending_end=false pending=0 preserve=false ids=[] idrefs=[ref] frames=0
+validate_attribute: IDREF p:ref ok pos=0 depth=0 root=false open=[] ns=[] pending_end=false pending=0 preserve=false ids=[] idrefs=[p:ref] frames=0
+validate_attribute: IDREFS "" error "well-formedness constraint violated" "IDREFS value is empty" pos=0 depth=0 root=false open=[] ns=[] pending_end=false pending=0 preserve=false ids=[] idrefs=[] frames=0
+validate_attribute: IDREFS "a b" ok pos=0 depth=0 root=false open=[] ns=[] pending_end=false pending=0 preserve=false ids=[] idrefs=[a,b] frames=0
+validate_attribute: IDREFS "a  1bad" error "well-formedness constraint violated" "IDREFS value is not a valid name" pos=0 depth=0 root=false open=[] ns=[] pending_end=false pending=0 preserve=false ids=[] idrefs=[a] frames=0
+validate_attribute: ENTITY u ok pos=0 depth=0 root=false open=[] ns=[] pending_end=false pending=0 preserve=false ids=[] idrefs=[] frames=0
+validate_attribute: ENTITY missing error "well-formedness constraint violated" "ENTITY attribute references an undeclared unparsed entity" pos=0 depth=0 root=false open=[] ns=[] pending_end=false pending=0 preserve=false ids=[] idrefs=[] frames=0
+validate_attribute: ENTITIES "" error "well-formedness constraint violated" "ENTITIES value is empty" pos=0 depth=0 root=false open=[] ns=[] pending_end=false pending=0 preserve=false ids=[] idrefs=[] frames=0
+validate_attribute: ENTITIES "u v" ok pos=0 depth=0 root=false open=[] ns=[] pending_end=false pending=0 preserve=false ids=[] idrefs=[] frames=0
+validate_attribute: ENTITIES "u missing" error "well-formedness constraint violated" "ENTITIES attribute references an undeclared unparsed entity" pos=0 depth=0 root=false open=[] ns=[] pending_end=false pending=0 preserve=false ids=[] idrefs=[] frames=0
+validate_attribute: NMTOKEN "" error "well-formedness constraint violated" "NMTOKEN attribute value is not a valid name token" pos=0 depth=0 root=false open=[] ns=[] pending_end=false pending=0 preserve=false ids=[] idrefs=[] frames=0
+validate_attribute: NMTOKEN " good " ok pos=0 depth=0 root=false open=[] ns=[] pending_end=false pending=0 preserve=false ids=[] idrefs=[] frames=0
+validate_attribute: NMTOKEN a:b ok pos=0 depth=0 root=false open=[] ns=[] pending_end=false pending=0 preserve=false ids=[] idrefs=[] frames=0
+validate_attribute: NMTOKEN "bad?" error "well-formedness constraint violated" "NMTOKEN attribute value is not a valid name token" pos=0 depth=0 root=false open=[] ns=[] pending_end=false pending=0 preserve=false ids=[] idrefs=[] frames=0
+validate_attribute: NMTOKENS "" error "well-formedness constraint violated" "NMTOKENS attribute value is empty" pos=0 depth=0 root=false open=[] ns=[] pending_end=false pending=0 preserve=false ids=[] idrefs=[] frames=0
+validate_attribute: NMTOKENS "a b:c" ok pos=0 depth=0 root=false open=[] ns=[] pending_end=false pending=0 preserve=false ids=[] idrefs=[] frames=0
+validate_attribute: NMTOKENS "a\tb" error "well-formedness constraint violated" "NMTOKENS attribute value is not a valid name token" pos=0 depth=0 root=false open=[] ns=[] pending_end=false pending=0 preserve=false ids=[] idrefs=[] frames=0
+validate_attribute: "(red|green)" red ok pos=0 depth=0 root=false open=[] ns=[] pending_end=false pending=0 preserve=false ids=[] idrefs=[] frames=0
+validate_attribute: "(red|green)" blue error "well-formedness constraint violated" "attribute value is not an allowed enumeration token" pos=0 depth=0 root=false open=[] ns=[] pending_end=false pending=0 preserve=false ids=[] idrefs=[] frames=0
+validate_attribute: "NOTATION (gif | jpg)" jpg ok pos=0 depth=0 root=false open=[] ns=[] pending_end=false pending=0 preserve=false ids=[] idrefs=[] frames=0
+validate_attribute: "NOTATION (gif | jpg)" png error "well-formedness constraint violated" "attribute value is not an allowed enumeration token" pos=0 depth=0 root=false open=[] ns=[] pending_end=false pending=0 preserve=false ids=[] idrefs=[] frames=0
+validate_attribute namespaces: CDATA "" ok pos=0 depth=0 root=false open=[] ns=[] pending_end=false pending=0 preserve=false ids=[] idrefs=[] frames=0
+validate_attribute namespaces: ID id ok pos=0 depth=0 root=false open=[] ns=[] pending_end=false pending=0 preserve=false ids=[id] idrefs=[] frames=0
+validate_attribute namespaces: ID p:id error "well-formedness constraint violated" "ID value is not a valid name" pos=0 depth=0 root=false open=[] ns=[] pending_end=false pending=0 preserve=false ids=[] idrefs=[] frames=0
+validate_attribute namespaces: ID 1bad error "well-formedness constraint violated" "ID value is not a valid name" pos=0 depth=0 root=false open=[] ns=[] pending_end=false pending=0 preserve=false ids=[] idrefs=[] frames=0
+validate_attribute namespaces: IDREF ref ok pos=0 depth=0 root=false open=[] ns=[] pending_end=false pending=0 preserve=false ids=[] idrefs=[ref] frames=0
+validate_attribute namespaces: IDREF p:ref error "well-formedness constraint violated" "IDREF value is not a valid name" pos=0 depth=0 root=false open=[] ns=[] pending_end=false pending=0 preserve=false ids=[] idrefs=[] frames=0
+validate_attribute namespaces: IDREFS "" error "well-formedness constraint violated" "IDREFS value is empty" pos=0 depth=0 root=false open=[] ns=[] pending_end=false pending=0 preserve=false ids=[] idrefs=[] frames=0
+validate_attribute namespaces: IDREFS "a b" ok pos=0 depth=0 root=false open=[] ns=[] pending_end=false pending=0 preserve=false ids=[] idrefs=[a,b] frames=0
+validate_attribute namespaces: IDREFS "a  1bad" error "well-formedness constraint violated" "IDREFS value is not a valid name" pos=0 depth=0 root=false open=[] ns=[] pending_end=false pending=0 preserve=false ids=[] idrefs=[a] frames=0
+validate_attribute namespaces: ENTITY u ok pos=0 depth=0 root=false open=[] ns=[] pending_end=false pending=0 preserve=false ids=[] idrefs=[] frames=0
+validate_attribute namespaces: ENTITY missing error "well-formedness constraint violated" "ENTITY attribute references an undeclared unparsed entity" pos=0 depth=0 root=false open=[] ns=[] pending_end=false pending=0 preserve=false ids=[] idrefs=[] frames=0
+validate_attribute namespaces: ENTITIES "" error "well-formedness constraint violated" "ENTITIES value is empty" pos=0 depth=0 root=false open=[] ns=[] pending_end=false pending=0 preserve=false ids=[] idrefs=[] frames=0
+validate_attribute namespaces: ENTITIES "u v" ok pos=0 depth=0 root=false open=[] ns=[] pending_end=false pending=0 preserve=false ids=[] idrefs=[] frames=0
+validate_attribute namespaces: ENTITIES "u missing" error "well-formedness constraint violated" "ENTITIES attribute references an undeclared unparsed entity" pos=0 depth=0 root=false open=[] ns=[] pending_end=false pending=0 preserve=false ids=[] idrefs=[] frames=0
+validate_attribute namespaces: NMTOKEN "" error "well-formedness constraint violated" "NMTOKEN attribute value is not a valid name token" pos=0 depth=0 root=false open=[] ns=[] pending_end=false pending=0 preserve=false ids=[] idrefs=[] frames=0
+validate_attribute namespaces: NMTOKEN " good " ok pos=0 depth=0 root=false open=[] ns=[] pending_end=false pending=0 preserve=false ids=[] idrefs=[] frames=0
+validate_attribute namespaces: NMTOKEN a:b ok pos=0 depth=0 root=false open=[] ns=[] pending_end=false pending=0 preserve=false ids=[] idrefs=[] frames=0
+validate_attribute namespaces: NMTOKEN "bad?" error "well-formedness constraint violated" "NMTOKEN attribute value is not a valid name token" pos=0 depth=0 root=false open=[] ns=[] pending_end=false pending=0 preserve=false ids=[] idrefs=[] frames=0
+validate_attribute namespaces: NMTOKENS "" error "well-formedness constraint violated" "NMTOKENS attribute value is empty" pos=0 depth=0 root=false open=[] ns=[] pending_end=false pending=0 preserve=false ids=[] idrefs=[] frames=0
+validate_attribute namespaces: NMTOKENS "a b:c" ok pos=0 depth=0 root=false open=[] ns=[] pending_end=false pending=0 preserve=false ids=[] idrefs=[] frames=0
+validate_attribute namespaces: NMTOKENS "a\tb" error "well-formedness constraint violated" "NMTOKENS attribute value is not a valid name token" pos=0 depth=0 root=false open=[] ns=[] pending_end=false pending=0 preserve=false ids=[] idrefs=[] frames=0
+validate_attribute namespaces: "(red|green)" red ok pos=0 depth=0 root=false open=[] ns=[] pending_end=false pending=0 preserve=false ids=[] idrefs=[] frames=0
+validate_attribute namespaces: "(red|green)" blue error "well-formedness constraint violated" "attribute value is not an allowed enumeration token" pos=0 depth=0 root=false open=[] ns=[] pending_end=false pending=0 preserve=false ids=[] idrefs=[] frames=0
+validate_attribute namespaces: "NOTATION (gif | jpg)" jpg ok pos=0 depth=0 root=false open=[] ns=[] pending_end=false pending=0 preserve=false ids=[] idrefs=[] frames=0
+validate_attribute namespaces: "NOTATION (gif | jpg)" png error "well-formedness constraint violated" "attribute value is not an allowed enumeration token" pos=0 depth=0 root=false open=[] ns=[] pending_end=false pending=0 preserve=false ids=[] idrefs=[] frames=0
+validate_attribute repeated_id: duplicate id-ok
+validate_attribute repeated_id: duplicate error "well-formedness constraint violated" "duplicate ID value"
+insert_declared_id: id0 true pos=0 depth=0 root=false open=[] ns=[] pending_end=false pending=0 preserve=false ids=[id0] idrefs=[] frames=0
+insert_declared_id: id1 true pos=0 depth=0 root=false open=[] ns=[] pending_end=false pending=0 preserve=false ids=[id0,id1] idrefs=[] frames=0
+insert_declared_id: id2 true pos=0 depth=0 root=false open=[] ns=[] pending_end=false pending=0 preserve=false ids=[id0,id1,id2] idrefs=[] frames=0
+insert_declared_id: id3 true pos=0 depth=0 root=false open=[] ns=[] pending_end=false pending=0 preserve=false ids=[id0,id1,id2,id3] idrefs=[] frames=0
+insert_declared_id: id4 true pos=0 depth=0 root=false open=[] ns=[] pending_end=false pending=0 preserve=false ids=[id0,id1,id2,id3,id4] idrefs=[] frames=0
+insert_declared_id: id5 true pos=0 depth=0 root=false open=[] ns=[] pending_end=false pending=0 preserve=false ids=[id0,id1,id2,id3,id4,id5] idrefs=[] frames=0
+insert_declared_id: id6 true pos=0 depth=0 root=false open=[] ns=[] pending_end=false pending=0 preserve=false ids=[id0,id1,id2,id3,id4,id5,id6] idrefs=[] frames=0
+insert_declared_id: id7 true pos=0 depth=0 root=false open=[] ns=[] pending_end=false pending=0 preserve=false ids=[id0,id1,id2,id3,id4,id5,id6,id7] idrefs=[] frames=0
+insert_declared_id: id8 true pos=0 depth=0 root=false open=[] ns=[] pending_end=false pending=0 preserve=false ids=[id0,id1,id2,id3,id4,id5,id6,id7,id8] idrefs=[] frames=0
+insert_declared_id: id9 true pos=0 depth=0 root=false open=[] ns=[] pending_end=false pending=0 preserve=false ids=[id0,id1,id2,id3,id4,id5,id6,id7,id8,id9] idrefs=[] frames=0
+insert_declared_id: id10 true pos=0 depth=0 root=false open=[] ns=[] pending_end=false pending=0 preserve=false ids=[id0,id1,id2,id3,id4,id5,id6,id7,id8,id9,id10] idrefs=[] frames=0
+insert_declared_id: id11 true pos=0 depth=0 root=false open=[] ns=[] pending_end=false pending=0 preserve=false ids=[id0,id1,id2,id3,id4,id5,id6,id7,id8,id9,id10,id11] idrefs=[] frames=0
+insert_declared_id: id12 true pos=0 depth=0 root=false open=[] ns=[] pending_end=false pending=0 preserve=false ids=[id0,id1,id2,id3,id4,id5,id6,id7,id8,id9,id10,id11,id12] idrefs=[] frames=0
+insert_declared_id: id13 true pos=0 depth=0 root=false open=[] ns=[] pending_end=false pending=0 preserve=false ids=[id0,id1,id2,id3,id4,id5,id6,id7,id8,id9,id10,id11,id12,id13] idrefs=[] frames=0
+insert_declared_id: id14 true pos=0 depth=0 root=false open=[] ns=[] pending_end=false pending=0 preserve=false ids=[id0,id1,id2,id3,id4,id5,id6,id7,id8,id9,id10,id11,id12,id13,id14] idrefs=[] frames=0
+insert_declared_id: id15 true pos=0 depth=0 root=false open=[] ns=[] pending_end=false pending=0 preserve=false ids=[id0,id1,id2,id3,id4,id5,id6,id7,id8,id9,id10,id11,id12,id13,id14,id15] idrefs=[] frames=0
+insert_declared_id: id16 true pos=0 depth=0 root=false open=[] ns=[] pending_end=false pending=0 preserve=false ids=[id0,id1,id2,id3,id4,id5,id6,id7,id8,id9,id10,id11,id12,id13,id14,id15,id16] idrefs=[] frames=0
+insert_declared_id: id17 true pos=0 depth=0 root=false open=[] ns=[] pending_end=false pending=0 preserve=false ids=[id0,id1,id2,id3,id4,id5,id6,id7,id8,id9,id10,id11,id12,id13,id14,id15,id16,id17] idrefs=[] frames=0
+insert_declared_id: id18 true pos=0 depth=0 root=false open=[] ns=[] pending_end=false pending=0 preserve=false ids=[id0,id1,id2,id3,id4,id5,id6,id7,id8,id9,id10,id11,id12,id13,id14,id15,id16,id17,id18] idrefs=[] frames=0
+insert_declared_id: id19 true pos=0 depth=0 root=false open=[] ns=[] pending_end=false pending=0 preserve=false ids=[id0,id1,id2,id3,id4,id5,id6,id7,id8,id9,id10,id11,id12,id13,id14,id15,id16,id17,id18,id19] idrefs=[] frames=0
+insert_declared_id: id20 true pos=0 depth=0 root=false open=[] ns=[] pending_end=false pending=0 preserve=false ids=[id0,id1,id2,id3,id4,id5,id6,id7,id8,id9,id10,id11,id12,id13,id14,id15,id16,id17,id18,id19,id20] idrefs=[] frames=0
+truncate_declared_ids 18: pos=0 depth=0 root=false open=[] ns=[] pending_end=false pending=0 preserve=false ids=[id0,id1,id2,id3,id4,id5,id6,id7,id8,id9,id10,id11,id12,id13,id14,id15,id16,id17] idrefs=[] frames=0 reinserted=true
+truncate_declared_ids 16: pos=0 depth=0 root=false open=[] ns=[] pending_end=false pending=0 preserve=false ids=[id0,id1,id2,id3,id4,id5,id6,id7,id8,id9,id10,id11,id12,id13,id14,id15] idrefs=[] frames=0 reinserted=true
+truncate_declared_ids 2: pos=0 depth=0 root=false open=[] ns=[] pending_end=false pending=0 preserve=false ids=[id0,id1] idrefs=[] frames=0 reinserted=true
+truncate_declared_ids 2: pos=0 depth=0 root=false open=[] ns=[] pending_end=false pending=0 preserve=false ids=[id0,id1] idrefs=[] frames=0 reinserted=true
+truncate_declared_ids 0: pos=0 depth=0 root=false open=[] ns=[] pending_end=false pending=0 preserve=false ids=[] idrefs=[] frames=0 reinserted=true
+validate_document_end: a a refs-ok pos=0 depth=0 root=false open=[] ns=[] pending_end=false pending=0 preserve=false ids=[a] idrefs=[a] frames=0
+validate_document_end: a b error "well-formedness constraint violated" "IDREF does not match any declared ID" pos=0 depth=0 root=false open=[] ns=[] pending_end=false pending=0 preserve=false ids=[a] idrefs=[b] frames=0
+validate_document_end: "a b" "b a" refs-ok pos=0 depth=0 root=false open=[] ns=[] pending_end=false pending=0 preserve=false ids=[a,b] idrefs=[b,a] frames=0
+validate_text: empty=false allows_text=true external=false standalone=false xml11=false from_reference=false "" ok
+validate_text: empty=false allows_text=true external=false standalone=false xml11=false from_reference=false x ok
+validate_text: empty=true allows_text=false external=false standalone=false xml11=false from_reference=false "" ok
+validate_text: empty=true allows_text=false external=false standalone=false xml11=false from_reference=false " " error "well-formedness constraint violated" "character data in an EMPTY element"
+validate_text: empty=false allows_text=false external=false standalone=false xml11=false from_reference=false " \t\r\n" ok
+validate_text: empty=false allows_text=false external=false standalone=false xml11=false from_reference=false x error "well-formedness constraint violated" "character data not allowed in element content"
+validate_text: empty=false allows_text=false external=false standalone=false xml11=true from_reference=false "\u{85}\u{2028}" ok
+validate_text: empty=false allows_text=false external=false standalone=false xml11=true from_reference=true "\u{85}" error "well-formedness constraint violated" "character data not allowed in element content"
+validate_text: empty=false allows_text=false external=true standalone=true xml11=false from_reference=false " " error "well-formedness constraint violated" "white space in externally-declared element content in a standalone document"
+validate_text: empty=false allows_text=false external=true standalone=false xml11=false from_reference=false " " ok

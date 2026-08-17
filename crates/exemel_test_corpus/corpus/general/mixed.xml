@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<article xml:lang="en">
+  <title>On Mixed Content</title>
+  <para>This paragraph mixes <em>emphasis</em>, a <link href="urn:x">reference</link>,
+  and a CDATA island: <![CDATA[ raw <not-a-tag> & literal ]]> followed by more text.</para>
+  <para>Entities like &amp;, &lt;, and &gt; are escaped; numeric refs such as &#169; work too.</para>
+  <!-- an explanatory comment -->
+  <?render mode="draft"?>
+</article>

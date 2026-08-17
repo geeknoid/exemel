@@ -1,0 +1,34 @@
+scan: "a='v'" cursor=0 some a v 5
+scan: "a=\"\"" cursor=0 some a "" 4
+scan: "alpha_9-x.y = 'x y'" cursor=0 some alpha_9-x.y "x y" 19
+scan: " a='v'" cursor=1 some a v 6
+scan: "a='<&'" cursor=0 none
+scan: "a='&amp;'" cursor=0 none
+scan: "a='\u{1f}'" cursor=0 none
+scan: "a='\u{7f}'" cursor=0 none
+scan: "a='~'" cursor=0 some a "~" 5
+scan: "a='v" cursor=0 none
+scan: "a=v" cursor=0 none
+scan: a cursor=0 none
+scan: "1a='v'" cursor=0 none
+scan: ":a='v'" cursor=0 none
+scan: "a:b='v'" cursor=0 none
+scan: "xmlns='v'" cursor=0 none
+scan: "é='v'" cursor=0 some "é" v 6
+scan: "aé·b='ü'" cursor=0 some "aé·b" "ü" 11
+scan: "a='x\u{85}é'" cursor=0 some a "x\u{85}é" 9
+scan: "·a='v'" cursor=0 none
+scan: "a×='v'" cursor=0 none
+scan: "aé×='v'" cursor=0 none
+scan: "a\t=\r\n\"v\"" cursor=0 some a v 8
+scan: "a='v'x" cursor=0 some a v 5
+scan XML 1.1: "é='v'" "é" v 6
+scan XML 1.1: "a='é'" none
+scan XML 1.1: "a='\u{85}'" none
+scan max_name_len=0: "abc='z'" none
+scan max_name_len=1: "abc='z'" none
+scan max_name_len=2: "abc='z'" none
+scan max_name_len=3: "abc='z'" abc z 7
+scan max_name_len=4: "abc='z'" abc z 7
+scan max_name_len=5: "abc='z'" abc z 7
+scan max_name_len=6: "abc='z'" abc z 7

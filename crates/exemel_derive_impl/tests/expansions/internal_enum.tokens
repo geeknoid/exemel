@@ -1,0 +1,418 @@
+mod from_element {
+    const _ : () = {
+        # [allow (non_snake_case , non_camel_case_types , unused_imports , reason = "generated enum payloads")] const _ : () = {
+            mod __exemel_derive_enum_read_choice_b0aadaa04e658ad6 {
+                extern crate alloc ;
+                pub (super) use alloc :: {
+                    string :: String , vec :: Vec
+                } ;
+
+            } struct __ExemelPayload___exemel_derive_enum_read_choice_b0aadaa04e658ad6_0 < T > {
+                value : T , __exemel_discriminator : :: core :: option :: Option < __exemel_derive_enum_read_choice_b0aadaa04e658ad6 :: String >
+            } mod __exemel_derive_from_xml___exemelpayload___exemel_derive_enum_read_choice_b0aadaa04e658ad6_0_e67eaf8d12a96054 {
+                extern crate alloc ;
+                pub (super) use alloc :: string :: String ;
+                pub (super) use alloc :: vec :: Vec ;
+
+            } impl < T > :: exemel :: serialization :: FromXmlElement for __ExemelPayload___exemel_derive_enum_read_choice_b0aadaa04e658ad6_0 < T > where T : :: exemel :: serialization :: FromXmlValue , T : :: exemel :: serialization :: FromXmlValue {
+                const ROOT_LOCAL : :: core :: option :: Option < & 'static str > = :: core :: option :: Option :: None ;
+                const ROOT_NAMESPACE : :: core :: option :: Option < & 'static str > = :: core :: option :: Option :: None ;
+                fn from_xml_element_with_context < __ExemelSource : :: exemel :: dom :: Navigator + ? Sized > (elem : :: exemel :: dom :: ElementRef < '_ , __ExemelSource > , context : & mut :: exemel :: serialization :: Context ,) -> :: core :: result :: Result < Self , :: exemel :: serialization :: Error > {
+                    use :: exemel :: serialization :: derive_support :: dom :: reject_nil_with_context ;
+                    context . enter_element () ? ;
+                    let result = (|| {
+                        reject_nil_with_context (elem , context) ? ;
+                        < Self as :: exemel :: serialization :: derive_support :: field_routing :: FromXmlElementFields > :: read_fields (elem , context , & [] ,)
+                    }) () ;
+                    context . leave_element () ;
+                    result
+                }
+            } impl < T > :: exemel :: serialization :: derive_support :: field_routing :: FromXmlElementFields for __ExemelPayload___exemel_derive_enum_read_choice_b0aadaa04e658ad6_0 < T > where T : :: exemel :: serialization :: FromXmlValue , T : :: exemel :: serialization :: FromXmlValue {
+                const DENY_UNKNOWN : bool = false ;
+                const NAMES : & 'static [:: exemel :: serialization :: derive_support :: field_routing :: FieldName] = {
+                    let names : & 'static [:: exemel :: serialization :: derive_support :: field_routing :: FieldName] = & [:: exemel :: serialization :: derive_support :: field_routing :: FieldName :: Name (:: exemel :: serialization :: derive_support :: field_routing :: FieldKind :: Attribute , "value" , :: core :: option :: Option :: None) , :: exemel :: serialization :: derive_support :: field_routing :: FieldName :: Name (:: exemel :: serialization :: derive_support :: field_routing :: FieldKind :: Attribute , "legacy" , :: core :: option :: Option :: None) , :: exemel :: serialization :: derive_support :: field_routing :: FieldName :: Name (:: exemel :: serialization :: derive_support :: field_routing :: FieldKind :: Attribute , "kind" , :: core :: option :: Option :: None)] ;
+                    :: exemel :: serialization :: derive_support :: field_routing :: validate_static (names) ;
+                    names
+                } ;
+                fn read_fields < __ExemelSource : :: exemel :: dom :: Navigator + ? Sized > (elem : :: exemel :: dom :: ElementRef < '_ , __ExemelSource > , context : & mut :: exemel :: serialization :: Context , _reserved : & [:: exemel :: serialization :: derive_support :: field_routing :: FieldName] ,) -> :: core :: result :: Result < Self , :: exemel :: serialization :: Error > {
+                    # [allow (unused_imports , reason = "generated reader imports Vec only when repeated fields are present")] use __exemel_derive_from_xml___exemelpayload___exemel_derive_enum_read_choice_b0aadaa04e658ad6_0_e67eaf8d12a96054 :: Vec ;
+                    use :: exemel :: serialization :: derive_support :: dom :: * ;
+                    fn parse_scalar < T : :: exemel :: serialization :: FromXmlValue > (text : & str , local : & str , context : & :: exemel :: serialization :: Context) -> :: core :: result :: Result < T , :: exemel :: serialization :: Error > {
+                        context . limits () . check (:: exemel :: serialization :: Limit :: ScalarBytes , text . len ()) ? ;
+                        T :: parse_xml_value (text) . map_err (| error | :: exemel :: serialization :: Error :: invalid_value (local , error))
+                    } fn read_scalar_element < T : :: exemel :: serialization :: FromXmlValue , S : :: exemel :: dom :: Navigator + ? Sized > (elem : :: exemel :: dom :: ElementRef < '_ , S > , local : & str , context : & mut :: exemel :: serialization :: Context ,) -> :: core :: result :: Result < T , :: exemel :: serialization :: Error > {
+                        context . enter_element () ? ;
+                        let result = (|| {
+                            reject_nil_with_context (elem , context) ? ;
+                            let text = string_value_cow (elem , context) ? ;
+                            parse_scalar :: < T > (& text , local , context)
+                        }) () ;
+                        context . leave_element () ;
+                        result
+                    } fn read_custom_scalar_element < T , S : :: exemel :: dom :: Navigator + ? Sized > (elem : :: exemel :: dom :: ElementRef < '_ , S > , context : & mut :: exemel :: serialization :: Context , parse : impl FnOnce (& str) -> :: core :: result :: Result < T , :: exemel :: serialization :: Error > ,) -> :: core :: result :: Result < T , :: exemel :: serialization :: Error > {
+                        context . enter_element () ? ;
+                        let result = (|| {
+                            reject_nil_with_context (elem , context) ? ;
+                            let text = string_value_cow (elem , context) ? ;
+                            parse (& text)
+                        }) () ;
+                        context . leave_element () ;
+                        result
+                    } let mut __exemel_attribute_0 = :: core :: option :: Option :: None ;
+                    let mut __exemel_attribute_0_duplicate = false ;
+                    let mut __exemel_attribute_1 = :: core :: option :: Option :: None ;
+                    let mut __exemel_attribute_1_duplicate = false ;
+                    for node in elem . attributes () {
+                        match (node . local_name () , node . namespace_uri ()) {
+                            ("value" | "legacy" , :: core :: option :: Option :: None) => {
+                                let previous = __exemel_attribute_0 . get_or_insert (node) ;
+                                if previous . local_name () != node . local_name () {
+                                    __exemel_attribute_0_duplicate = true ;
+
+                                }
+                            } ("kind" , :: core :: option :: Option :: None) => {
+                                let previous = __exemel_attribute_1 . get_or_insert (node) ;
+                                if previous . local_name () != node . local_name () {
+                                    __exemel_attribute_1_duplicate = true ;
+
+                                }
+                            } _ => {
+
+                            }
+                        }
+                    } :: core :: result :: Result :: Ok (Self {
+                        value : (|| -> :: core :: result :: Result < _ , :: exemel :: serialization :: Error > {
+                            if __exemel_attribute_0_duplicate {
+                                return :: core :: result :: Result :: Err (duplicate_field ("value") . into ()) ;
+
+                            } let __attribute = __exemel_attribute_0 . map (| node | node . as_node () . string_value ()) ;
+                            if let :: core :: option :: Option :: Some (text) = __attribute . as_deref () {
+                                context . limits () . check (:: exemel :: serialization :: Limit :: ScalarBytes , text . len ()) ? ;
+
+                            } :: core :: result :: Result :: Ok ({
+                                let text = __attribute . ok_or_else (|| missing_field ("value")) ? ;
+                                parse_scalar :: < T > (& text , "value" , context) ?
+                            })
+                        }) () . map_err (| error | error . at_field ("value")) ? , __exemel_discriminator : (|| -> :: core :: result :: Result < _ , :: exemel :: serialization :: Error > {
+                            if __exemel_attribute_1_duplicate {
+                                return :: core :: result :: Result :: Err (duplicate_field ("kind") . into ()) ;
+
+                            } let __attribute = __exemel_attribute_1 . map (| node | node . as_node () . string_value ()) ;
+                            if let :: core :: option :: Option :: Some (text) = __attribute . as_deref () {
+                                context . limits () . check (:: exemel :: serialization :: Limit :: ScalarBytes , text . len ()) ? ;
+
+                            } :: core :: result :: Result :: Ok (match __attribute {
+                                :: core :: option :: Option :: Some (text) => {
+                                    :: core :: option :: Option :: Some (parse_scalar :: < __exemel_derive_enum_read_choice_b0aadaa04e658ad6 :: String > (& text , "kind" , context) ?)
+                                } :: core :: option :: Option :: None => :: core :: option :: Option :: None ,
+                            })
+                        }) () . map_err (| error | error . at_field ("__exemel_discriminator")) ? ,
+                    })
+                }
+            } struct __ExemelPayload___exemel_derive_enum_read_choice_b0aadaa04e658ad6_1 ;
+            impl :: exemel :: serialization :: FromXmlElement for __ExemelPayload___exemel_derive_enum_read_choice_b0aadaa04e658ad6_1 {
+                const ROOT_LOCAL : :: core :: option :: Option < & 'static str > = :: core :: option :: Option :: None ;
+                const ROOT_NAMESPACE : :: core :: option :: Option < & 'static str > = :: core :: option :: Option :: None ;
+                const IS_OPTION : :: core :: primitive :: bool = < () as :: exemel :: serialization :: FromXmlElement > :: IS_OPTION ;
+                fn from_xml_element_with_context < __ExemelSource : :: exemel :: dom :: Navigator + ? Sized > (elem : :: exemel :: dom :: ElementRef < '_ , __ExemelSource > , context : & mut :: exemel :: serialization :: Context ,) -> :: core :: result :: Result < Self , :: exemel :: serialization :: Error > {
+                    < () as :: exemel :: serialization :: FromXmlElement > :: from_xml_element_with_context (elem , context) . map (| () | Self)
+                }
+            } impl < T > :: exemel :: serialization :: FromXmlElement for Choice < T > where __ExemelPayload___exemel_derive_enum_read_choice_b0aadaa04e658ad6_0 < T > : :: exemel :: serialization :: FromXmlElement , __ExemelPayload___exemel_derive_enum_read_choice_b0aadaa04e658ad6_1 : :: exemel :: serialization :: FromXmlElement {
+                const ROOT_LOCAL : :: core :: option :: Option < & 'static str > = :: core :: option :: Option :: None ;
+                const ROOT_NAMESPACE : :: core :: option :: Option < & 'static str > = :: core :: option :: Option :: None ;
+                fn from_xml_element_with_context < __ExemelSource : :: exemel :: dom :: Navigator + ? Sized > (elem : :: exemel :: dom :: ElementRef < '_ , __ExemelSource > , context : & mut :: exemel :: serialization :: Context) -> :: core :: result :: Result < Self , :: exemel :: serialization :: Error > {
+                    if false {
+                        let _buffer = < :: exemel :: serialization :: BufferedElement as :: exemel :: serialization :: FromXmlElement > :: from_xml_element_with_context (elem , context) ? ;
+
+                    } let discriminator = :: exemel :: serialization :: derive_support :: tagged :: dom :: discriminator (elem , "kind" , false , false , context . depth () . saturating_add (1usize) , context) ? ;
+                    let child = :: exemel :: serialization :: derive_support :: tagged :: dom :: payload (elem , "kind" , :: core :: option :: Option :: None , false , false , context) ? ;
+                    match (discriminator . as_str () , :: core :: option :: Option :: < & str > :: None) {
+                        ("Named" , :: core :: option :: Option :: None) => < __ExemelPayload___exemel_derive_enum_read_choice_b0aadaa04e658ad6_0 < T > as :: exemel :: serialization :: FromXmlElement > :: from_xml_element_with_context (child , context) . map (| __ExemelPayload___exemel_derive_enum_read_choice_b0aadaa04e658ad6_0 {
+                            value : __exemel_variant_0_field_0 , ..
+                        } | Self :: Named {
+                            value : __exemel_variant_0_field_0
+                        }) . map_err (| error | error . at_variant ("Named")) , ("Unit" , :: core :: option :: Option :: None) => :: exemel :: serialization :: derive_support :: tagged :: dom :: unit (child , "kind" , false , context) . map (| () | Self :: Unit) , _ => :: core :: result :: Result :: Err (:: exemel :: serialization :: Error :: UnknownVariant (__exemel_derive_enum_read_choice_b0aadaa04e658ad6 :: String :: from (discriminator . as_str ())))
+                    }
+                }
+            }
+        } ;
+
+    } ;
+
+} mod from_events {
+    const _ : () = {
+        # [allow (non_snake_case , non_camel_case_types , unused_imports , reason = "generated enum payloads")] const _ : () = {
+            mod __exemel_derive_enum_events_read_choice_b0aadaa04e658ad6 {
+                extern crate alloc ;
+                pub (super) use alloc :: {
+                    string :: String , vec :: Vec
+                } ;
+
+            } struct __ExemelPayload___exemel_derive_enum_events_read_choice_b0aadaa04e658ad6_0 < T > {
+                value : T , __exemel_discriminator : :: core :: option :: Option < __exemel_derive_enum_events_read_choice_b0aadaa04e658ad6 :: String >
+            } mod __exemel_derive_from_xml_events___exemelpayload___exemel_derive_enum_events_read_choice_b0aadaa04e658ad6_0_a544ab8cb6a5a340 {
+                extern crate alloc ;
+                # [allow (unused_imports , reason = "generated event reader imports String and Vec regardless of which field kinds are present")] pub (super) use alloc :: {
+                    string :: String , vec :: Vec
+                } ;
+
+            } impl < T > :: exemel :: serialization :: FromXmlEvents for __ExemelPayload___exemel_derive_enum_events_read_choice_b0aadaa04e658ad6_0 < T > where T : :: exemel :: serialization :: FromXmlValue , T : :: exemel :: serialization :: FromXmlValue {
+                const ROOT_LOCAL : :: core :: option :: Option < & 'static str > = :: core :: option :: Option :: None ;
+                const ROOT_NAMESPACE : :: core :: option :: Option < & 'static str > = :: core :: option :: Option :: None ;
+                fn element_state () -> impl :: exemel :: serialization :: ElementState < Self > {
+                    let mut __field_0 : :: core :: option :: Option < T > = :: core :: option :: Option :: None ;
+                    let mut __field_1 : :: core :: option :: Option < __exemel_derive_enum_events_read_choice_b0aadaa04e658ad6 :: String > = :: core :: option :: Option :: None ;
+                    let mut __depth = 0usize ;
+                    let mut __active = :: core :: primitive :: usize :: MAX ;
+                    let mut __scalar = __exemel_derive_from_xml_events___exemelpayload___exemel_derive_enum_events_read_choice_b0aadaa04e658ad6_0_a544ab8cb6a5a340 :: String :: new () ;
+                    let mut __nil = false ;
+                    :: exemel :: serialization :: PublicState :: new (move | event : & :: exemel :: model :: XmlEvent < '_ , '_ > , context : & mut :: exemel :: serialization :: Context | -> :: core :: result :: Result < :: core :: option :: Option < Self > , :: exemel :: serialization :: Error > {
+                        if __depth == 0 {
+                            let :: exemel :: model :: EventKind :: StartElement {
+                                attributes , ..
+                            } = event . kind () else {
+                                return :: core :: result :: Result :: Err (:: exemel :: serialization :: Error :: mapping ("expected an XML element")) ;
+
+                            } ;
+                            :: exemel :: serialization :: derive_support :: borrowed_events :: reject_nil (event) ? ;
+                            let mut __attribute_values = [:: core :: option :: Option :: < (& str , usize) > :: None ;
+                            2usize] ;
+                            let mut __attribute_duplicates = [false ;
+                            2usize] ;
+                            for attr in attributes {
+                                match (attr . name . namespace , attr . name . local) {
+                                    (:: core :: option :: Option :: None , "value") => {
+                                        if let :: core :: option :: Option :: Some ((_ , previous)) = __attribute_values [0usize] {
+                                            __attribute_duplicates [0usize] |= previous != 0usize ;
+
+                                        } else {
+                                            __attribute_values [0usize] = :: core :: option :: Option :: Some ((attr . value , 0usize)) ;
+
+                                        }
+                                    } , (:: core :: option :: Option :: None , "legacy") => {
+                                        if let :: core :: option :: Option :: Some ((_ , previous)) = __attribute_values [0usize] {
+                                            __attribute_duplicates [0usize] |= previous != 1usize ;
+
+                                        } else {
+                                            __attribute_values [0usize] = :: core :: option :: Option :: Some ((attr . value , 1usize)) ;
+
+                                        }
+                                    } , (:: core :: option :: Option :: None , "kind") => {
+                                        if let :: core :: option :: Option :: Some ((_ , previous)) = __attribute_values [1usize] {
+                                            __attribute_duplicates [1usize] |= previous != 0usize ;
+
+                                        } else {
+                                            __attribute_values [1usize] = :: core :: option :: Option :: Some ((attr . value , 0usize)) ;
+
+                                        }
+                                    } , _ => {
+
+                                    }
+                                }
+                            } (|| -> :: core :: result :: Result < () , :: exemel :: serialization :: Error > {
+                                if __attribute_duplicates [0usize] {
+                                    return :: core :: result :: Result :: Err (:: exemel :: serialization :: derive_support :: borrowed_events :: duplicate_field ("value")) ;
+
+                                } let __attribute = __attribute_values [0usize] . map (| (text , _) | text) ;
+                                if let :: core :: option :: Option :: Some (text) = __attribute {
+                                    __field_0 = :: core :: option :: Option :: Some ({
+                                        context . limits () . check (:: exemel :: serialization :: Limit :: ScalarBytes , text . len ()) ? ;
+                                        < T as :: exemel :: serialization :: FromXmlValue > :: parse_xml_value (text) . map_err (| error | :: exemel :: serialization :: derive_support :: borrowed_events :: parse_error ("value" , error)) ?
+                                    }) ;
+
+                                } :: core :: result :: Result :: Ok (())
+                            }) () . map_err (| error | error . at_field ("value")) ? ;
+                            (|| -> :: core :: result :: Result < () , :: exemel :: serialization :: Error > {
+                                if __attribute_duplicates [1usize] {
+                                    return :: core :: result :: Result :: Err (:: exemel :: serialization :: derive_support :: borrowed_events :: duplicate_field ("kind")) ;
+
+                                } let __attribute = __attribute_values [1usize] . map (| (text , _) | text) ;
+                                if let :: core :: option :: Option :: Some (text) = __attribute {
+                                    __field_1 = :: core :: option :: Option :: Some ({
+                                        context . limits () . check (:: exemel :: serialization :: Limit :: ScalarBytes , text . len ()) ? ;
+                                        < __exemel_derive_enum_events_read_choice_b0aadaa04e658ad6 :: String as :: exemel :: serialization :: FromXmlValue > :: parse_xml_value (text) . map_err (| error | :: exemel :: serialization :: derive_support :: borrowed_events :: parse_error ("kind" , error)) ?
+                                    }) ;
+
+                                } :: core :: result :: Result :: Ok (())
+                            }) () . map_err (| error | error . at_field ("__exemel_discriminator")) ? ;
+                            __depth = 1 ;
+                            return :: core :: result :: Result :: Ok (:: core :: option :: Option :: None) ;
+
+                        } if __depth == 1 {
+                            match event . kind () {
+                                :: exemel :: model :: EventKind :: EndElement {
+                                    ..
+                                } => {
+                                    return :: core :: result :: Result :: Ok (:: core :: option :: Option :: Some (Self {
+                                        value : (|| -> :: core :: result :: Result < _ , :: exemel :: serialization :: Error > {
+                                            __field_0 . take () . ok_or_else (|| :: exemel :: serialization :: derive_support :: borrowed_events :: missing_field ("value"))
+                                        }) () . map_err (| error | error . at_field ("value")) ? , __exemel_discriminator : (|| -> :: core :: result :: Result < _ , :: exemel :: serialization :: Error > {
+                                            :: core :: result :: Result :: Ok (__field_1 . take ())
+                                        }) () . map_err (| error | error . at_field ("__exemel_discriminator")) ? ,
+                                    })) ;
+
+                                } :: exemel :: model :: EventKind :: Text (text) | :: exemel :: model :: EventKind :: CData (text) => {
+
+                                } :: exemel :: model :: EventKind :: EntityReference (_) => {
+                                    return :: core :: result :: Result :: Err (:: exemel :: serialization :: Error :: mapping ("unexpanded entity reference")) ;
+
+                                } :: exemel :: model :: EventKind :: StartElement {
+                                    name : expanded , ..
+                                } => {
+                                    match (expanded . namespace , expanded . local) {
+                                        _ => {
+                                            __active = :: core :: primitive :: usize :: MAX ;
+
+                                        }
+                                    }
+                                } _ => {
+
+                                }
+                            }
+                        } if __depth > 1 || matches ! (event . kind () , :: exemel :: model :: EventKind :: StartElement {
+                            ..
+                        }) {
+                            match __active {
+                                _ => {
+
+                                }
+                            }
+                        } match event . kind () {
+                            :: exemel :: model :: EventKind :: StartElement {
+                                ..
+                            } => __depth += 1 , :: exemel :: model :: EventKind :: EndElement {
+                                ..
+                            } => __depth -= 1 , _ => {
+
+                            }
+                        } :: core :: result :: Result :: Ok (:: core :: option :: Option :: None)
+                    })
+                }
+            } impl < T > :: exemel :: serialization :: derive_support :: field_routing :: FromXmlEventsFields for __ExemelPayload___exemel_derive_enum_events_read_choice_b0aadaa04e658ad6_0 < T > where T : :: exemel :: serialization :: FromXmlValue , T : :: exemel :: serialization :: FromXmlValue {
+                const DENY_UNKNOWN : bool = false ;
+                const NAMES : & 'static [:: exemel :: serialization :: derive_support :: field_routing :: FieldName] = {
+                    let names : & 'static [:: exemel :: serialization :: derive_support :: field_routing :: FieldName] = & [:: exemel :: serialization :: derive_support :: field_routing :: FieldName :: Name (:: exemel :: serialization :: derive_support :: field_routing :: FieldKind :: Attribute , "value" , :: core :: option :: Option :: None) , :: exemel :: serialization :: derive_support :: field_routing :: FieldName :: Name (:: exemel :: serialization :: derive_support :: field_routing :: FieldKind :: Attribute , "legacy" , :: core :: option :: Option :: None) , :: exemel :: serialization :: derive_support :: field_routing :: FieldName :: Name (:: exemel :: serialization :: derive_support :: field_routing :: FieldKind :: Attribute , "kind" , :: core :: option :: Option :: None)] ;
+                    :: exemel :: serialization :: derive_support :: field_routing :: validate_static (names) ;
+                    names
+                } ;
+                fn fields_state () -> impl :: exemel :: serialization :: ElementState < Self > {
+                    < Self as :: exemel :: serialization :: FromXmlEvents > :: element_state ()
+                }
+            } struct __ExemelPayload___exemel_derive_enum_events_read_choice_b0aadaa04e658ad6_1 ;
+            impl :: exemel :: serialization :: FromXmlEvents for __ExemelPayload___exemel_derive_enum_events_read_choice_b0aadaa04e658ad6_1 {
+                const ROOT_LOCAL : :: core :: option :: Option < & 'static str > = :: core :: option :: Option :: None ;
+                const ROOT_NAMESPACE : :: core :: option :: Option < & 'static str > = :: core :: option :: Option :: None ;
+                const IS_OPTION : :: core :: primitive :: bool = < () as :: exemel :: serialization :: FromXmlEvents > :: IS_OPTION ;
+                fn element_state () -> impl :: exemel :: serialization :: ElementState < Self > {
+                    let mut state = < () as :: exemel :: serialization :: FromXmlEvents > :: element_state () ;
+                    :: exemel :: serialization :: PublicState :: new (move | event : & :: exemel :: model :: XmlEvent < '_ , '_ > , context : & mut :: exemel :: serialization :: Context | {
+                        :: exemel :: serialization :: ElementState :: push_event (& mut state , event , context) . map (| value | value . map (| () | Self))
+                    })
+                }
+            } impl < T > :: exemel :: serialization :: FromXmlEvents for Choice < T > where __ExemelPayload___exemel_derive_enum_events_read_choice_b0aadaa04e658ad6_0 < T > : :: exemel :: serialization :: FromXmlEvents , __ExemelPayload___exemel_derive_enum_events_read_choice_b0aadaa04e658ad6_1 : :: exemel :: serialization :: FromXmlEvents {
+                const ROOT_LOCAL : :: core :: option :: Option < & 'static str > = :: core :: option :: Option :: None ;
+                const ROOT_NAMESPACE : :: core :: option :: Option < & 'static str > = :: core :: option :: Option :: None ;
+                fn element_state () -> impl :: exemel :: serialization :: ElementState < Self > {
+                    let mut __state_0 = :: core :: option :: Option :: None ;
+                    let mut __state_1 = :: core :: option :: Option :: None ;
+                    let mut __fallback = :: exemel :: serialization :: derive_support :: enum_support :: discard :: < Self > (:: core :: option :: Option :: None) ;
+                    let mut __fallback_active = false ;
+                    let mut __selected = :: core :: primitive :: usize :: MAX ;
+                    :: exemel :: serialization :: derive_support :: tagged :: state ("kind" , :: core :: option :: Option :: None , false , :: core :: option :: Option :: None , false , move | __tag : & str , event : & :: exemel :: model :: XmlEvent < '_ , '_ > , context : & mut :: exemel :: serialization :: Context | {
+                        if __selected == :: core :: primitive :: usize :: MAX && ! __fallback_active {
+                            if __tag == "Named" {
+                                __state_0 = :: core :: option :: Option :: Some (< __ExemelPayload___exemel_derive_enum_events_read_choice_b0aadaa04e658ad6_0 < T > as :: exemel :: serialization :: FromXmlEvents > :: element_state ()) ;
+                                __selected = 0usize ;
+
+                            } else if __tag == "Unit" {
+                                __state_1 = :: core :: option :: Option :: Some (< __ExemelPayload___exemel_derive_enum_events_read_choice_b0aadaa04e658ad6_1 as :: exemel :: serialization :: FromXmlEvents > :: element_state ()) ;
+                                __selected = 1usize ;
+
+                            } else {
+                                return :: core :: result :: Result :: Err (:: exemel :: serialization :: Error :: UnknownVariant (__exemel_derive_enum_events_read_choice_b0aadaa04e658ad6 :: String :: from (__tag))) ;
+
+                            }
+                        } match __selected {
+                            0usize => {
+                                let state = __state_0 . as_mut () . ok_or_else (|| :: exemel :: serialization :: Error :: mapping ("missing enum state")) ? ;
+                                :: exemel :: serialization :: ElementState :: push_event (state , event , context) . map (| value | value . map (| __ExemelPayload___exemel_derive_enum_events_read_choice_b0aadaa04e658ad6_0 {
+                                    value : __exemel_variant_0_field_0 , ..
+                                } | Self :: Named {
+                                    value : __exemel_variant_0_field_0
+                                })) . map_err (| error | error . at_variant ("Named"))
+                            } , 1usize => {
+                                let state = __state_1 . as_mut () . ok_or_else (|| :: exemel :: serialization :: Error :: mapping ("missing enum state")) ? ;
+                                :: exemel :: serialization :: ElementState :: push_event (state , event , context) . map (| value | value . map (| __ExemelPayload___exemel_derive_enum_events_read_choice_b0aadaa04e658ad6_1 | Self :: Unit)) . map_err (| error | error . at_variant ("Unit"))
+                            } , _ => {
+                                if __fallback_active {
+                                    :: exemel :: serialization :: ElementState :: push_event (& mut __fallback , event , context)
+                                } else {
+                                    :: core :: result :: Result :: Err (:: exemel :: serialization :: Error :: mapping ("unknown enum variant"))
+                                }
+                            }
+                        }
+                    })
+                }
+            }
+        } ;
+
+    } ;
+
+} mod to_element {
+    const _ : () = {
+        # [allow (non_snake_case , non_camel_case_types , unused_imports , reason = "generated enum payloads")] const _ : () = {
+            mod __exemel_derive_to_xml___exemelpayload___exemel_derive_enum_write_choice_b0aadaa04e658ad6_0_4e1abc03c7582655 {
+                extern crate alloc ;
+                pub (super) use alloc :: string :: String ;
+
+            } mod __exemel_derive_delegate_to_element___exemelpayload___exemel_derive_enum_write_choice_b0aadaa04e658ad6_1_4e1abb03c75824a2 {
+                extern crate alloc ;
+                pub (super) use alloc :: string :: String ;
+
+            } mod __exemel_derive_enum_write_choice_b0aadaa04e658ad6 {
+                extern crate alloc ;
+                pub (super) use alloc :: {
+                    string :: String , vec :: Vec
+                } ;
+
+            } impl < T > :: exemel :: serialization :: ToXmlElement for Choice < T > where T : :: exemel :: serialization :: ToXmlValue , T : :: exemel :: serialization :: ToXmlValue {
+                const ROOT_LOCAL : :: core :: option :: Option < & 'static str > = :: core :: option :: Option :: None ;
+                const ROOT_NAMESPACE : :: core :: option :: Option < & 'static str > = :: core :: option :: Option :: None ;
+                const ROOT_PREFIX : :: core :: option :: Option < & 'static str > = :: core :: option :: Option :: None ;
+                fn write_xml_element_with_context (& self , name : :: exemel :: model :: XmlName < '_ > , out : & mut __exemel_derive_enum_write_choice_b0aadaa04e658ad6 :: String , context : & mut :: exemel :: serialization :: Context) -> :: core :: result :: Result < () , :: exemel :: serialization :: Error > {
+                    let __outer_name = name ;
+                    match self {
+                        Self :: Named {
+                            value : __exemel_variant_0_field_0
+                        } => {
+                            :: exemel :: serialization :: derive_support :: tagged :: dom :: write (__outer_name , out , "kind" , "Named" , false , context , | out , context | {
+                                let name = __outer_name ;
+                                (|| {
+                                    use :: exemel :: serialization :: derive_support :: dom :: * ;
+                                    :: exemel :: serialization :: derive_support :: borrowed_events :: validate_name (name) ? ;
+                                    let :: exemel :: model :: XmlName {
+                                        local , namespace , prefix
+                                    } = name ;
+                                    context . enter_element () ? ;
+                                    let __previous_default_namespace = context . has_default_namespace () ;
+                                    if prefix . is_none () {
+                                        context . replace_default_namespace (namespace . is_some ()) ;
+
+                                    } let result = (|| {
+                                        out . push ('<') ;
+                                        write_name (local , prefix , out) ;
+                                        if let :: core :: option :: Option :: Some (namespace) = namespace {
+                                            match prefix {
+                                                :: core :: option :: Option :: Some (prefix) => {
+                                                    out . push_str (" xmlns:") ;
+                                                    out . push_str (prefix) ;
+                                                    out . push_str ("=\"") ;
+
+                                                } :: core :: option :: Option :: None => out . push_str (" xmlns=\"") ,
+                                            } esc_attr (namespace , out) ;
+                                            out . push ('"') ; } else if prefix . is_none () && __previous_default_namespace { out . push_str (" xmlns=\"\"") ;
+
+                                        } (|| -> :: core :: result :: Result < () , :: exemel :: serialization :: Error > {
+                                            out . push_str (" value=\"") ;
+                                            context . write_attribute (& :: exemel :: serialization :: ToXmlValue :: xml_value (& (* __exemel_variant_0_field_0)) , out) ? ;
+                                            out . push ('"') ; :: core :: result :: Result :: Ok (()) }) () . map_err (| error | error . at_field ("value")) ? ; out . push ('>') ; out . push_str ("</") ; write_name (local , prefix , out) ; out . push ('>') ; :: core :: result :: Result :: Ok (()) }) () ; context . replace_default_namespace (__previous_default_namespace) ; context . leave_element () ; result }) () . map_err (| error : :: exemel :: serialization :: Error | error . at_variant ("Named")) }) } , Self :: Unit => { :: exemel :: serialization :: derive_support :: tagged :: dom :: write (__outer_name , out , "kind" , "Unit" , false , context , | out , context | { let name = __outer_name ; (|| { < () as :: exemel :: serialization :: ToXmlElement > :: write_xml_element_with_context (& () , name , out , context) }) () . map_err (| error : :: exemel :: serialization :: Error | error . at_variant ("Unit")) }) } , } } fn append_xml_element_with_context < '__exemel_borrow > (& self , parent : & '__exemel_borrow mut :: exemel :: dom :: NodeMut < '_ > , name : :: exemel :: model :: XmlName < '_ > , context : & mut :: exemel :: serialization :: Context) -> :: core :: result :: Result < :: exemel :: dom :: ElementMut < '__exemel_borrow > , :: exemel :: serialization :: Error > { let __outer_name = name ; match self { Self :: Named { value : __exemel_variant_0_field_0 } => { let result : :: core :: result :: Result < _ , :: exemel :: serialization :: Error > = { let name = __outer_name ; { # [allow (unused_imports , reason = "generated DOM writer imports String only when scalar fields are present")] use __exemel_derive_to_xml___exemelpayload___exemel_derive_enum_write_choice_b0aadaa04e658ad6_0_4e1abc03c7582655 :: String ; context . enter_element () ? ; let result = (| context : & mut :: exemel :: serialization :: Context | { let parent = parent ; let mut elem = parent . append_element_ns (name . namespace , name . prefix , name . local) ? ; (|| -> :: core :: result :: Result < () , :: exemel :: serialization :: Error > { let mut text = String :: new () ; context . format (& :: exemel :: serialization :: ToXmlValue :: xml_value (& (* __exemel_variant_0_field_0)) , & mut text) ? ; elem . set_attribute_ns (:: core :: option :: Option :: None , :: core :: option :: Option :: None , "value" , & text) ? ; :: core :: result :: Result :: Ok (()) }) () . map_err (| error | error . at_field ("value")) ? ; :: core :: result :: Result :: Ok (elem) }) (context) ; context . leave_element () ; result } } ; let mut elem = result ? ; :: exemel :: serialization :: derive_support :: tagged :: dom :: mark (& mut elem , "kind" , "Named" , false , context) ? ; :: core :: result :: Result :: Ok (elem) } , Self :: Unit => { let result : :: core :: result :: Result < _ , :: exemel :: serialization :: Error > = { let name = __outer_name ; { < () as :: exemel :: serialization :: ToXmlElement > :: append_xml_element_with_context (& () , parent , name , context) } } ; let mut elem = result ? ; :: exemel :: serialization :: derive_support :: tagged :: dom :: mark (& mut elem , "kind" , "Unit" , false , context) ? ; :: core :: result :: Result :: Ok (elem) } , } } } } ; } ; } mod to_events { const _ : () = { # [allow (non_snake_case , non_camel_case_types , unused_imports , reason = "generated enum payloads")] const _ : () = { mod __exemel_derive_to_xml_events___exemelpayload___exemel_derive_enum_events_write_choice_b0aadaa04e658ad6_0_7e465c1151edb21 { extern crate alloc ; pub (super) use alloc :: { string :: String , vec :: Vec } ; } mod __exemel_derive_delegate_to_events___exemelpayload___exemel_derive_enum_events_write_choice_b0aadaa04e658ad6_1_7e464c1151ed96e { extern crate alloc ; pub (super) use alloc :: string :: String ; } mod __exemel_derive_enum_events_write_choice_b0aadaa04e658ad6 { extern crate alloc ; pub (super) use alloc :: { string :: String , vec :: Vec } ; } impl < T > :: exemel :: serialization :: ToXmlEvents for Choice < T > where T : :: exemel :: serialization :: ToXmlValue , T : :: exemel :: serialization :: ToXmlValue { const ROOT_LOCAL : :: core :: option :: Option < & 'static str > = :: core :: option :: Option :: None ; const ROOT_NAMESPACE : :: core :: option :: Option < & 'static str > = :: core :: option :: Option :: None ; const ROOT_PREFIX : :: core :: option :: Option < & 'static str > = :: core :: option :: Option :: None ; fn element_source < '__exemel_borrow > (& '__exemel_borrow self , name : :: exemel :: model :: XmlName < '__exemel_borrow >) -> impl :: exemel :: serialization :: EventSource + '__exemel_borrow { let __outer_name = name ; match self { Self :: Named { value : __exemel_variant_0_field_0 } => :: exemel :: serialization :: derive_support :: enum_support :: Either :: Left (:: exemel :: serialization :: derive_support :: tagged :: source ({ let __name = __outer_name ; let mut source = { let mut __stage = 0usize ; let mut __index = 0usize ; let mut __part = 0usize ; :: exemel :: serialization :: PublicSource :: new (move | __events : & mut :: exemel :: serialization :: EventContext < '_ > | -> :: core :: result :: Result < :: core :: option :: Option < :: exemel :: serialization :: GeneratedEvent > , :: exemel :: serialization :: Error > { loop { match __stage { 0 => { let context = __events . context () ; context . limits () . check (:: exemel :: serialization :: Limit :: Depth , context . depth () . saturating_add (1)) ? ; __stage = 1 ; let mut __attrs = __exemel_derive_to_xml_events___exemelpayload___exemel_derive_enum_events_write_choice_b0aadaa04e658ad6_0_7e465c1151edb21 :: Vec :: new () ; let value = & (* __exemel_variant_0_field_0) ; __attrs . push ((:: exemel :: model :: XmlName { local : "value" , namespace : :: core :: option :: Option :: None , prefix : :: core :: option :: Option :: None } , (|| -> :: core :: result :: Result < _ , :: exemel :: serialization :: Error > { :: exemel :: serialization :: derive_support :: borrowed_events :: format (& :: exemel :: serialization :: ToXmlValue :: xml_value (value) , context) }) () . map_err (| error | error . at_field ("value")) ?)) ; return __events . start (__name , __attrs) . map (:: core :: option :: Option :: Some) ; } 1usize => { __stage = 2usize ; return __events . end (__name) . map (:: core :: option :: Option :: Some) ; } _ => return :: core :: result :: Result :: Ok (:: core :: option :: Option :: None) , } } }) } ; :: exemel :: serialization :: PublicSource :: new (move | __events : & mut :: exemel :: serialization :: EventContext < '_ > | { :: exemel :: serialization :: EventSource :: next_event (& mut source , __events) . map_err (| error | error . at_variant ("Named")) }) } , "kind" , "Named" , false)) , Self :: Unit => :: exemel :: serialization :: derive_support :: enum_support :: Either :: Right (:: exemel :: serialization :: derive_support :: tagged :: source ({ let name = __outer_name ; let mut source = { let mut source = :: core :: option :: Option :: None ; :: exemel :: serialization :: PublicSource :: new (move | __events : & mut :: exemel :: serialization :: EventContext < '_ > | { (|| { if source . is_none () { let context = __events . context () ; context . limits () . check (:: exemel :: serialization :: Limit :: Depth , context . depth () . saturating_add (1)) ? ; source = :: core :: option :: Option :: Some (< () as :: exemel :: serialization :: ToXmlEvents > :: element_source (& () , name)) ; } if let :: core :: option :: Option :: Some (source) = source . as_mut () { :: exemel :: serialization :: EventSource :: next_event (source , __events) } else { :: core :: result :: Result :: Ok (:: core :: option :: Option :: None) } }) () }) } ; :: exemel :: serialization :: PublicSource :: new (move | __events : & mut :: exemel :: serialization :: EventContext < '_ > | { :: exemel :: serialization :: EventSource :: next_event (& mut source , __events) . map_err (| error | error . at_variant ("Unit")) }) } , "kind" , "Unit" , false)) , } } } } ; } ; }

@@ -1,0 +1,115 @@
+mod from_element {
+    const _ : () = {
+        mod __exemel_derive_borrowed_element_empty_500fd71a4232050e {
+            extern crate alloc ;
+            pub (super) use alloc :: {
+                borrow :: Cow , string :: String , vec :: Vec
+            } ;
+
+        } impl < '__exemel_borrow > :: exemel :: serialization :: FromXmlElementBorrowed < '__exemel_borrow > for Empty {
+            fn from_xml_element_borrowed_with_context < __ExemelSource : :: exemel :: dom :: Navigator + ? Sized + '__exemel_borrow > (elem : :: exemel :: dom :: ElementRef < '__exemel_borrow , __ExemelSource > , context : & mut :: exemel :: serialization :: Context) -> :: core :: result :: Result < Self , :: exemel :: serialization :: Error > {
+                use __exemel_derive_borrowed_element_empty_500fd71a4232050e :: Cow as __Cow ;
+                context . enter_element () ? ;
+                let result = (|| {
+                    :: exemel :: serialization :: derive_support :: dom :: reject_nil_with_context (elem , context) ? ;
+                    for attr in elem . attributes () {
+                        if ! (false) && ! (attr . local_name () == "nil" && attr . namespace_uri () == :: core :: option :: Option :: Some ("http://www.w3.org/2001/XMLSchema-instance")) {
+                            return :: core :: result :: Result :: Err (:: exemel :: serialization :: Error :: UnknownField (__exemel_derive_borrowed_element_empty_500fd71a4232050e :: String :: from (attr . local_name ()))) ;
+
+                        }
+                    } for child in elem . as_node () . child_elements () {
+                        if ! (false) {
+                            return :: core :: result :: Result :: Err (:: exemel :: serialization :: Error :: UnknownField (__exemel_derive_borrowed_element_empty_500fd71a4232050e :: String :: from (child . local_name ()))) ;
+
+                        }
+                    } :: core :: result :: Result :: Ok (Self {
+
+                    })
+                }) () ;
+                context . leave_element () ;
+                result
+            }
+        }
+    } ;
+
+} mod from_events {
+    const _ : () = {
+        mod __exemel_derive_borrowed_events_empty_500fd71a4232050e {
+            extern crate alloc ;
+            pub (super) use alloc :: {
+                borrow :: Cow , string :: String , vec :: Vec
+            } ;
+
+        } impl < '__exemel_borrow > :: exemel :: serialization :: FromXmlEventsBorrowed < '__exemel_borrow > for Empty {
+            const ROOT_LOCAL : :: core :: option :: Option < & 'static str > = :: core :: option :: Option :: None ;
+            const ROOT_NAMESPACE : :: core :: option :: Option < & 'static str > = :: core :: option :: Option :: None ;
+            fn borrowed_element_state < '__exemel_state > () -> impl :: exemel :: serialization :: BorrowedElementState < '__exemel_borrow , Self > + '__exemel_state where Self : '__exemel_state , '__exemel_borrow : '__exemel_state {
+                use __exemel_derive_borrowed_events_empty_500fd71a4232050e :: Cow as __Cow ;
+                let mut __depth = 0usize ;
+                let mut __active = :: core :: primitive :: usize :: MAX ;
+                :: exemel :: serialization :: PublicBorrowedState :: new (move | event : & :: exemel :: model :: XmlEvent < '_ , '__exemel_borrow > , context : & mut :: exemel :: serialization :: Context | {
+                    if __depth == 0 {
+                        :: exemel :: serialization :: derive_support :: borrowed_events :: reject_nil (event) ? ;
+                        let :: exemel :: model :: EventKind :: StartElement {
+                            attributes , ..
+                        } = event . kind () else {
+                            return :: core :: result :: Result :: Err (:: exemel :: serialization :: Error :: mapping ("expected borrowed root")) ;
+
+                        } ;
+                        for attr in attributes {
+                            if ! (false) && ! :: exemel :: serialization :: derive_support :: borrowed_events :: matches_name (attr . name , :: core :: option :: Option :: Some ("http://www.w3.org/2001/XMLSchema-instance") , "nil") {
+                                return :: core :: result :: Result :: Err (:: exemel :: serialization :: Error :: UnknownField (__exemel_derive_borrowed_events_empty_500fd71a4232050e :: String :: from (attr . name . local))) ;
+
+                            }
+                        } __depth = 1 ;
+                        return :: core :: result :: Result :: Ok (:: core :: option :: Option :: None) ;
+
+                    } if __depth == 1 {
+                        match event . kind () {
+                            :: exemel :: model :: EventKind :: EndElement {
+                                ..
+                            } => {
+                                return :: core :: result :: Result :: Ok (:: core :: option :: Option :: Some (Self {
+
+                                })) ;
+
+                            } :: exemel :: model :: EventKind :: Text (text) | :: exemel :: model :: EventKind :: CData (text) => {
+
+                            } :: exemel :: model :: EventKind :: EntityReference (_) => {
+                                return :: core :: result :: Result :: Err (:: exemel :: serialization :: Error :: mapping ("unexpanded entity reference")) ;
+
+                            } :: exemel :: model :: EventKind :: StartElement {
+                                name : expanded , ..
+                            } => {
+                                __active = :: core :: primitive :: usize :: MAX ;
+                                {
+                                    return :: core :: result :: Result :: Err (:: exemel :: serialization :: Error :: UnknownField (__exemel_derive_borrowed_events_empty_500fd71a4232050e :: String :: from (expanded . local))) ;
+
+                                }
+                            } _ => {
+
+                            }
+                        }
+                    } if __depth > 1 || matches ! (event . kind () , :: exemel :: model :: EventKind :: StartElement {
+                        ..
+                    }) {
+                        match __active {
+                            _ => {
+
+                            }
+                        }
+                    } match event . kind () {
+                        :: exemel :: model :: EventKind :: StartElement {
+                            ..
+                        } => __depth += 1 , :: exemel :: model :: EventKind :: EndElement {
+                            ..
+                        } => __depth -= 1 , _ => {
+
+                        }
+                    } :: core :: result :: Result :: Ok (:: core :: option :: Option :: None)
+                })
+            }
+        }
+    } ;
+
+}

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<track name="hike" xmlns="urn:geo">
+  <segment id="s1" surface="trail" difficulty="moderate" length_m="1420" gain_m="88" loss_m="12" start="09:00" end="09:35">
+    <point lat="47.0001" lon="8.0001" ele="512.4" time="09:00:00"/>
+    <point lat="47.0011" lon="8.0009" ele="519.1" time="09:05:00"/>
+    <point lat="47.0025" lon="8.0021" ele="533.7" time="09:12:00"/>
+    <point lat="47.0040" lon="8.0033" ele="560.0" time="09:20:00"/>
+  </segment>
+  <segment id="s2" surface="road" difficulty="easy" length_m="900" gain_m="10" loss_m="70" start="09:35" end="09:50">
+    <point lat="47.0040" lon="8.0033" ele="560.0" time="09:35:00"/>
+    <point lat="47.0052" lon="8.0040" ele="551.2" time="09:44:00"/>
+  </segment>
+</track>

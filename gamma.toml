@@ -1,0 +1,8 @@
+profile = "gamma"
+
+# Keep the test corpus available as a dependency, but do not mutate it.
+packages = ["exemel", "exemel_derive", "exemel_derive_impl"]
+
+# Full corpora and large stress workloads still run under ordinary cargo test.
+# Curated standards, compact charging, and security checks remain mutation eligible.
+exclude-tests = ["*_conformance", "*_stress"]

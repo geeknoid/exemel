@@ -1,0 +1,18 @@
+[package]
+name = "exemel_test_corpus"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+description = "Internal helper: test-suite support for Exemel — vendored corpora, structured generators, and load-proof timing assertions"
+publish = false
+
+[dependencies]
+zstd = { workspace = true }
+tar = { workspace = true }
+fs2 = { workspace = true }
+sha2 = { workspace = true }
+
+[lints]
+workspace = true

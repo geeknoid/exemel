@@ -1,0 +1,4 @@
+<ns:root xmlns:ns="urn:example" xmlns="urn:default">
+  <ns:child ns:attr="v">text</ns:child>
+  <plain>in default ns</plain>
+</ns:root>

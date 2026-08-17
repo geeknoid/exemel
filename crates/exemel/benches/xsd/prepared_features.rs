@@ -1,0 +1,83 @@
+fn prepared_feature_inputs(detail: &str) -> prepared_feature::PreparedFeature {
+    let (inputs, records, name) = match detail {
+        "assertions" => (assert_inputs(), 500, None),
+        "assertions-125" => (assert_inputs_n(125), 125, None),
+        "assertions-2000" => (assert_inputs_n(2000), 2000, None),
+        "all" => (all_compositor_inputs(), 300, None),
+        "wildcard" => (wildcard_inputs(), 300, None),
+        "substitution" => (substitution_group_inputs(), 300, None),
+        "pattern" => (pattern_inputs(), 300, None),
+        "bounded-ints" => (int_inputs(), 2000, None),
+        "list" => (list_type_inputs(), 300, None),
+        "union" => (union_type_inputs(), 300, None),
+        "length" => (length_facet_inputs(), 300, None),
+        "bounds" => (bounds_facet_inputs(), 300, None),
+        "whitespace" => (whitespace_facet_inputs(), 300, None),
+        "digits" => (total_digits_facet_inputs(), 300, None),
+        "datatypes" => (datatype_inputs(), 300, None),
+        "extension" => (extension_chain_inputs(), 200, None),
+        "extension-2" => (extension_depth_n(2), 50, None),
+        "extension-20" => (extension_depth_n(20), 50, None),
+        "extension-200" => (extension_depth_n(200), 50, None),
+        "restriction" => (restriction_chain_inputs(), 200, None),
+        "xsi-type" => (xsi_type_inputs(), 300, None),
+        "enum-key" => (enum_key_inputs(), 300, None),
+        "keyref" => (keyref_inputs(), 300, Some("emp")),
+        "key-fields-1" => (key_fields_n(1), 150, None),
+        "key-fields-10" => (key_fields_n(10), 150, None),
+        "key-fields-20" => (key_fields_n(20), 150, None),
+        "unique" => (unique_inputs(), 300, None),
+        "validation" => (validation_inputs(), 300, None),
+        "validation-100" => (instance_n(100), 100, None),
+        "validation-1000" => (instance_n(1000), 1000, None),
+        "validation-10000" => (instance_n(10000), 10000, None),
+        _ => panic!("unknown prepared XSD feature"),
+    };
+    prepared_feature::PreparedFeature::new(inputs, records, name)
+}
+
+prepared_benchmark!(
+    VALIDATE_PREPARED_FEATURES,
+    register_case_validate_prepared_features,
+    XSD_GROUP,
+    "validate_prepared_features",
+    [
+        assertions(prepared_feature_inputs("assertions")),
+        assertions_125(prepared_feature_inputs("assertions-125")),
+        assertions_2000(prepared_feature_inputs("assertions-2000")),
+        all(prepared_feature_inputs("all")),
+        wildcard(prepared_feature_inputs("wildcard")),
+        substitution(prepared_feature_inputs("substitution")),
+        pattern(prepared_feature_inputs("pattern")),
+        bounded_ints(prepared_feature_inputs("bounded-ints")),
+        list(prepared_feature_inputs("list")),
+        union(prepared_feature_inputs("union")),
+        length(prepared_feature_inputs("length")),
+        bounds(prepared_feature_inputs("bounds")),
+        whitespace(prepared_feature_inputs("whitespace")),
+        digits(prepared_feature_inputs("digits")),
+        datatypes(prepared_feature_inputs("datatypes")),
+        extension(prepared_feature_inputs("extension")),
+        extension_2(prepared_feature_inputs("extension-2")),
+        extension_20(prepared_feature_inputs("extension-20")),
+        extension_200(prepared_feature_inputs("extension-200")),
+        restriction(prepared_feature_inputs("restriction")),
+        xsi_type(prepared_feature_inputs("xsi-type")),
+        enum_key(prepared_feature_inputs("enum-key")),
+        keyref(prepared_feature_inputs("keyref")),
+        key_fields_1(prepared_feature_inputs("key-fields-1")),
+        key_fields_10(prepared_feature_inputs("key-fields-10")),
+        key_fields_20(prepared_feature_inputs("key-fields-20")),
+        unique(prepared_feature_inputs("unique")),
+        validation(prepared_feature_inputs("validation")),
+        validation_100(prepared_feature_inputs("validation-100")),
+        validation_1000(prepared_feature_inputs("validation-1000")),
+        validation_10000(prepared_feature_inputs("validation-10000")),
+    ],
+    fn validate_prepared_features(input: &prepared_feature::PreparedFeature) -> bool {
+        assert!(input.records() > 0);
+        let valid = input.run();
+        assert!(valid, "prepared per-feature instance must validate");
+        valid
+    }
+);

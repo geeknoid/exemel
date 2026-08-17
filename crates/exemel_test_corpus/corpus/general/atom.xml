@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en">
+  <title>Example Feed</title>
+  <link href="https://example.org/"/>
+  <updated>2026-07-11T00:00:00Z</updated>
+  <author><name>A. Author</name></author>
+  <entry>
+    <title>First &amp; foremost</title>
+    <link href="https://example.org/1"/>
+    <id>urn:uuid:1</id>
+    <summary type="html">Some &lt;b&gt;markup&lt;/b&gt; in a summary.</summary>
+  </entry>
+  <entry>
+    <title>Second</title>
+    <link href="https://example.org/2"/>
+    <id>urn:uuid:2</id>
+    <summary>Plain text summary.</summary>
+  </entry>
+</feed>

@@ -1,0 +1,357 @@
+mod from_element {
+    const _ : () = {
+        mod __exemel_derive_from_xml_empty_500fd71a4232050e {
+            extern crate alloc ;
+            pub (super) use alloc :: string :: String ;
+            pub (super) use alloc :: vec :: Vec ;
+
+        } impl :: exemel :: serialization :: FromXmlElement for Empty {
+            const ROOT_LOCAL : :: core :: option :: Option < & 'static str > = :: core :: option :: Option :: None ;
+            const ROOT_NAMESPACE : :: core :: option :: Option < & 'static str > = :: core :: option :: Option :: None ;
+            fn from_xml_element_with_context < __ExemelSource : :: exemel :: dom :: Navigator + ? Sized > (elem : :: exemel :: dom :: ElementRef < '_ , __ExemelSource > , context : & mut :: exemel :: serialization :: Context ,) -> :: core :: result :: Result < Self , :: exemel :: serialization :: Error > {
+                # [allow (unused_imports , reason = "generated reader imports Vec only when repeated fields are present")] use __exemel_derive_from_xml_empty_500fd71a4232050e :: Vec ;
+                use :: exemel :: serialization :: derive_support :: dom :: * ;
+                fn parse_scalar < T : :: exemel :: serialization :: FromXmlValue > (text : & str , local : & str , context : & :: exemel :: serialization :: Context) -> :: core :: result :: Result < T , :: exemel :: serialization :: Error > {
+                    context . limits () . check (:: exemel :: serialization :: Limit :: ScalarBytes , text . len ()) ? ;
+                    T :: parse_xml_value (text) . map_err (| error | :: exemel :: serialization :: Error :: invalid_value (local , error))
+                } fn read_scalar_element < T : :: exemel :: serialization :: FromXmlValue , S : :: exemel :: dom :: Navigator + ? Sized > (elem : :: exemel :: dom :: ElementRef < '_ , S > , local : & str , context : & mut :: exemel :: serialization :: Context ,) -> :: core :: result :: Result < T , :: exemel :: serialization :: Error > {
+                    context . enter_element () ? ;
+                    let result = (|| {
+                        reject_nil_with_context (elem , context) ? ;
+                        let text = string_value_cow (elem , context) ? ;
+                        parse_scalar :: < T > (& text , local , context)
+                    }) () ;
+                    context . leave_element () ;
+                    result
+                } fn read_custom_scalar_element < T , S : :: exemel :: dom :: Navigator + ? Sized > (elem : :: exemel :: dom :: ElementRef < '_ , S > , context : & mut :: exemel :: serialization :: Context , parse : impl FnOnce (& str) -> :: core :: result :: Result < T , :: exemel :: serialization :: Error > ,) -> :: core :: result :: Result < T , :: exemel :: serialization :: Error > {
+                    context . enter_element () ? ;
+                    let result = (|| {
+                        reject_nil_with_context (elem , context) ? ;
+                        let text = string_value_cow (elem , context) ? ;
+                        parse (& text)
+                    }) () ;
+                    context . leave_element () ;
+                    result
+                } context . enter_element () ? ;
+                let result = (|| {
+                    reject_nil_with_context (elem , context) ? ;
+                    for node in elem . attributes () {
+                        match (node . local_name () , node . namespace_uri ()) {
+                            _ => {
+                                if ! is_expanded_name (node . as_node () , :: core :: option :: Option :: Some ("http://www.w3.org/2001/XMLSchema-instance") , "nil") {
+                                    return :: core :: result :: Result :: Err (error_for_node ("unknown attribute" , node . as_node ()) . into ()) ;
+
+                                }
+                            }
+                        }
+                    } for child in elem . as_node () . child_elements () {
+                        return :: core :: result :: Result :: Err (error_for_node ("unknown element" , child . as_node ()) . into ()) ;
+
+                    } :: core :: result :: Result :: Ok (Self {
+
+                    })
+                }) () ;
+                context . leave_element () ;
+                result
+            }
+        } impl :: exemel :: serialization :: derive_support :: field_routing :: FromXmlElementFields for Empty {
+            const DENY_UNKNOWN : bool = true ;
+            const NAMES : & 'static [:: exemel :: serialization :: derive_support :: field_routing :: FieldName] = {
+                let names : & 'static [:: exemel :: serialization :: derive_support :: field_routing :: FieldName] = & [] ;
+                :: exemel :: serialization :: derive_support :: field_routing :: validate_static (names) ;
+                names
+            } ;
+            fn read_fields < __ExemelSource : :: exemel :: dom :: Navigator + ? Sized > (elem : :: exemel :: dom :: ElementRef < '_ , __ExemelSource > , context : & mut :: exemel :: serialization :: Context , _reserved : & [:: exemel :: serialization :: derive_support :: field_routing :: FieldName] ,) -> :: core :: result :: Result < Self , :: exemel :: serialization :: Error > {
+                # [allow (unused_imports , reason = "generated reader imports Vec only when repeated fields are present")] use __exemel_derive_from_xml_empty_500fd71a4232050e :: Vec ;
+                use :: exemel :: serialization :: derive_support :: dom :: * ;
+                fn parse_scalar < T : :: exemel :: serialization :: FromXmlValue > (text : & str , local : & str , context : & :: exemel :: serialization :: Context) -> :: core :: result :: Result < T , :: exemel :: serialization :: Error > {
+                    context . limits () . check (:: exemel :: serialization :: Limit :: ScalarBytes , text . len ()) ? ;
+                    T :: parse_xml_value (text) . map_err (| error | :: exemel :: serialization :: Error :: invalid_value (local , error))
+                } fn read_scalar_element < T : :: exemel :: serialization :: FromXmlValue , S : :: exemel :: dom :: Navigator + ? Sized > (elem : :: exemel :: dom :: ElementRef < '_ , S > , local : & str , context : & mut :: exemel :: serialization :: Context ,) -> :: core :: result :: Result < T , :: exemel :: serialization :: Error > {
+                    context . enter_element () ? ;
+                    let result = (|| {
+                        reject_nil_with_context (elem , context) ? ;
+                        let text = string_value_cow (elem , context) ? ;
+                        parse_scalar :: < T > (& text , local , context)
+                    }) () ;
+                    context . leave_element () ;
+                    result
+                } fn read_custom_scalar_element < T , S : :: exemel :: dom :: Navigator + ? Sized > (elem : :: exemel :: dom :: ElementRef < '_ , S > , context : & mut :: exemel :: serialization :: Context , parse : impl FnOnce (& str) -> :: core :: result :: Result < T , :: exemel :: serialization :: Error > ,) -> :: core :: result :: Result < T , :: exemel :: serialization :: Error > {
+                    context . enter_element () ? ;
+                    let result = (|| {
+                        reject_nil_with_context (elem , context) ? ;
+                        let text = string_value_cow (elem , context) ? ;
+                        parse (& text)
+                    }) () ;
+                    context . leave_element () ;
+                    result
+                } :: core :: result :: Result :: Ok (Self {
+
+                })
+            }
+        }
+    } ;
+
+} mod from_events {
+    const _ : () = {
+        mod __exemel_derive_from_xml_events_empty_500fd71a4232050e {
+            extern crate alloc ;
+            # [allow (unused_imports , reason = "generated event reader imports String and Vec regardless of which field kinds are present")] pub (super) use alloc :: {
+                string :: String , vec :: Vec
+            } ;
+
+        } impl :: exemel :: serialization :: FromXmlEvents for Empty {
+            const ROOT_LOCAL : :: core :: option :: Option < & 'static str > = :: core :: option :: Option :: None ;
+            const ROOT_NAMESPACE : :: core :: option :: Option < & 'static str > = :: core :: option :: Option :: None ;
+            fn element_state () -> impl :: exemel :: serialization :: ElementState < Self > {
+                Self :: __exemel_from_xml_events_state (true)
+            }
+        } impl Empty {
+            fn __exemel_from_xml_events_state (__exemel_deny : :: core :: primitive :: bool ,) -> impl :: exemel :: serialization :: ElementState < Self > {
+                let mut __depth = 0usize ;
+                let mut __active = :: core :: primitive :: usize :: MAX ;
+                let mut __scalar = __exemel_derive_from_xml_events_empty_500fd71a4232050e :: String :: new () ;
+                let mut __nil = false ;
+                :: exemel :: serialization :: PublicState :: new (move | event : & :: exemel :: model :: XmlEvent < '_ , '_ > , context : & mut :: exemel :: serialization :: Context | -> :: core :: result :: Result < :: core :: option :: Option < Self > , :: exemel :: serialization :: Error > {
+                    if __depth == 0 {
+                        let :: exemel :: model :: EventKind :: StartElement {
+                            attributes , ..
+                        } = event . kind () else {
+                            return :: core :: result :: Result :: Err (:: exemel :: serialization :: Error :: mapping ("expected an XML element")) ;
+
+                        } ;
+                        :: exemel :: serialization :: derive_support :: borrowed_events :: reject_nil (event) ? ;
+                        let mut __unknown_attribute = :: core :: option :: Option :: < & str > :: None ;
+                        for attr in attributes {
+                            match (attr . name . namespace , attr . name . local) {
+                                _ => {
+                                    if __unknown_attribute . is_none () && ! :: exemel :: serialization :: derive_support :: borrowed_events :: matches_name (attr . name , :: core :: option :: Option :: Some ("http://www.w3.org/2001/XMLSchema-instance") , "nil") {
+                                        __unknown_attribute = :: core :: option :: Option :: Some (attr . name . local) ;
+
+                                    }
+                                }
+                            }
+                        } if __exemel_deny {
+                            if let :: core :: option :: Option :: Some (local) = __unknown_attribute {
+                                return :: core :: result :: Result :: Err (:: exemel :: serialization :: Error :: UnknownField (__exemel_derive_from_xml_events_empty_500fd71a4232050e :: String :: from (local) ,)) ;
+
+                            }
+                        } __depth = 1 ;
+                        return :: core :: result :: Result :: Ok (:: core :: option :: Option :: None) ;
+
+                    } if __depth == 1 {
+                        match event . kind () {
+                            :: exemel :: model :: EventKind :: EndElement {
+                                ..
+                            } => {
+                                return :: core :: result :: Result :: Ok (:: core :: option :: Option :: Some (Self {
+
+                                })) ;
+
+                            } :: exemel :: model :: EventKind :: Text (text) | :: exemel :: model :: EventKind :: CData (text) => {
+
+                            } :: exemel :: model :: EventKind :: EntityReference (_) => {
+                                return :: core :: result :: Result :: Err (:: exemel :: serialization :: Error :: mapping ("unexpanded entity reference")) ;
+
+                            } :: exemel :: model :: EventKind :: StartElement {
+                                name : expanded , ..
+                            } => {
+                                match (expanded . namespace , expanded . local) {
+                                    _ => {
+                                        if __exemel_deny {
+                                            return :: core :: result :: Result :: Err (:: exemel :: serialization :: Error :: UnknownField (__exemel_derive_from_xml_events_empty_500fd71a4232050e :: String :: from (expanded . local) ,)) ;
+
+                                        } else {
+                                            __active = :: core :: primitive :: usize :: MAX ;
+
+                                        }
+                                    }
+                                }
+                            } _ => {
+
+                            }
+                        }
+                    } if __depth > 1 || matches ! (event . kind () , :: exemel :: model :: EventKind :: StartElement {
+                        ..
+                    }) {
+                        match __active {
+                            _ => {
+
+                            }
+                        }
+                    } match event . kind () {
+                        :: exemel :: model :: EventKind :: StartElement {
+                            ..
+                        } => __depth += 1 , :: exemel :: model :: EventKind :: EndElement {
+                            ..
+                        } => __depth -= 1 , _ => {
+
+                        }
+                    } :: core :: result :: Result :: Ok (:: core :: option :: Option :: None)
+                })
+            }
+        } impl :: exemel :: serialization :: derive_support :: field_routing :: FromXmlEventsFields for Empty {
+            const DENY_UNKNOWN : bool = true ;
+            const NAMES : & 'static [:: exemel :: serialization :: derive_support :: field_routing :: FieldName] = {
+                let names : & 'static [:: exemel :: serialization :: derive_support :: field_routing :: FieldName] = & [] ;
+                :: exemel :: serialization :: derive_support :: field_routing :: validate_static (names) ;
+                names
+            } ;
+            fn fields_state () -> impl :: exemel :: serialization :: ElementState < Self > {
+                Self :: __exemel_from_xml_events_state (false)
+            }
+        }
+    } ;
+
+} mod to_element {
+    const _ : () = {
+        mod __exemel_derive_to_xml_empty_500fd71a4232050e {
+            extern crate alloc ;
+            pub (super) use alloc :: string :: String ;
+
+        } impl :: exemel :: serialization :: ToXmlElement for Empty {
+            const ROOT_LOCAL : :: core :: option :: Option < & 'static str > = :: core :: option :: Option :: None ;
+            const ROOT_NAMESPACE : :: core :: option :: Option < & 'static str > = :: core :: option :: Option :: None ;
+            const ROOT_PREFIX : :: core :: option :: Option < & 'static str > = :: core :: option :: Option :: None ;
+            fn to_xml_document (& self , root : :: exemel :: model :: XmlName < '_ >) -> :: core :: result :: Result < :: exemel :: dom :: Document , :: exemel :: serialization :: Error > {
+                let mut doc = :: exemel :: dom :: Document :: new () ? ;
+                let local = match :: core :: option :: Option :: None {
+                    :: core :: option :: Option :: Some (local) => local , :: core :: option :: Option :: None => root . local ,
+                } ;
+                self . append_xml_element (& mut doc . root_mut () . into_node () , :: exemel :: model :: XmlName {
+                    local , namespace : < Self as :: exemel :: serialization :: ToXmlElement > :: ROOT_NAMESPACE . or (root . namespace) , prefix : < Self as :: exemel :: serialization :: ToXmlElement > :: ROOT_PREFIX . or (root . prefix)
+                }) ? ;
+                :: core :: result :: Result :: Ok (doc)
+            } fn append_xml_element_with_context < '__exemel_parent > (& self , parent : & '__exemel_parent mut :: exemel :: dom :: NodeMut < '_ > , name : :: exemel :: model :: XmlName < '_ > , context : & mut :: exemel :: serialization :: Context ,) -> :: core :: result :: Result < :: exemel :: dom :: ElementMut < '__exemel_parent > , :: exemel :: serialization :: Error > {
+                # [allow (unused_imports , reason = "generated DOM writer imports String only when scalar fields are present")] use __exemel_derive_to_xml_empty_500fd71a4232050e :: String ;
+                context . enter_element () ? ;
+                let result = (| context : & mut :: exemel :: serialization :: Context | {
+                    let parent = parent ;
+                    let mut elem = parent . append_element_ns (name . namespace , name . prefix , name . local) ? ;
+                    :: core :: result :: Result :: Ok (elem)
+                }) (context) ;
+                context . leave_element () ;
+                result
+            } fn to_xml_element_string (& self , root : :: exemel :: model :: XmlName < '_ >) -> :: core :: result :: Result < __exemel_derive_to_xml_empty_500fd71a4232050e :: String , :: exemel :: serialization :: Error > {
+                let mut out = __exemel_derive_to_xml_empty_500fd71a4232050e :: String :: with_capacity (32usize) ;
+                let __exemel_root_local = match :: core :: option :: Option :: None {
+                    :: core :: option :: Option :: Some (local) => local , :: core :: option :: Option :: None => root . local ,
+                } ;
+                self . write_xml_element (:: exemel :: model :: XmlName {
+                    local : __exemel_root_local , namespace : < Self as :: exemel :: serialization :: ToXmlElement > :: ROOT_NAMESPACE . or (root . namespace) , prefix : < Self as :: exemel :: serialization :: ToXmlElement > :: ROOT_PREFIX . or (root . prefix)
+                } , & mut out) ? ;
+                :: core :: result :: Result :: Ok (out)
+            } fn write_xml_element_with_context (& self , name : :: exemel :: model :: XmlName < '_ > , out : & mut __exemel_derive_to_xml_empty_500fd71a4232050e :: String , context : & mut :: exemel :: serialization :: Context ,) -> :: core :: result :: Result < () , :: exemel :: serialization :: Error > {
+                use :: exemel :: serialization :: derive_support :: dom :: * ;
+                :: exemel :: serialization :: derive_support :: borrowed_events :: validate_name (name) ? ;
+                let :: exemel :: model :: XmlName {
+                    local , namespace , prefix
+                } = name ;
+                context . enter_element () ? ;
+                let __previous_default_namespace = context . has_default_namespace () ;
+                if prefix . is_none () {
+                    context . replace_default_namespace (namespace . is_some ()) ;
+
+                } let result = (|| {
+                    out . push ('<') ;
+                    write_name (local , prefix , out) ;
+                    if let :: core :: option :: Option :: Some (namespace) = namespace {
+                        match prefix {
+                            :: core :: option :: Option :: Some (prefix) => {
+                                out . push_str (" xmlns:") ;
+                                out . push_str (prefix) ;
+                                out . push_str ("=\"") ;
+
+                            } :: core :: option :: Option :: None => out . push_str (" xmlns=\"") ,
+                        } esc_attr (namespace , out) ;
+                        out . push ('"') ; } else if prefix . is_none () && __previous_default_namespace { out . push_str (" xmlns=\"\"") ;
+
+                    } out . push ('>') ;
+                    out . push_str ("</") ;
+                    write_name (local , prefix , out) ;
+                    out . push ('>') ;
+                    :: core :: result :: Result :: Ok (())
+                }) () ;
+                context . replace_default_namespace (__previous_default_namespace) ;
+                context . leave_element () ;
+                result
+            }
+        } impl :: exemel :: serialization :: derive_support :: field_routing :: ToXmlElementFields for Empty {
+            const NAMES : & 'static [:: exemel :: serialization :: derive_support :: field_routing :: FieldName] = {
+                let names : & 'static [:: exemel :: serialization :: derive_support :: field_routing :: FieldName] = & [] ;
+                :: exemel :: serialization :: derive_support :: field_routing :: validate_static (names) ;
+                names
+            } ;
+            fn write_attributes (& self , out : & mut __exemel_derive_to_xml_empty_500fd71a4232050e :: String , context : & mut :: exemel :: serialization :: Context) -> :: core :: result :: Result < () , :: exemel :: serialization :: Error > {
+                use :: exemel :: serialization :: derive_support :: dom :: * ;
+                :: core :: result :: Result :: Ok (())
+            } fn write_content (& self , out : & mut __exemel_derive_to_xml_empty_500fd71a4232050e :: String , context : & mut :: exemel :: serialization :: Context) -> :: core :: result :: Result < () , :: exemel :: serialization :: Error > {
+                use :: exemel :: serialization :: derive_support :: dom :: * ;
+                :: core :: result :: Result :: Ok (())
+            } fn append_attributes (& self , elem : & mut :: exemel :: dom :: ElementMut < '_ > , context : & mut :: exemel :: serialization :: Context) -> :: core :: result :: Result < () , :: exemel :: serialization :: Error > {
+                # [allow (unused_imports , reason = "generated DOM attribute writer imports String only when scalar attributes are present")] use __exemel_derive_to_xml_empty_500fd71a4232050e :: String ;
+                :: core :: result :: Result :: Ok (())
+            } fn append_content (& self , elem : & mut :: exemel :: dom :: ElementMut < '_ > , context : & mut :: exemel :: serialization :: Context) -> :: core :: result :: Result < () , :: exemel :: serialization :: Error > {
+                # [allow (unused_imports , reason = "generated DOM content writer imports String only when scalar content is present")] use __exemel_derive_to_xml_empty_500fd71a4232050e :: String ;
+                :: core :: result :: Result :: Ok (())
+            }
+        }
+    } ;
+
+} mod to_events {
+    const _ : () = {
+        mod __exemel_derive_to_xml_events_empty_500fd71a4232050e {
+            extern crate alloc ;
+            pub (super) use alloc :: {
+                string :: String , vec :: Vec
+            } ;
+
+        } impl :: exemel :: serialization :: ToXmlEvents for Empty {
+            const ROOT_LOCAL : :: core :: option :: Option < & 'static str > = :: core :: option :: Option :: None ;
+            const ROOT_NAMESPACE : :: core :: option :: Option < & 'static str > = :: core :: option :: Option :: None ;
+            const ROOT_PREFIX : :: core :: option :: Option < & 'static str > = :: core :: option :: Option :: None ;
+            fn element_source < '__exemel_events_0 > (& '__exemel_events_0 self , __name : :: exemel :: model :: XmlName < '__exemel_events_0 >) -> impl :: exemel :: serialization :: EventSource + '__exemel_events_0 {
+                let mut __stage = 0usize ;
+                let mut __index = 0usize ;
+                let mut __part = 0usize ;
+                :: exemel :: serialization :: PublicSource :: new (move | __events : & mut :: exemel :: serialization :: EventContext < '_ > | -> :: core :: result :: Result < :: core :: option :: Option < :: exemel :: serialization :: GeneratedEvent > , :: exemel :: serialization :: Error > {
+                    loop {
+                        match __stage {
+                            0 => {
+                                let context = __events . context () ;
+                                context . limits () . check (:: exemel :: serialization :: Limit :: Depth , context . depth () . saturating_add (1)) ? ;
+                                __stage = 1 ;
+                                let mut __attrs = __exemel_derive_to_xml_events_empty_500fd71a4232050e :: Vec :: new () ;
+                                return __events . start (__name , __attrs) . map (:: core :: option :: Option :: Some) ;
+
+                            } 1usize => {
+                                __stage = 2usize ;
+                                return __events . end (__name) . map (:: core :: option :: Option :: Some) ;
+
+                            } _ => return :: core :: result :: Result :: Ok (:: core :: option :: Option :: None) ,
+                        }
+                    }
+                })
+            } fn write_direct (& self , __name : :: exemel :: model :: XmlName < '_ > , __writer : & mut :: exemel :: serialization :: DirectWriter < '_ > ,) -> :: core :: result :: Result < () , :: exemel :: serialization :: Error > {
+                let __attrs = {
+                    let context = __writer . context () ;
+                    context . limits () . check (:: exemel :: serialization :: Limit :: Depth , context . depth () . saturating_add (1)) ? ;
+                    let mut __attrs = __exemel_derive_to_xml_events_empty_500fd71a4232050e :: Vec :: new () ;
+                    __attrs
+                } ;
+                __writer . start (__name , __attrs) ? ;
+                __writer . end (__name)
+            }
+        } impl :: exemel :: serialization :: derive_support :: field_routing :: ToXmlEventsFields for Empty {
+            const NAMES : & 'static [:: exemel :: serialization :: derive_support :: field_routing :: FieldName] = {
+                let names : & 'static [:: exemel :: serialization :: derive_support :: field_routing :: FieldName] = & [] ;
+                :: exemel :: serialization :: derive_support :: field_routing :: validate_static (names) ;
+                names
+            } ;
+            fn fields_source < '__exemel_events_0 > (& '__exemel_events_0 self , __name : :: exemel :: model :: XmlName < '__exemel_events_0 >) -> impl :: exemel :: serialization :: EventSource + '__exemel_events_0 {
+                < Self as :: exemel :: serialization :: ToXmlEvents > :: element_source (self , __name)
+            }
+        }
+    } ;
+
+}

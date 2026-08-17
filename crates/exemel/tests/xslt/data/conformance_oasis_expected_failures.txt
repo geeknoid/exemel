@@ -1,0 +1,19 @@
+# Unresolved OASIS mismatches, NOT accepted conformance deviations.
+# Case-level review, fixture hashes and skip inventory:
+# tests/xslt/data/conformance_oasis_adjudication.json
+# Remove an ID only after a defect fix or a documented case-specific reference review.
+# Thirteen blocked positive cases: two missing included stylesheets and
+# eleven using the same malformed ISO-2022-JP source. Do not count these as passes.
+Include__78295
+Include__78296
+Output__78222
+Output__78223
+Output__78224
+Output__78225
+Output__78226
+Output__78227
+Output__78229
+Output__84019
+Output__84020
+Output__84021
+Output__84022
