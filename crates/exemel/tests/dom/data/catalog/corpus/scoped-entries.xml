@@ -1,0 +1,1 @@
+<catalog xml:base="https://cache.test/root/"><system systemId="urn:item" uri="item.xsd"/><uri name="urn:escaped" uri="item.xsd?x=1&amp;y=2"/></catalog>

@@ -1,0 +1,54 @@
+fn register(criterion: &mut Criterion) {
+    let mut group = criterion.benchmark_group(DERIVE_GROUP);
+    register_to_xml(&mut group);
+    register_from_xml(&mut group);
+    register_to_xml_attributes(&mut group);
+    register_from_xml_attributes(&mut group);
+    register_to_xml_nested(&mut group);
+    register_from_xml_nested(&mut group);
+    register_to_xml_namespaced(&mut group);
+    register_from_xml_namespaced(&mut group);
+    register_from_xml_deny_unknown(&mut group);
+    register_to_xml_scale(&mut group);
+    register_from_xml_scale(&mut group);
+    register_from_xml_scalar(&mut group);
+    register_to_xml_binary(&mut group);
+    register_from_xml_capture(&mut group);
+    group.finish();
+
+    let mut group = criterion.benchmark_group(MAPPING_GROUP);
+    register_ordinary_prepared_decode(&mut group);
+    register_ordinary_parse_decode(&mut group);
+    register_ordinary_encode_streamed(&mut group);
+    register_ordinary_encode_retained(&mut group);
+    register_flat1_prepared_decode(&mut group);
+    register_flat1_parse_decode(&mut group);
+    register_flat1_encode_streamed(&mut group);
+    register_flat1_encode_retained(&mut group);
+    register_flat8_prepared_decode(&mut group);
+    register_flat8_parse_decode(&mut group);
+    register_flat8_encode_streamed(&mut group);
+    register_flat8_encode_retained(&mut group);
+    register_flat32_prepared_decode(&mut group);
+    register_flat32_parse_decode(&mut group);
+    register_flat32_encode_streamed(&mut group);
+    register_flat32_encode_retained(&mut group);
+    group.finish();
+
+    let mut group = criterion.benchmark_group(RECORDS_GROUP);
+    register_contacts_to_string(&mut group);
+    register_contacts_to_bytes(&mut group);
+    register_contacts_to_writer(&mut group);
+    register_contacts_from_string(&mut group);
+    register_contacts_from_bytes(&mut group);
+    register_contacts_from_borrowed(&mut group);
+    register_ten_fields_to_string(&mut group);
+    register_ten_fields_to_bytes(&mut group);
+    register_ten_fields_to_writer(&mut group);
+    register_ten_fields_from_string(&mut group);
+    register_ten_fields_from_bytes(&mut group);
+    register_ten_fields_from_borrowed(&mut group);
+    register_snapshot_refcell(&mut group);
+    register_snapshot_mutex(&mut group);
+    group.finish();
+}

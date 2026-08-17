@@ -1,0 +1,78 @@
+mod from_element {
+    const _ : () = {
+        impl :: exemel :: serialization :: FromXmlElement for Unit {
+            const ROOT_LOCAL : :: core :: option :: Option < & 'static str > = :: core :: option :: Option :: None ;
+            const ROOT_NAMESPACE : :: core :: option :: Option < & 'static str > = :: core :: option :: Option :: None ;
+            const IS_OPTION : :: core :: primitive :: bool = < () as :: exemel :: serialization :: FromXmlElement > :: IS_OPTION ;
+            fn from_xml_element_with_context < __ExemelSource : :: exemel :: dom :: Navigator + ? Sized > (elem : :: exemel :: dom :: ElementRef < '_ , __ExemelSource > , context : & mut :: exemel :: serialization :: Context ,) -> :: core :: result :: Result < Self , :: exemel :: serialization :: Error > {
+                < () as :: exemel :: serialization :: FromXmlElement > :: from_xml_element_with_context (elem , context) . map (| () | Self)
+            }
+        }
+    } ;
+
+} mod from_events {
+    const _ : () = {
+        impl :: exemel :: serialization :: FromXmlEvents for Unit {
+            const ROOT_LOCAL : :: core :: option :: Option < & 'static str > = :: core :: option :: Option :: None ;
+            const ROOT_NAMESPACE : :: core :: option :: Option < & 'static str > = :: core :: option :: Option :: None ;
+            const IS_OPTION : :: core :: primitive :: bool = < () as :: exemel :: serialization :: FromXmlEvents > :: IS_OPTION ;
+            fn element_state () -> impl :: exemel :: serialization :: ElementState < Self > {
+                let mut state = < () as :: exemel :: serialization :: FromXmlEvents > :: element_state () ;
+                :: exemel :: serialization :: PublicState :: new (move | event : & :: exemel :: model :: XmlEvent < '_ , '_ > , context : & mut :: exemel :: serialization :: Context | {
+                    :: exemel :: serialization :: ElementState :: push_event (& mut state , event , context) . map (| value | value . map (| () | Self))
+                })
+            }
+        }
+    } ;
+
+} mod to_element {
+    const _ : () = {
+        mod __exemel_derive_delegate_to_element_unit_8f26e0f086cc2787 {
+            extern crate alloc ;
+            pub (super) use alloc :: string :: String ;
+
+        } impl :: exemel :: serialization :: ToXmlElement for Unit {
+            const ROOT_LOCAL : :: core :: option :: Option < & 'static str > = :: core :: option :: Option :: None ;
+            const ROOT_NAMESPACE : :: core :: option :: Option < & 'static str > = :: core :: option :: Option :: None ;
+            const ROOT_PREFIX : :: core :: option :: Option < & 'static str > = :: core :: option :: Option :: None ;
+            const IS_OPTION : :: core :: primitive :: bool = < () as :: exemel :: serialization :: ToXmlElement > :: IS_OPTION ;
+            fn append_xml_element_with_context < '__exemel_borrow > (& self , parent : & '__exemel_borrow mut :: exemel :: dom :: NodeMut < '_ > , name : :: exemel :: model :: XmlName < '_ > , context : & mut :: exemel :: serialization :: Context ,) -> :: core :: result :: Result < :: exemel :: dom :: ElementMut < '__exemel_borrow > , :: exemel :: serialization :: Error > {
+                < () as :: exemel :: serialization :: ToXmlElement > :: append_xml_element_with_context (& () , parent , name , context)
+            } fn write_xml_element_with_context (& self , name : :: exemel :: model :: XmlName < '_ > , out : & mut __exemel_derive_delegate_to_element_unit_8f26e0f086cc2787 :: String , context : & mut :: exemel :: serialization :: Context ,) -> :: core :: result :: Result < () , :: exemel :: serialization :: Error > {
+                < () as :: exemel :: serialization :: ToXmlElement > :: write_xml_element_with_context (& () , name , out , context)
+            }
+        }
+    } ;
+
+} mod to_events {
+    const _ : () = {
+        mod __exemel_derive_delegate_to_events_unit_8f26e0f086cc2787 {
+            extern crate alloc ;
+            pub (super) use alloc :: string :: String ;
+
+        } impl :: exemel :: serialization :: ToXmlEvents for Unit {
+            const ROOT_LOCAL : :: core :: option :: Option < & 'static str > = :: core :: option :: Option :: None ;
+            const ROOT_NAMESPACE : :: core :: option :: Option < & 'static str > = :: core :: option :: Option :: None ;
+            const ROOT_PREFIX : :: core :: option :: Option < & 'static str > = :: core :: option :: Option :: None ;
+            const IS_OPTION : :: core :: primitive :: bool = < () as :: exemel :: serialization :: ToXmlEvents > :: IS_OPTION ;
+            fn element_source < '__exemel_borrow > (& '__exemel_borrow self , name : :: exemel :: model :: XmlName < '__exemel_borrow >) -> impl :: exemel :: serialization :: EventSource + '__exemel_borrow {
+                let mut source = :: core :: option :: Option :: None ;
+                :: exemel :: serialization :: PublicSource :: new (move | __events : & mut :: exemel :: serialization :: EventContext < '_ > | {
+                    (|| {
+                        if source . is_none () {
+                            let context = __events . context () ;
+                            context . limits () . check (:: exemel :: serialization :: Limit :: Depth , context . depth () . saturating_add (1)) ? ;
+                            source = :: core :: option :: Option :: Some (< () as :: exemel :: serialization :: ToXmlEvents > :: element_source (& () , name)) ;
+
+                        } if let :: core :: option :: Option :: Some (source) = source . as_mut () {
+                            :: exemel :: serialization :: EventSource :: next_event (source , __events)
+                        } else {
+                            :: core :: result :: Result :: Ok (:: core :: option :: Option :: None)
+                        }
+                    }) ()
+                })
+            }
+        }
+    } ;
+
+}

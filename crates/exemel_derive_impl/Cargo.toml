@@ -1,0 +1,31 @@
+[package]
+name = "exemel_derive_impl"
+version.workspace = true
+authors.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+documentation = "https://docs.rs/exemel_derive_impl"
+description = "Code generation for the exemel_derive proc-macro crate (internal implementation detail)"
+keywords.workspace = true
+categories.workspace = true
+readme = "README.md"
+include = ["src/**", "tests/**", "README.md", "LICENSE"]
+
+[dependencies]
+ahash = { workspace = true }
+syn = { workspace = true, features = ["full"] }
+quote = { workspace = true }
+proc-macro2 = { workspace = true }
+
+[dev-dependencies]
+bolero = { workspace = true }
+proc-macro2 = { workspace = true, features = ["span-locations"] }
+
+# The crate has no Cargo features to list.
+[package.metadata.docs.rs]
+rustdoc-args = ["--cfg", "docsrs"]
+
+[lints]
+workspace = true

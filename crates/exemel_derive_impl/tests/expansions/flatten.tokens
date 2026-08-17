@@ -1,0 +1,1060 @@
+mod from_element {
+    const _ : () = {
+        # [allow (non_camel_case_types , reason = "generated flatten helper")] const _ : () = {
+            struct __ExemelFlattenFields___exemel_derive_flatten_read_record_8a4ff2bd9c13498c < T > {
+                regular : T , output_only : Output , header : Header , extra : Extra , input_only : Input , attributes : Attributes , children : Children , text : Text , __exemel_marker : :: core :: marker :: PhantomData < fn () -> (* const T ,) >
+            } impl < T > :: core :: default :: Default for __ExemelFlattenFields___exemel_derive_flatten_read_record_8a4ff2bd9c13498c < T > where Record < T > : :: core :: default :: Default {
+                fn default () -> Self {
+                    let value : Record < T > = :: core :: default :: Default :: default () ;
+                    Self {
+                        regular : value . regular , header : value . header , extra : value . extra , output_only : value . output_only , input_only : value . input_only , attributes : value . attributes , children : value . children , text : value . text , __exemel_marker : :: core :: marker :: PhantomData
+                    }
+                }
+            } mod __exemel_derive_from_xml___exemelflattenfields___exemel_derive_flatten_read_record_8a4ff2bd9c13498c_e9796964ada43d71 {
+                extern crate alloc ;
+                pub (super) use alloc :: string :: String ;
+                pub (super) use alloc :: vec :: Vec ;
+
+            } impl < T > crate :: facade :: serialization :: FromXmlElement for __ExemelFlattenFields___exemel_derive_flatten_read_record_8a4ff2bd9c13498c < T > where T : crate :: facade :: serialization :: FromXmlValue , T : crate :: facade :: serialization :: FromXmlValue , __ExemelFlattenFields___exemel_derive_flatten_read_record_8a4ff2bd9c13498c < T > : :: core :: default :: Default {
+                const ROOT_LOCAL : :: core :: option :: Option < & 'static str > = :: core :: option :: Option :: None ;
+                const ROOT_NAMESPACE : :: core :: option :: Option < & 'static str > = :: core :: option :: Option :: None ;
+                fn from_xml_element_with_context < __ExemelSource : crate :: facade :: dom :: Navigator + ? Sized > (elem : crate :: facade :: dom :: ElementRef < '_ , __ExemelSource > , context : & mut crate :: facade :: serialization :: Context ,) -> :: core :: result :: Result < Self , crate :: facade :: serialization :: Error > {
+                    use crate :: facade :: serialization :: derive_support :: dom :: reject_nil_with_context ;
+                    context . enter_element () ? ;
+                    let result = (|| {
+                        reject_nil_with_context (elem , context) ? ;
+                        < Self as crate :: facade :: serialization :: derive_support :: field_routing :: FromXmlElementFields > :: read_fields (elem , context , & [] ,)
+                    }) () ;
+                    context . leave_element () ;
+                    result
+                }
+            } impl < T > crate :: facade :: serialization :: derive_support :: field_routing :: FromXmlElementFields for __ExemelFlattenFields___exemel_derive_flatten_read_record_8a4ff2bd9c13498c < T > where T : crate :: facade :: serialization :: FromXmlValue , T : crate :: facade :: serialization :: FromXmlValue , __ExemelFlattenFields___exemel_derive_flatten_read_record_8a4ff2bd9c13498c < T > : :: core :: default :: Default {
+                const DENY_UNKNOWN : bool = false ;
+                const NAMES : & 'static [crate :: facade :: serialization :: derive_support :: field_routing :: FieldName] = {
+                    let names : & 'static [crate :: facade :: serialization :: derive_support :: field_routing :: FieldName] = & [crate :: facade :: serialization :: derive_support :: field_routing :: FieldName :: Name (crate :: facade :: serialization :: derive_support :: field_routing :: FieldKind :: Element , "regular" , :: core :: option :: Option :: None) , crate :: facade :: serialization :: derive_support :: field_routing :: FieldName :: Name (crate :: facade :: serialization :: derive_support :: field_routing :: FieldKind :: Attribute , "regular" , :: core :: option :: Option :: None)] ;
+                    crate :: facade :: serialization :: derive_support :: field_routing :: validate_static (names) ;
+                    names
+                } ;
+                fn read_fields < __ExemelSource : crate :: facade :: dom :: Navigator + ? Sized > (elem : crate :: facade :: dom :: ElementRef < '_ , __ExemelSource > , context : & mut crate :: facade :: serialization :: Context , _reserved : & [crate :: facade :: serialization :: derive_support :: field_routing :: FieldName] ,) -> :: core :: result :: Result < Self , crate :: facade :: serialization :: Error > {
+                    # [allow (unused_imports , reason = "generated reader imports Vec only when repeated fields are present")] use __exemel_derive_from_xml___exemelflattenfields___exemel_derive_flatten_read_record_8a4ff2bd9c13498c_e9796964ada43d71 :: Vec ;
+                    use crate :: facade :: serialization :: derive_support :: dom :: * ;
+                    fn parse_scalar < T : crate :: facade :: serialization :: FromXmlValue > (text : & str , local : & str , context : & crate :: facade :: serialization :: Context) -> :: core :: result :: Result < T , crate :: facade :: serialization :: Error > {
+                        context . limits () . check (crate :: facade :: serialization :: Limit :: ScalarBytes , text . len ()) ? ;
+                        T :: parse_xml_value (text) . map_err (| error | crate :: facade :: serialization :: Error :: invalid_value (local , error))
+                    } fn read_scalar_element < T : crate :: facade :: serialization :: FromXmlValue , S : crate :: facade :: dom :: Navigator + ? Sized > (elem : crate :: facade :: dom :: ElementRef < '_ , S > , local : & str , context : & mut crate :: facade :: serialization :: Context ,) -> :: core :: result :: Result < T , crate :: facade :: serialization :: Error > {
+                        context . enter_element () ? ;
+                        let result = (|| {
+                            reject_nil_with_context (elem , context) ? ;
+                            let text = string_value_cow (elem , context) ? ;
+                            parse_scalar :: < T > (& text , local , context)
+                        }) () ;
+                        context . leave_element () ;
+                        result
+                    } fn read_custom_scalar_element < T , S : crate :: facade :: dom :: Navigator + ? Sized > (elem : crate :: facade :: dom :: ElementRef < '_ , S > , context : & mut crate :: facade :: serialization :: Context , parse : impl FnOnce (& str) -> :: core :: result :: Result < T , crate :: facade :: serialization :: Error > ,) -> :: core :: result :: Result < T , crate :: facade :: serialization :: Error > {
+                        context . enter_element () ? ;
+                        let result = (|| {
+                            reject_nil_with_context (elem , context) ? ;
+                            let text = string_value_cow (elem , context) ? ;
+                            parse (& text)
+                        }) () ;
+                        context . leave_element () ;
+                        result
+                    } let mut __exemel_attribute_0 = :: core :: option :: Option :: None ;
+                    let mut __exemel_attribute_0_duplicate = false ;
+                    for node in elem . attributes () {
+                        match (node . local_name () , node . namespace_uri ()) {
+                            ("regular" , :: core :: option :: Option :: None) => {
+                                let previous = __exemel_attribute_0 . get_or_insert (node) ;
+                                if previous . local_name () != node . local_name () {
+                                    __exemel_attribute_0_duplicate = true ;
+
+                                }
+                            } _ => {
+
+                            }
+                        }
+                    } let mut __exemel_child_0 : :: core :: option :: Option < _ > = :: core :: option :: Option :: None ;
+                    let mut __exemel_child_0_duplicate = false ;
+                    for child in elem . as_node () . child_elements () {
+                        match (child . local_name () , child . namespace_uri ()) {
+                            ("regular" , :: core :: option :: Option :: None) => {
+                                if __exemel_child_0 . is_some () {
+                                    __exemel_child_0_duplicate = true ;
+
+                                } else {
+                                    __exemel_child_0 = :: core :: option :: Option :: Some (child) ;
+
+                                }
+                            } _ => {
+
+                            }
+                        }
+                    } let __defaults : Self = :: core :: default :: Default :: default () ;
+                    :: core :: result :: Result :: Ok (Self {
+                        regular : (|| -> :: core :: result :: Result < _ , crate :: facade :: serialization :: Error > {
+                            if __exemel_attribute_0_duplicate {
+                                return :: core :: result :: Result :: Err (duplicate_field ("regular") . into ()) ;
+
+                            } let __attribute = __exemel_attribute_0 . map (| node | node . as_node () . string_value ()) ;
+                            if let :: core :: option :: Option :: Some (text) = __attribute . as_deref () {
+                                context . limits () . check (crate :: facade :: serialization :: Limit :: ScalarBytes , text . len ()) ? ;
+
+                            } if __exemel_child_0 . is_some () && __attribute . is_some () {
+                                return :: core :: result :: Result :: Err (duplicate_field ("regular") . into ()) ;
+
+                            } :: core :: result :: Result :: Ok (if __exemel_child_0 . is_none () && __attribute . is_none () {
+                                __defaults . regular
+                            } else {
+                                {
+                                    if __exemel_child_0_duplicate {
+                                        return :: core :: result :: Result :: Err (duplicate_field ("regular") . into ()) ;
+
+                                    } match __exemel_child_0 {
+                                        :: core :: option :: Option :: Some (child) => read_scalar_element :: < T , _ > (child , "regular" , context) ? , :: core :: option :: Option :: None => {
+                                            match __attribute {
+                                                :: core :: option :: Option :: Some (attr) => parse_scalar :: < T > (& attr , "regular" , context) ? , :: core :: option :: Option :: None => return :: core :: result :: Result :: Err (missing_field ("regular") . into ()) ,
+                                            }
+                                        }
+                                    }
+                                }
+                            })
+                        }) () . map_err (| error | error . at_field ("regular")) ? , output_only : __defaults . output_only , header : __defaults . header , extra : __defaults . extra , input_only : __defaults . input_only , attributes : __defaults . attributes , children : __defaults . children , text : __defaults . text , __exemel_marker : __defaults . __exemel_marker ,
+                    })
+                }
+            } impl < T > crate :: facade :: serialization :: derive_support :: field_routing :: FromXmlElementFields for Record < T > where __ExemelFlattenFields___exemel_derive_flatten_read_record_8a4ff2bd9c13498c < T > : crate :: facade :: serialization :: derive_support :: field_routing :: FromXmlElementFields , Header : crate :: facade :: serialization :: derive_support :: field_routing :: FromXmlElementFields , Extra : crate :: facade :: serialization :: derive_support :: field_routing :: FromXmlElementFields , Input : crate :: facade :: serialization :: derive_support :: field_routing :: FromXmlElementFields , Attributes : crate :: facade :: serialization :: derive_support :: field_routing :: FromXmlElementFields , Children : crate :: facade :: serialization :: derive_support :: field_routing :: FromXmlElementFields , Text : crate :: facade :: serialization :: derive_support :: field_routing :: FromXmlElementFields , Record < T > : :: core :: default :: Default , Extra : :: core :: default :: Default {
+                const DENY_UNKNOWN : bool = true || < Header as crate :: facade :: serialization :: derive_support :: field_routing :: FromXmlElementFields > :: DENY_UNKNOWN || < Extra as crate :: facade :: serialization :: derive_support :: field_routing :: FromXmlElementFields > :: DENY_UNKNOWN || < Input as crate :: facade :: serialization :: derive_support :: field_routing :: FromXmlElementFields > :: DENY_UNKNOWN || < Attributes as crate :: facade :: serialization :: derive_support :: field_routing :: FromXmlElementFields > :: DENY_UNKNOWN || < Children as crate :: facade :: serialization :: derive_support :: field_routing :: FromXmlElementFields > :: DENY_UNKNOWN || < Text as crate :: facade :: serialization :: derive_support :: field_routing :: FromXmlElementFields > :: DENY_UNKNOWN ;
+                const NAMES : & 'static [crate :: facade :: serialization :: derive_support :: field_routing :: FieldName] = {
+                    let names : & 'static [crate :: facade :: serialization :: derive_support :: field_routing :: FieldName] = & [crate :: facade :: serialization :: derive_support :: field_routing :: FieldName :: Flatten (& [crate :: facade :: serialization :: derive_support :: field_routing :: FieldName :: Name (crate :: facade :: serialization :: derive_support :: field_routing :: FieldKind :: Element , "regular" , :: core :: option :: Option :: None) , crate :: facade :: serialization :: derive_support :: field_routing :: FieldName :: Name (crate :: facade :: serialization :: derive_support :: field_routing :: FieldKind :: Attribute , "regular" , :: core :: option :: Option :: None)]) , crate :: facade :: serialization :: derive_support :: field_routing :: FieldName :: Flatten (< Header as crate :: facade :: serialization :: derive_support :: field_routing :: FromXmlElementFields > :: NAMES) , crate :: facade :: serialization :: derive_support :: field_routing :: FieldName :: Flatten (< Extra as crate :: facade :: serialization :: derive_support :: field_routing :: FromXmlElementFields > :: NAMES) , crate :: facade :: serialization :: derive_support :: field_routing :: FieldName :: Flatten (< Input as crate :: facade :: serialization :: derive_support :: field_routing :: FromXmlElementFields > :: NAMES) , crate :: facade :: serialization :: derive_support :: field_routing :: FieldName :: Flatten (< Attributes as crate :: facade :: serialization :: derive_support :: field_routing :: FromXmlElementFields > :: NAMES) , crate :: facade :: serialization :: derive_support :: field_routing :: FieldName :: Flatten (< Children as crate :: facade :: serialization :: derive_support :: field_routing :: FromXmlElementFields > :: NAMES) , crate :: facade :: serialization :: derive_support :: field_routing :: FieldName :: Flatten (< Text as crate :: facade :: serialization :: derive_support :: field_routing :: FromXmlElementFields > :: NAMES)] ;
+                    crate :: facade :: serialization :: derive_support :: field_routing :: validate_static (names) ;
+                    crate :: facade :: serialization :: derive_support :: field_routing :: validate_capture (< Attributes as crate :: facade :: serialization :: derive_support :: field_routing :: FromXmlElementFields > :: NAMES , crate :: facade :: serialization :: derive_support :: field_routing :: FieldKind :: Attribute) ;
+                    crate :: facade :: serialization :: derive_support :: field_routing :: validate_capture (< Children as crate :: facade :: serialization :: derive_support :: field_routing :: FromXmlElementFields > :: NAMES , crate :: facade :: serialization :: derive_support :: field_routing :: FieldKind :: Element) ;
+                    crate :: facade :: serialization :: derive_support :: field_routing :: validate_capture (< Text as crate :: facade :: serialization :: derive_support :: field_routing :: FromXmlElementFields > :: NAMES , crate :: facade :: serialization :: derive_support :: field_routing :: FieldKind :: Text) ;
+                    names
+                } ;
+                fn read_fields < __ExemelSource : crate :: facade :: dom :: Navigator + ? Sized > (elem : crate :: facade :: dom :: ElementRef < '_ , __ExemelSource > , context : & mut crate :: facade :: serialization :: Context , reserved : & [crate :: facade :: serialization :: derive_support :: field_routing :: FieldName]) -> :: core :: result :: Result < Self , crate :: facade :: serialization :: Error > {
+                    let regular = < __ExemelFlattenFields___exemel_derive_flatten_read_record_8a4ff2bd9c13498c < T > as crate :: facade :: serialization :: derive_support :: field_routing :: FromXmlElementFields > :: read_fields (elem , context , reserved) ? ;
+                    :: core :: result :: Result :: Ok (Self {
+                        regular : regular . regular , output_only : regular . output_only , header : if crate :: facade :: serialization :: derive_support :: field_events :: present_element (elem , < Header as crate :: facade :: serialization :: derive_support :: field_routing :: FromXmlElementFields > :: NAMES , reserved) {
+                            < Header as crate :: facade :: serialization :: derive_support :: field_routing :: FromXmlElementFields > :: read_fields (elem , context , reserved) . map_err (| error | error . at_field ("header")) ?
+                        } else {
+                            header_default ()
+                        } , extra : if crate :: facade :: serialization :: derive_support :: field_events :: present_element (elem , < Extra as crate :: facade :: serialization :: derive_support :: field_routing :: FromXmlElementFields > :: NAMES , reserved) {
+                            < Extra as crate :: facade :: serialization :: derive_support :: field_routing :: FromXmlElementFields > :: read_fields (elem , context , reserved) . map_err (| error | error . at_field ("extra")) ?
+                        } else {
+                            :: core :: default :: Default :: default ()
+                        } , input_only : if crate :: facade :: serialization :: derive_support :: field_events :: present_element (elem , < Input as crate :: facade :: serialization :: derive_support :: field_routing :: FromXmlElementFields > :: NAMES , reserved) {
+                            < Input as crate :: facade :: serialization :: derive_support :: field_routing :: FromXmlElementFields > :: read_fields (elem , context , reserved) . map_err (| error | error . at_field ("input_only")) ?
+                        } else {
+                            regular . input_only
+                        } , attributes : if crate :: facade :: serialization :: derive_support :: field_events :: present_element (elem , < Attributes as crate :: facade :: serialization :: derive_support :: field_routing :: FromXmlElementFields > :: NAMES , reserved) {
+                            < Attributes as crate :: facade :: serialization :: derive_support :: field_routing :: FromXmlElementFields > :: read_fields (elem , context , reserved) . map_err (| error | error . at_field ("attributes")) ?
+                        } else {
+                            regular . attributes
+                        } , children : if crate :: facade :: serialization :: derive_support :: field_events :: present_element (elem , < Children as crate :: facade :: serialization :: derive_support :: field_routing :: FromXmlElementFields > :: NAMES , reserved) {
+                            < Children as crate :: facade :: serialization :: derive_support :: field_routing :: FromXmlElementFields > :: read_fields (elem , context , reserved) . map_err (| error | error . at_field ("children")) ?
+                        } else {
+                            regular . children
+                        } , text : if crate :: facade :: serialization :: derive_support :: field_events :: present_element (elem , < Text as crate :: facade :: serialization :: derive_support :: field_routing :: FromXmlElementFields > :: NAMES , reserved) {
+                            < Text as crate :: facade :: serialization :: derive_support :: field_routing :: FromXmlElementFields > :: read_fields (elem , context , reserved) . map_err (| error | error . at_field ("text")) ?
+                        } else {
+                            regular . text
+                        } ,
+                    })
+                }
+            } impl < T > crate :: facade :: serialization :: FromXmlElement for Record < T > where __ExemelFlattenFields___exemel_derive_flatten_read_record_8a4ff2bd9c13498c < T > : crate :: facade :: serialization :: derive_support :: field_routing :: FromXmlElementFields , Header : crate :: facade :: serialization :: derive_support :: field_routing :: FromXmlElementFields , Extra : crate :: facade :: serialization :: derive_support :: field_routing :: FromXmlElementFields , Input : crate :: facade :: serialization :: derive_support :: field_routing :: FromXmlElementFields , Attributes : crate :: facade :: serialization :: derive_support :: field_routing :: FromXmlElementFields , Children : crate :: facade :: serialization :: derive_support :: field_routing :: FromXmlElementFields , Text : crate :: facade :: serialization :: derive_support :: field_routing :: FromXmlElementFields , Record < T > : :: core :: default :: Default , Extra : :: core :: default :: Default {
+                const ROOT_LOCAL : :: core :: option :: Option < & 'static str >= :: core :: option :: Option :: Some ("incoming") ;
+                const ROOT_NAMESPACE : :: core :: option :: Option < & 'static str >= :: core :: option :: Option :: None ;
+                fn from_xml_element_with_context < __ExemelSource : crate :: facade :: dom :: Navigator + ? Sized > (elem : crate :: facade :: dom :: ElementRef < '_ , __ExemelSource > , context : & mut crate :: facade :: serialization :: Context) -> :: core :: result :: Result < Self , crate :: facade :: serialization :: Error > {
+                    context . enter_element () ? ;
+                    let result = (|| {
+                        crate :: facade :: serialization :: derive_support :: dom :: reject_nil_with_context (elem , context) ? ;
+                        crate :: facade :: serialization :: derive_support :: field_routing :: validate_element (elem , < Self as crate :: facade :: serialization :: derive_support :: field_routing :: FromXmlElementFields > :: NAMES , true || < Header as crate :: facade :: serialization :: derive_support :: field_routing :: FromXmlElementFields > :: DENY_UNKNOWN || < Extra as crate :: facade :: serialization :: derive_support :: field_routing :: FromXmlElementFields > :: DENY_UNKNOWN || < Input as crate :: facade :: serialization :: derive_support :: field_routing :: FromXmlElementFields > :: DENY_UNKNOWN || < Attributes as crate :: facade :: serialization :: derive_support :: field_routing :: FromXmlElementFields > :: DENY_UNKNOWN || < Children as crate :: facade :: serialization :: derive_support :: field_routing :: FromXmlElementFields > :: DENY_UNKNOWN || < Text as crate :: facade :: serialization :: derive_support :: field_routing :: FromXmlElementFields > :: DENY_UNKNOWN , context) ? ;
+                        < Self as crate :: facade :: serialization :: derive_support :: field_routing :: FromXmlElementFields > :: read_fields (elem , context , < Self as crate :: facade :: serialization :: derive_support :: field_routing :: FromXmlElementFields > :: NAMES)
+                    }) () ;
+                    context . leave_element () ;
+                    result
+                }
+            }
+        } ;
+
+    } ;
+
+} mod from_events {
+    const _ : () = {
+        # [allow (non_camel_case_types , reason = "generated flatten helper")] const _ : () = {
+            struct __ExemelFlattenFields___exemel_derive_flatten_events_record_8a4ff2bd9c13498c < T > {
+                regular : T , output_only : Output , header : Header , extra : Extra , input_only : Input , attributes : Attributes , children : Children , text : Text , __exemel_marker : :: core :: marker :: PhantomData < fn () -> (* const T ,) >
+            } impl < T > :: core :: default :: Default for __ExemelFlattenFields___exemel_derive_flatten_events_record_8a4ff2bd9c13498c < T > where Record < T > : :: core :: default :: Default {
+                fn default () -> Self {
+                    let value : Record < T > = :: core :: default :: Default :: default () ;
+                    Self {
+                        regular : value . regular , header : value . header , extra : value . extra , output_only : value . output_only , input_only : value . input_only , attributes : value . attributes , children : value . children , text : value . text , __exemel_marker : :: core :: marker :: PhantomData
+                    }
+                }
+            } mod __exemel_derive_from_xml_events___exemelflattenfields___exemel_derive_flatten_events_record_8a4ff2bd9c13498c_7eea2847752713e8 {
+                extern crate alloc ;
+                # [allow (unused_imports , reason = "generated event reader imports String and Vec regardless of which field kinds are present")] pub (super) use alloc :: {
+                    string :: String , vec :: Vec
+                } ;
+
+            } impl < T > crate :: facade :: serialization :: FromXmlEvents for __ExemelFlattenFields___exemel_derive_flatten_events_record_8a4ff2bd9c13498c < T > where T : crate :: facade :: serialization :: FromXmlValue , T : crate :: facade :: serialization :: FromXmlValue , __ExemelFlattenFields___exemel_derive_flatten_events_record_8a4ff2bd9c13498c < T > : :: core :: default :: Default {
+                const ROOT_LOCAL : :: core :: option :: Option < & 'static str > = :: core :: option :: Option :: None ;
+                const ROOT_NAMESPACE : :: core :: option :: Option < & 'static str > = :: core :: option :: Option :: None ;
+                fn element_state () -> impl crate :: facade :: serialization :: ElementState < Self > {
+                    let mut __field_0 : :: core :: option :: Option < T > = :: core :: option :: Option :: None ;
+                    let mut __fallback_0 : :: core :: option :: Option < __exemel_derive_from_xml_events___exemelflattenfields___exemel_derive_flatten_events_record_8a4ff2bd9c13498c_7eea2847752713e8 :: String > = :: core :: option :: Option :: None ;
+                    let mut __depth = 0usize ;
+                    let mut __active = :: core :: primitive :: usize :: MAX ;
+                    let mut __scalar = __exemel_derive_from_xml_events___exemelflattenfields___exemel_derive_flatten_events_record_8a4ff2bd9c13498c_7eea2847752713e8 :: String :: new () ;
+                    let mut __nil = false ;
+                    crate :: facade :: serialization :: PublicState :: new (move | event : & crate :: facade :: model :: XmlEvent < '_ , '_ > , context : & mut crate :: facade :: serialization :: Context | -> :: core :: result :: Result < :: core :: option :: Option < Self > , crate :: facade :: serialization :: Error > {
+                        if __depth == 0 {
+                            let crate :: facade :: model :: EventKind :: StartElement {
+                                attributes , ..
+                            } = event . kind () else {
+                                return :: core :: result :: Result :: Err (crate :: facade :: serialization :: Error :: mapping ("expected an XML element")) ;
+
+                            } ;
+                            crate :: facade :: serialization :: derive_support :: borrowed_events :: reject_nil (event) ? ;
+                            let mut __attribute_values = [:: core :: option :: Option :: < (& str , usize) > :: None ;
+                            9usize] ;
+                            let mut __attribute_duplicates = [false ;
+                            9usize] ;
+                            for attr in attributes {
+                                match (attr . name . namespace , attr . name . local) {
+                                    (:: core :: option :: Option :: None , "regular") => {
+                                        if let :: core :: option :: Option :: Some ((_ , previous)) = __attribute_values [0usize] {
+                                            __attribute_duplicates [0usize] |= previous != 0usize ;
+
+                                        } else {
+                                            __attribute_values [0usize] = :: core :: option :: Option :: Some ((attr . value , 0usize)) ;
+
+                                        }
+                                    } , _ => {
+
+                                    }
+                                }
+                            } if __attribute_duplicates [0usize] {
+                                return :: core :: result :: Result :: Err (crate :: facade :: serialization :: derive_support :: borrowed_events :: duplicate_field ("regular")) ;
+
+                            } let __attribute = __attribute_values [0usize] . map (| (text , _) | text) ;
+                            if let :: core :: option :: Option :: Some (text) = __attribute {
+                                context . limits () . check (crate :: facade :: serialization :: Limit :: ScalarBytes , text . len ()) . map_err (| error | error . at_field ("regular")) ? ;
+                                __fallback_0 = :: core :: option :: Option :: Some (__exemel_derive_from_xml_events___exemelflattenfields___exemel_derive_flatten_events_record_8a4ff2bd9c13498c_7eea2847752713e8 :: String :: from (text)) ;
+
+                            } __depth = 1 ;
+                            return :: core :: result :: Result :: Ok (:: core :: option :: Option :: None) ;
+
+                        } if __depth == 1 {
+                            match event . kind () {
+                                crate :: facade :: model :: EventKind :: EndElement {
+                                    ..
+                                } => {
+                                    let __defaults : Self = :: core :: default :: Default :: default () ;
+                                    return :: core :: result :: Result :: Ok (:: core :: option :: Option :: Some (Self {
+                                        regular : (|| -> :: core :: result :: Result < _ , crate :: facade :: serialization :: Error > {
+                                            if ! (__field_0 . is_none ()) && __fallback_0 . is_some () {
+                                                return :: core :: result :: Result :: Err (crate :: facade :: serialization :: derive_support :: borrowed_events :: duplicate_field ("regular")) ;
+
+                                            } if __field_0 . is_none () {
+                                                if let :: core :: option :: Option :: Some (text) = __fallback_0 . as_deref () {
+                                                    __field_0 = :: core :: option :: Option :: Some ({
+                                                        context . limits () . check (crate :: facade :: serialization :: Limit :: ScalarBytes , text . len ()) ? ;
+                                                        < T as crate :: facade :: serialization :: FromXmlValue > :: parse_xml_value (text) . map_err (| error | crate :: facade :: serialization :: derive_support :: borrowed_events :: parse_error ("regular" , error)) ?
+                                                    }) ;
+
+                                                }
+                                            } :: core :: result :: Result :: Ok (__field_0 . take () . unwrap_or_else (|| __defaults . regular))
+                                        }) () . map_err (| error | error . at_field ("regular")) ? , output_only : __defaults . output_only , header : __defaults . header , extra : __defaults . extra , input_only : __defaults . input_only , attributes : __defaults . attributes , children : __defaults . children , text : __defaults . text , __exemel_marker : __defaults . __exemel_marker ,
+                                    })) ;
+
+                                } crate :: facade :: model :: EventKind :: Text (text) | crate :: facade :: model :: EventKind :: CData (text) => {
+
+                                } crate :: facade :: model :: EventKind :: EntityReference (_) => {
+                                    return :: core :: result :: Result :: Err (crate :: facade :: serialization :: Error :: mapping ("unexpanded entity reference")) ;
+
+                                } crate :: facade :: model :: EventKind :: StartElement {
+                                    name : expanded , ..
+                                } => {
+                                    match (expanded . namespace , expanded . local) {
+                                        (:: core :: option :: Option :: None , "regular") => {
+                                            __active = 0usize ;
+                                            (|| -> :: core :: result :: Result < () , crate :: facade :: serialization :: Error > {
+                                                crate :: facade :: serialization :: derive_support :: borrowed_events :: reject_nil (event) ? ;
+                                                __nil = false ;
+                                                __scalar . clear () ;
+                                                :: core :: result :: Result :: Ok (())
+                                            }) () . map_err (| error | error . at_field ("regular")) ? ;
+
+                                        } , _ => {
+                                            __active = :: core :: primitive :: usize :: MAX ;
+
+                                        }
+                                    }
+                                } _ => {
+
+                                }
+                            }
+                        } if __depth > 1 || matches ! (event . kind () , crate :: facade :: model :: EventKind :: StartElement {
+                            ..
+                        }) {
+                            match __active {
+                                0usize => {
+                                    (|| -> :: core :: result :: Result < () , crate :: facade :: serialization :: Error > {
+                                        match event . kind () {
+                                            crate :: facade :: model :: EventKind :: StartElement {
+                                                ..
+                                            } if __nil && __depth > 1 => {
+                                                return :: core :: result :: Result :: Err (crate :: facade :: serialization :: Error :: mapping ("nil element cannot contain child elements")) ;
+
+                                            } crate :: facade :: model :: EventKind :: Text (text) | crate :: facade :: model :: EventKind :: CData (text) => {
+                                                if __nil && ! text . is_empty () {
+                                                    return :: core :: result :: Result :: Err (crate :: facade :: serialization :: Error :: mapping ("nil element cannot contain text")) ;
+
+                                                } context . limits () . check (crate :: facade :: serialization :: Limit :: ScalarBytes , __scalar . len () . saturating_add (text . len ())) ? ;
+                                                __scalar . push_str (text) ;
+
+                                            } crate :: facade :: model :: EventKind :: EntityReference (_) => {
+                                                return :: core :: result :: Result :: Err (crate :: facade :: serialization :: Error :: mapping ("unexpanded entity reference in scalar value")) ;
+
+                                            } crate :: facade :: model :: EventKind :: EndElement {
+                                                ..
+                                            } if __depth == 2 => {
+                                                if ! __nil {
+                                                    let text = __scalar . as_str () ;
+                                                    let value = {
+                                                        context . limits () . check (crate :: facade :: serialization :: Limit :: ScalarBytes , text . len ()) ? ;
+                                                        < T as crate :: facade :: serialization :: FromXmlValue > :: parse_xml_value (text) . map_err (| error | crate :: facade :: serialization :: derive_support :: borrowed_events :: parse_error ("regular" , error)) ?
+                                                    } ;
+                                                    if __field_0 . replace (value) . is_some () {
+                                                        return :: core :: result :: Result :: Err (crate :: facade :: serialization :: derive_support :: borrowed_events :: duplicate_field ("regular")) ;
+
+                                                    }
+                                                } __scalar . clear () ;
+
+                                            } _ => {
+
+                                            }
+                                        } :: core :: result :: Result :: Ok (())
+                                    }) () . map_err (| error | error . at_field ("regular")) ? ;
+
+                                } , _ => {
+
+                                }
+                            }
+                        } match event . kind () {
+                            crate :: facade :: model :: EventKind :: StartElement {
+                                ..
+                            } => __depth += 1 , crate :: facade :: model :: EventKind :: EndElement {
+                                ..
+                            } => __depth -= 1 , _ => {
+
+                            }
+                        } :: core :: result :: Result :: Ok (:: core :: option :: Option :: None)
+                    })
+                }
+            } impl < T > crate :: facade :: serialization :: derive_support :: field_routing :: FromXmlEventsFields for __ExemelFlattenFields___exemel_derive_flatten_events_record_8a4ff2bd9c13498c < T > where T : crate :: facade :: serialization :: FromXmlValue , T : crate :: facade :: serialization :: FromXmlValue , __ExemelFlattenFields___exemel_derive_flatten_events_record_8a4ff2bd9c13498c < T > : :: core :: default :: Default {
+                const DENY_UNKNOWN : bool = false ;
+                const NAMES : & 'static [crate :: facade :: serialization :: derive_support :: field_routing :: FieldName] = {
+                    let names : & 'static [crate :: facade :: serialization :: derive_support :: field_routing :: FieldName] = & [crate :: facade :: serialization :: derive_support :: field_routing :: FieldName :: Name (crate :: facade :: serialization :: derive_support :: field_routing :: FieldKind :: Element , "regular" , :: core :: option :: Option :: None) , crate :: facade :: serialization :: derive_support :: field_routing :: FieldName :: Name (crate :: facade :: serialization :: derive_support :: field_routing :: FieldKind :: Attribute , "regular" , :: core :: option :: Option :: None)] ;
+                    crate :: facade :: serialization :: derive_support :: field_routing :: validate_static (names) ;
+                    names
+                } ;
+                fn fields_state () -> impl crate :: facade :: serialization :: ElementState < Self > {
+                    < Self as crate :: facade :: serialization :: FromXmlEvents > :: element_state ()
+                }
+            } impl < T > crate :: facade :: serialization :: derive_support :: field_routing :: FromXmlEventsFields for Record < T > where __ExemelFlattenFields___exemel_derive_flatten_events_record_8a4ff2bd9c13498c < T > : crate :: facade :: serialization :: derive_support :: field_routing :: FromXmlEventsFields , Header : crate :: facade :: serialization :: derive_support :: field_routing :: FromXmlEventsFields , Extra : crate :: facade :: serialization :: derive_support :: field_routing :: FromXmlEventsFields , Input : crate :: facade :: serialization :: derive_support :: field_routing :: FromXmlEventsFields , Attributes : crate :: facade :: serialization :: derive_support :: field_routing :: FromXmlEventsFields , Children : crate :: facade :: serialization :: derive_support :: field_routing :: FromXmlEventsFields , Text : crate :: facade :: serialization :: derive_support :: field_routing :: FromXmlEventsFields , Record < T > : :: core :: default :: Default , Extra : :: core :: default :: Default {
+                const DENY_UNKNOWN : bool = true || < Header as crate :: facade :: serialization :: derive_support :: field_routing :: FromXmlEventsFields > :: DENY_UNKNOWN || < Extra as crate :: facade :: serialization :: derive_support :: field_routing :: FromXmlEventsFields > :: DENY_UNKNOWN || < Input as crate :: facade :: serialization :: derive_support :: field_routing :: FromXmlEventsFields > :: DENY_UNKNOWN || < Attributes as crate :: facade :: serialization :: derive_support :: field_routing :: FromXmlEventsFields > :: DENY_UNKNOWN || < Children as crate :: facade :: serialization :: derive_support :: field_routing :: FromXmlEventsFields > :: DENY_UNKNOWN || < Text as crate :: facade :: serialization :: derive_support :: field_routing :: FromXmlEventsFields > :: DENY_UNKNOWN ;
+                const NAMES : & 'static [crate :: facade :: serialization :: derive_support :: field_routing :: FieldName] = {
+                    let names : & 'static [crate :: facade :: serialization :: derive_support :: field_routing :: FieldName] = & [crate :: facade :: serialization :: derive_support :: field_routing :: FieldName :: Flatten (& [crate :: facade :: serialization :: derive_support :: field_routing :: FieldName :: Name (crate :: facade :: serialization :: derive_support :: field_routing :: FieldKind :: Element , "regular" , :: core :: option :: Option :: None) , crate :: facade :: serialization :: derive_support :: field_routing :: FieldName :: Name (crate :: facade :: serialization :: derive_support :: field_routing :: FieldKind :: Attribute , "regular" , :: core :: option :: Option :: None)]) , crate :: facade :: serialization :: derive_support :: field_routing :: FieldName :: Flatten (< Header as crate :: facade :: serialization :: derive_support :: field_routing :: FromXmlEventsFields > :: NAMES) , crate :: facade :: serialization :: derive_support :: field_routing :: FieldName :: Flatten (< Extra as crate :: facade :: serialization :: derive_support :: field_routing :: FromXmlEventsFields > :: NAMES) , crate :: facade :: serialization :: derive_support :: field_routing :: FieldName :: Flatten (< Input as crate :: facade :: serialization :: derive_support :: field_routing :: FromXmlEventsFields > :: NAMES) , crate :: facade :: serialization :: derive_support :: field_routing :: FieldName :: Flatten (< Attributes as crate :: facade :: serialization :: derive_support :: field_routing :: FromXmlEventsFields > :: NAMES) , crate :: facade :: serialization :: derive_support :: field_routing :: FieldName :: Flatten (< Children as crate :: facade :: serialization :: derive_support :: field_routing :: FromXmlEventsFields > :: NAMES) , crate :: facade :: serialization :: derive_support :: field_routing :: FieldName :: Flatten (< Text as crate :: facade :: serialization :: derive_support :: field_routing :: FromXmlEventsFields > :: NAMES)] ;
+                    crate :: facade :: serialization :: derive_support :: field_routing :: validate_static (names) ;
+                    crate :: facade :: serialization :: derive_support :: field_routing :: validate_capture (< Attributes as crate :: facade :: serialization :: derive_support :: field_routing :: FromXmlEventsFields > :: NAMES , crate :: facade :: serialization :: derive_support :: field_routing :: FieldKind :: Attribute) ;
+                    crate :: facade :: serialization :: derive_support :: field_routing :: validate_capture (< Children as crate :: facade :: serialization :: derive_support :: field_routing :: FromXmlEventsFields > :: NAMES , crate :: facade :: serialization :: derive_support :: field_routing :: FieldKind :: Element) ;
+                    crate :: facade :: serialization :: derive_support :: field_routing :: validate_capture (< Text as crate :: facade :: serialization :: derive_support :: field_routing :: FromXmlEventsFields > :: NAMES , crate :: facade :: serialization :: derive_support :: field_routing :: FieldKind :: Text) ;
+                    names
+                } ;
+                fn fields_state () -> impl crate :: facade :: serialization :: ElementState < Self > {
+                    Self :: __exemel_flatten_from_xml_events_state (false)
+                }
+            } impl < T > crate :: facade :: serialization :: FromXmlEvents for Record < T > where __ExemelFlattenFields___exemel_derive_flatten_events_record_8a4ff2bd9c13498c < T > : crate :: facade :: serialization :: derive_support :: field_routing :: FromXmlEventsFields , Header : crate :: facade :: serialization :: derive_support :: field_routing :: FromXmlEventsFields , Extra : crate :: facade :: serialization :: derive_support :: field_routing :: FromXmlEventsFields , Input : crate :: facade :: serialization :: derive_support :: field_routing :: FromXmlEventsFields , Attributes : crate :: facade :: serialization :: derive_support :: field_routing :: FromXmlEventsFields , Children : crate :: facade :: serialization :: derive_support :: field_routing :: FromXmlEventsFields , Text : crate :: facade :: serialization :: derive_support :: field_routing :: FromXmlEventsFields , Record < T > : :: core :: default :: Default , Extra : :: core :: default :: Default {
+                const ROOT_LOCAL : :: core :: option :: Option < & 'static str >= :: core :: option :: Option :: Some ("incoming") ;
+                const ROOT_NAMESPACE : :: core :: option :: Option < & 'static str >= :: core :: option :: Option :: None ;
+                fn element_state () -> impl crate :: facade :: serialization :: ElementState < Self > {
+                    let _ = < Self as crate :: facade :: serialization :: derive_support :: field_routing :: FromXmlEventsFields > :: NAMES ;
+                    Self :: __exemel_flatten_from_xml_events_state (true || < Header as crate :: facade :: serialization :: derive_support :: field_routing :: FromXmlEventsFields > :: DENY_UNKNOWN || < Extra as crate :: facade :: serialization :: derive_support :: field_routing :: FromXmlEventsFields > :: DENY_UNKNOWN || < Input as crate :: facade :: serialization :: derive_support :: field_routing :: FromXmlEventsFields > :: DENY_UNKNOWN || < Attributes as crate :: facade :: serialization :: derive_support :: field_routing :: FromXmlEventsFields > :: DENY_UNKNOWN || < Children as crate :: facade :: serialization :: derive_support :: field_routing :: FromXmlEventsFields > :: DENY_UNKNOWN || < Text as crate :: facade :: serialization :: derive_support :: field_routing :: FromXmlEventsFields > :: DENY_UNKNOWN)
+                }
+            } impl < T > Record < T > where __ExemelFlattenFields___exemel_derive_flatten_events_record_8a4ff2bd9c13498c < T > : crate :: facade :: serialization :: derive_support :: field_routing :: FromXmlEventsFields , Header : crate :: facade :: serialization :: derive_support :: field_routing :: FromXmlEventsFields , Extra : crate :: facade :: serialization :: derive_support :: field_routing :: FromXmlEventsFields , Input : crate :: facade :: serialization :: derive_support :: field_routing :: FromXmlEventsFields , Attributes : crate :: facade :: serialization :: derive_support :: field_routing :: FromXmlEventsFields , Children : crate :: facade :: serialization :: derive_support :: field_routing :: FromXmlEventsFields , Text : crate :: facade :: serialization :: derive_support :: field_routing :: FromXmlEventsFields , Record < T > : :: core :: default :: Default , Extra : :: core :: default :: Default {
+                fn __exemel_flatten_from_xml_events_state (__deny : :: core :: primitive :: bool) -> impl crate :: facade :: serialization :: ElementState < Self > {
+                    let mut __state_0 = < __ExemelFlattenFields___exemel_derive_flatten_events_record_8a4ff2bd9c13498c < T > as crate :: facade :: serialization :: derive_support :: field_routing :: FromXmlEventsFields > :: fields_state () ;
+                    let mut __value_0 = :: core :: option :: Option :: None ;
+                    let mut __state_1 = < Header as crate :: facade :: serialization :: derive_support :: field_routing :: FromXmlEventsFields > :: fields_state () ;
+                    let mut __value_1 = :: core :: option :: Option :: None ;
+                    let mut __state_2 = < Extra as crate :: facade :: serialization :: derive_support :: field_routing :: FromXmlEventsFields > :: fields_state () ;
+                    let mut __value_2 = :: core :: option :: Option :: None ;
+                    let mut __state_3 = < Input as crate :: facade :: serialization :: derive_support :: field_routing :: FromXmlEventsFields > :: fields_state () ;
+                    let mut __value_3 = :: core :: option :: Option :: None ;
+                    let mut __state_4 = < Attributes as crate :: facade :: serialization :: derive_support :: field_routing :: FromXmlEventsFields > :: fields_state () ;
+                    let mut __value_4 = :: core :: option :: Option :: None ;
+                    let mut __state_5 = < Children as crate :: facade :: serialization :: derive_support :: field_routing :: FromXmlEventsFields > :: fields_state () ;
+                    let mut __value_5 = :: core :: option :: Option :: None ;
+                    let mut __state_6 = < Text as crate :: facade :: serialization :: derive_support :: field_routing :: FromXmlEventsFields > :: fields_state () ;
+                    let mut __value_6 = :: core :: option :: Option :: None ;
+                    let mut router = crate :: facade :: serialization :: derive_support :: field_events :: Router :: < 7usize > :: new ([& [crate :: facade :: serialization :: derive_support :: field_routing :: FieldName :: Name (crate :: facade :: serialization :: derive_support :: field_routing :: FieldKind :: Element , "regular" , :: core :: option :: Option :: None) , crate :: facade :: serialization :: derive_support :: field_routing :: FieldName :: Name (crate :: facade :: serialization :: derive_support :: field_routing :: FieldKind :: Attribute , "regular" , :: core :: option :: Option :: None)] , < Header as crate :: facade :: serialization :: derive_support :: field_routing :: FromXmlEventsFields > :: NAMES , < Extra as crate :: facade :: serialization :: derive_support :: field_routing :: FromXmlEventsFields > :: NAMES , < Input as crate :: facade :: serialization :: derive_support :: field_routing :: FromXmlEventsFields > :: NAMES , < Attributes as crate :: facade :: serialization :: derive_support :: field_routing :: FromXmlEventsFields > :: NAMES , < Children as crate :: facade :: serialization :: derive_support :: field_routing :: FromXmlEventsFields > :: NAMES , < Text as crate :: facade :: serialization :: derive_support :: field_routing :: FromXmlEventsFields > :: NAMES] , __deny) ;
+                    crate :: facade :: serialization :: PublicState :: new (move | event : & crate :: facade :: model :: XmlEvent < '_ , '_ > , context : & mut crate :: facade :: serialization :: Context | {
+                        let finishing = router . finishing (event) ;
+                        let __touched_1 = router . touched (1usize) ;
+                        let __touched_2 = router . touched (2usize) ;
+                        let __touched_3 = router . touched (3usize) ;
+                        let __touched_4 = router . touched (4usize) ;
+                        let __touched_5 = router . touched (5usize) ;
+                        let __touched_6 = router . touched (6usize) ;
+                        let done = router . push (event , context , | index , event , context | {
+                            match index {
+                                0 => {
+                                    if let :: core :: option :: Option :: Some (value) = crate :: facade :: serialization :: ElementState :: push_event (& mut __state_0 , event , context) ? {
+                                        __value_0 = :: core :: option :: Option :: Some (value) ;
+
+                                    }
+                                } , 1usize => {
+                                    if ! (finishing && ! __touched_1 && true) {
+                                        if let :: core :: option :: Option :: Some (value) = crate :: facade :: serialization :: ElementState :: push_event (& mut __state_1 , event , context) . map_err (| error | error . at_field ("header")) ? {
+                                            __value_1 = :: core :: option :: Option :: Some (value) ;
+
+                                        }
+                                    }
+                                } , 2usize => {
+                                    if ! (finishing && ! __touched_2 && true) {
+                                        if let :: core :: option :: Option :: Some (value) = crate :: facade :: serialization :: ElementState :: push_event (& mut __state_2 , event , context) . map_err (| error | error . at_field ("extra")) ? {
+                                            __value_2 = :: core :: option :: Option :: Some (value) ;
+
+                                        }
+                                    }
+                                } , 3usize => {
+                                    if ! (finishing && ! __touched_3 && true) {
+                                        if let :: core :: option :: Option :: Some (value) = crate :: facade :: serialization :: ElementState :: push_event (& mut __state_3 , event , context) . map_err (| error | error . at_field ("input_only")) ? {
+                                            __value_3 = :: core :: option :: Option :: Some (value) ;
+
+                                        }
+                                    }
+                                } , 4usize => {
+                                    if ! (finishing && ! __touched_4 && true) {
+                                        if let :: core :: option :: Option :: Some (value) = crate :: facade :: serialization :: ElementState :: push_event (& mut __state_4 , event , context) . map_err (| error | error . at_field ("attributes")) ? {
+                                            __value_4 = :: core :: option :: Option :: Some (value) ;
+
+                                        }
+                                    }
+                                } , 5usize => {
+                                    if ! (finishing && ! __touched_5 && true) {
+                                        if let :: core :: option :: Option :: Some (value) = crate :: facade :: serialization :: ElementState :: push_event (& mut __state_5 , event , context) . map_err (| error | error . at_field ("children")) ? {
+                                            __value_5 = :: core :: option :: Option :: Some (value) ;
+
+                                        }
+                                    }
+                                } , 6usize => {
+                                    if ! (finishing && ! __touched_6 && true) {
+                                        if let :: core :: option :: Option :: Some (value) = crate :: facade :: serialization :: ElementState :: push_event (& mut __state_6 , event , context) . map_err (| error | error . at_field ("text")) ? {
+                                            __value_6 = :: core :: option :: Option :: Some (value) ;
+
+                                        }
+                                    }
+                                } , _ => {
+
+                                }
+                            } :: core :: result :: Result :: Ok (())
+                        }) ? ;
+                        if done {
+                            let regular = __value_0 . take () . ok_or_else (|| crate :: facade :: serialization :: Error :: mapping ("flattened regular fields did not finish")) ? ;
+                            :: core :: result :: Result :: Ok (:: core :: option :: Option :: Some (Self {
+                                regular : regular . regular , output_only : regular . output_only , header : if router . touched (1usize) {
+                                    __value_1 . take () . ok_or_else (|| crate :: facade :: serialization :: Error :: mapping ("flattened field did not finish") . at_field ("header")) ?
+                                } else {
+                                    header_default ()
+                                } , extra : if router . touched (2usize) {
+                                    __value_2 . take () . ok_or_else (|| crate :: facade :: serialization :: Error :: mapping ("flattened field did not finish") . at_field ("extra")) ?
+                                } else {
+                                    :: core :: default :: Default :: default ()
+                                } , input_only : if router . touched (3usize) {
+                                    __value_3 . take () . ok_or_else (|| crate :: facade :: serialization :: Error :: mapping ("flattened field did not finish") . at_field ("input_only")) ?
+                                } else {
+                                    regular . input_only
+                                } , attributes : if router . touched (4usize) {
+                                    __value_4 . take () . ok_or_else (|| crate :: facade :: serialization :: Error :: mapping ("flattened field did not finish") . at_field ("attributes")) ?
+                                } else {
+                                    regular . attributes
+                                } , children : if router . touched (5usize) {
+                                    __value_5 . take () . ok_or_else (|| crate :: facade :: serialization :: Error :: mapping ("flattened field did not finish") . at_field ("children")) ?
+                                } else {
+                                    regular . children
+                                } , text : if router . touched (6usize) {
+                                    __value_6 . take () . ok_or_else (|| crate :: facade :: serialization :: Error :: mapping ("flattened field did not finish") . at_field ("text")) ?
+                                } else {
+                                    regular . text
+                                } ,
+                            }))
+                        } else {
+                            :: core :: result :: Result :: Ok (:: core :: option :: Option :: None)
+                        }
+                    })
+                }
+            }
+        } ;
+
+    } ;
+
+} mod to_element {
+    const _ : () = {
+        mod __exemel_derive_to_xml___exemelflattenfields___exemel_derive_flatten_write_record_8a4ff2bd9c13498c_99d87b5b232758c0 {
+            extern crate alloc ;
+            pub (super) use alloc :: string :: String ;
+
+        } mod __exemel_derive_flatten_write_record_8a4ff2bd9c13498c {
+            extern crate alloc ;
+            pub (super) use alloc :: string :: String ;
+
+        } impl < T > crate :: facade :: serialization :: derive_support :: field_routing :: ToXmlElementFields for Record < T > where T : crate :: facade :: serialization :: ToXmlValue , T : crate :: facade :: serialization :: ToXmlValue , Header : crate :: facade :: serialization :: derive_support :: field_routing :: ToXmlElementFields , Extra : crate :: facade :: serialization :: derive_support :: field_routing :: ToXmlElementFields , Output : crate :: facade :: serialization :: derive_support :: field_routing :: ToXmlElementFields , Attributes : crate :: facade :: serialization :: derive_support :: field_routing :: ToXmlElementFields , Children : crate :: facade :: serialization :: derive_support :: field_routing :: ToXmlElementFields , Text : crate :: facade :: serialization :: derive_support :: field_routing :: ToXmlElementFields {
+            const NAMES : & 'static [crate :: facade :: serialization :: derive_support :: field_routing :: FieldName] = {
+                let names : & 'static [crate :: facade :: serialization :: derive_support :: field_routing :: FieldName] = & [crate :: facade :: serialization :: derive_support :: field_routing :: FieldName :: Flatten (& [crate :: facade :: serialization :: derive_support :: field_routing :: FieldName :: Name (crate :: facade :: serialization :: derive_support :: field_routing :: FieldKind :: Element , "regular" , :: core :: option :: Option :: None)]) , crate :: facade :: serialization :: derive_support :: field_routing :: FieldName :: Flatten (< Header as crate :: facade :: serialization :: derive_support :: field_routing :: ToXmlElementFields > :: NAMES) , crate :: facade :: serialization :: derive_support :: field_routing :: FieldName :: Flatten (< Extra as crate :: facade :: serialization :: derive_support :: field_routing :: ToXmlElementFields > :: NAMES) , crate :: facade :: serialization :: derive_support :: field_routing :: FieldName :: Flatten (< Output as crate :: facade :: serialization :: derive_support :: field_routing :: ToXmlElementFields > :: NAMES) , crate :: facade :: serialization :: derive_support :: field_routing :: FieldName :: Flatten (< Attributes as crate :: facade :: serialization :: derive_support :: field_routing :: ToXmlElementFields > :: NAMES) , crate :: facade :: serialization :: derive_support :: field_routing :: FieldName :: Flatten (< Children as crate :: facade :: serialization :: derive_support :: field_routing :: ToXmlElementFields > :: NAMES) , crate :: facade :: serialization :: derive_support :: field_routing :: FieldName :: Flatten (< Text as crate :: facade :: serialization :: derive_support :: field_routing :: ToXmlElementFields > :: NAMES)] ;
+                crate :: facade :: serialization :: derive_support :: field_routing :: validate_static (names) ;
+                crate :: facade :: serialization :: derive_support :: field_routing :: validate_capture (< Attributes as crate :: facade :: serialization :: derive_support :: field_routing :: ToXmlElementFields > :: NAMES , crate :: facade :: serialization :: derive_support :: field_routing :: FieldKind :: Attribute) ;
+                crate :: facade :: serialization :: derive_support :: field_routing :: validate_capture (< Children as crate :: facade :: serialization :: derive_support :: field_routing :: ToXmlElementFields > :: NAMES , crate :: facade :: serialization :: derive_support :: field_routing :: FieldKind :: Element) ;
+                crate :: facade :: serialization :: derive_support :: field_routing :: validate_capture (< Text as crate :: facade :: serialization :: derive_support :: field_routing :: ToXmlElementFields > :: NAMES , crate :: facade :: serialization :: derive_support :: field_routing :: FieldKind :: Text) ;
+                names
+            } ;
+            fn validate_fields (& self , reserved : & [crate :: facade :: serialization :: derive_support :: field_routing :: FieldName]) -> :: core :: result :: Result < () , crate :: facade :: serialization :: Error > {
+                if true {
+                    < Header as crate :: facade :: serialization :: derive_support :: field_routing :: ToXmlElementFields > :: validate_fields (& self . header , reserved) . map_err (| error | error . at_field ("header")) ? ;
+
+                } if ! omit_extra (& self . extra) {
+                    < Extra as crate :: facade :: serialization :: derive_support :: field_routing :: ToXmlElementFields > :: validate_fields (& self . extra , reserved) . map_err (| error | error . at_field ("extra")) ? ;
+
+                } if true {
+                    < Output as crate :: facade :: serialization :: derive_support :: field_routing :: ToXmlElementFields > :: validate_fields (& self . output_only , reserved) . map_err (| error | error . at_field ("output_only")) ? ;
+
+                } if true {
+                    < Attributes as crate :: facade :: serialization :: derive_support :: field_routing :: ToXmlElementFields > :: validate_fields (& self . attributes , reserved) . map_err (| error | error . at_field ("attributes")) ? ;
+
+                } if true {
+                    < Children as crate :: facade :: serialization :: derive_support :: field_routing :: ToXmlElementFields > :: validate_fields (& self . children , reserved) . map_err (| error | error . at_field ("children")) ? ;
+
+                } if true {
+                    < Text as crate :: facade :: serialization :: derive_support :: field_routing :: ToXmlElementFields > :: validate_fields (& self . text , reserved) . map_err (| error | error . at_field ("text")) ? ;
+
+                } :: core :: result :: Result :: Ok (())
+            } fn write_attributes (& self , out : & mut __exemel_derive_flatten_write_record_8a4ff2bd9c13498c :: String , context : & mut crate :: facade :: serialization :: Context) -> :: core :: result :: Result < () , crate :: facade :: serialization :: Error > {
+                (|| -> :: core :: result :: Result < () , crate :: facade :: serialization :: Error > {
+                    use crate :: facade :: serialization :: derive_support :: dom :: * ;
+                    :: core :: result :: Result :: Ok (())
+                }) () ? ;
+                if true {
+                    < Header as crate :: facade :: serialization :: derive_support :: field_routing :: ToXmlElementFields > :: write_attributes (& self . header , out , context) . map_err (| error | error . at_field ("header")) ? ;
+
+                } if ! omit_extra (& self . extra) {
+                    < Extra as crate :: facade :: serialization :: derive_support :: field_routing :: ToXmlElementFields > :: write_attributes (& self . extra , out , context) . map_err (| error | error . at_field ("extra")) ? ;
+
+                } if true {
+                    < Output as crate :: facade :: serialization :: derive_support :: field_routing :: ToXmlElementFields > :: write_attributes (& self . output_only , out , context) . map_err (| error | error . at_field ("output_only")) ? ;
+
+                } if true {
+                    < Attributes as crate :: facade :: serialization :: derive_support :: field_routing :: ToXmlElementFields > :: write_attributes (& self . attributes , out , context) . map_err (| error | error . at_field ("attributes")) ? ;
+
+                } if true {
+                    < Children as crate :: facade :: serialization :: derive_support :: field_routing :: ToXmlElementFields > :: write_attributes (& self . children , out , context) . map_err (| error | error . at_field ("children")) ? ;
+
+                } if true {
+                    < Text as crate :: facade :: serialization :: derive_support :: field_routing :: ToXmlElementFields > :: write_attributes (& self . text , out , context) . map_err (| error | error . at_field ("text")) ? ;
+
+                } :: core :: result :: Result :: Ok (())
+            } fn write_content (& self , out : & mut __exemel_derive_flatten_write_record_8a4ff2bd9c13498c :: String , context : & mut crate :: facade :: serialization :: Context) -> :: core :: result :: Result < () , crate :: facade :: serialization :: Error > {
+                (|| -> :: core :: result :: Result < () , crate :: facade :: serialization :: Error > {
+                    use crate :: facade :: serialization :: derive_support :: dom :: * ;
+                    (|| -> :: core :: result :: Result < () , crate :: facade :: serialization :: Error > {
+                        context . enter_element () ? ;
+                        let result = (|| -> :: core :: result :: Result < () , crate :: facade :: serialization :: Error > {
+                            out . push_str (if context . has_default_namespace () {
+                                "<regular xmlns=\"\">"
+                            } else {
+                                "<regular>"
+                            }) ;
+                            context . write_text (& crate :: facade :: serialization :: ToXmlValue :: xml_value (& self . regular) , out) ? ;
+                            out . push_str ("</regular>") ;
+                            :: core :: result :: Result :: Ok (())
+                        }) () ;
+                        context . leave_element () ;
+                        result ? ;
+                        :: core :: result :: Result :: Ok (())
+                    }) () . map_err (| error | error . at_field ("regular")) ? ;
+                    :: core :: result :: Result :: Ok (())
+                }) () ? ;
+                if true {
+                    < Header as crate :: facade :: serialization :: derive_support :: field_routing :: ToXmlElementFields > :: write_content (& self . header , out , context) . map_err (| error | error . at_field ("header")) ? ;
+
+                } if ! omit_extra (& self . extra) {
+                    < Extra as crate :: facade :: serialization :: derive_support :: field_routing :: ToXmlElementFields > :: write_content (& self . extra , out , context) . map_err (| error | error . at_field ("extra")) ? ;
+
+                } if true {
+                    < Output as crate :: facade :: serialization :: derive_support :: field_routing :: ToXmlElementFields > :: write_content (& self . output_only , out , context) . map_err (| error | error . at_field ("output_only")) ? ;
+
+                } if true {
+                    < Attributes as crate :: facade :: serialization :: derive_support :: field_routing :: ToXmlElementFields > :: write_content (& self . attributes , out , context) . map_err (| error | error . at_field ("attributes")) ? ;
+
+                } if true {
+                    < Children as crate :: facade :: serialization :: derive_support :: field_routing :: ToXmlElementFields > :: write_content (& self . children , out , context) . map_err (| error | error . at_field ("children")) ? ;
+
+                } if true {
+                    < Text as crate :: facade :: serialization :: derive_support :: field_routing :: ToXmlElementFields > :: write_content (& self . text , out , context) . map_err (| error | error . at_field ("text")) ? ;
+
+                } :: core :: result :: Result :: Ok (())
+            } fn append_attributes (& self , elem : & mut crate :: facade :: dom :: ElementMut < '_ > , context : & mut crate :: facade :: serialization :: Context) -> :: core :: result :: Result < () , crate :: facade :: serialization :: Error > {
+                (|| -> :: core :: result :: Result < () , crate :: facade :: serialization :: Error > {
+                    # [allow (unused_imports , reason = "generated DOM attribute writer imports String only when scalar attributes are present")] use __exemel_derive_to_xml___exemelflattenfields___exemel_derive_flatten_write_record_8a4ff2bd9c13498c_99d87b5b232758c0 :: String ;
+                    :: core :: result :: Result :: Ok (())
+                }) () ? ;
+                if true {
+                    < Header as crate :: facade :: serialization :: derive_support :: field_routing :: ToXmlElementFields > :: append_attributes (& self . header , elem , context) . map_err (| error | error . at_field ("header")) ? ;
+
+                } if ! omit_extra (& self . extra) {
+                    < Extra as crate :: facade :: serialization :: derive_support :: field_routing :: ToXmlElementFields > :: append_attributes (& self . extra , elem , context) . map_err (| error | error . at_field ("extra")) ? ;
+
+                } if true {
+                    < Output as crate :: facade :: serialization :: derive_support :: field_routing :: ToXmlElementFields > :: append_attributes (& self . output_only , elem , context) . map_err (| error | error . at_field ("output_only")) ? ;
+
+                } if true {
+                    < Attributes as crate :: facade :: serialization :: derive_support :: field_routing :: ToXmlElementFields > :: append_attributes (& self . attributes , elem , context) . map_err (| error | error . at_field ("attributes")) ? ;
+
+                } if true {
+                    < Children as crate :: facade :: serialization :: derive_support :: field_routing :: ToXmlElementFields > :: append_attributes (& self . children , elem , context) . map_err (| error | error . at_field ("children")) ? ;
+
+                } if true {
+                    < Text as crate :: facade :: serialization :: derive_support :: field_routing :: ToXmlElementFields > :: append_attributes (& self . text , elem , context) . map_err (| error | error . at_field ("text")) ? ;
+
+                } :: core :: result :: Result :: Ok (())
+            } fn append_content (& self , elem : & mut crate :: facade :: dom :: ElementMut < '_ > , context : & mut crate :: facade :: serialization :: Context) -> :: core :: result :: Result < () , crate :: facade :: serialization :: Error > {
+                (|| -> :: core :: result :: Result < () , crate :: facade :: serialization :: Error > {
+                    # [allow (unused_imports , reason = "generated DOM content writer imports String only when scalar content is present")] use __exemel_derive_to_xml___exemelflattenfields___exemel_derive_flatten_write_record_8a4ff2bd9c13498c_99d87b5b232758c0 :: String ;
+                    (|| -> :: core :: result :: Result < () , crate :: facade :: serialization :: Error > {
+                        let value = & self . regular ;
+                        context . enter_element () ? ;
+                        let result = (|| -> :: core :: result :: Result < () , crate :: facade :: serialization :: Error > {
+                            let child_namespace : :: core :: option :: Option < & str > = :: core :: option :: Option :: None ;
+                            let child_prefix : :: core :: option :: Option < & str > = :: core :: option :: Option :: None ;
+                            let mut child = elem . append_element_ns (child_namespace , child_prefix , "regular") ? ;
+                            let mut text = String :: new () ;
+                            context . format (& crate :: facade :: serialization :: ToXmlValue :: xml_value (value) , & mut text) ? ;
+                            child . append_text (& text) ? ;
+                            :: core :: result :: Result :: Ok (())
+                        }) () ;
+                        context . leave_element () ;
+                        result ? ;
+                        :: core :: result :: Result :: Ok (())
+                    }) () . map_err (| error | error . at_field ("regular")) ? ;
+                    :: core :: result :: Result :: Ok (())
+                }) () ? ;
+                if true {
+                    < Header as crate :: facade :: serialization :: derive_support :: field_routing :: ToXmlElementFields > :: append_content (& self . header , elem , context) . map_err (| error | error . at_field ("header")) ? ;
+
+                } if ! omit_extra (& self . extra) {
+                    < Extra as crate :: facade :: serialization :: derive_support :: field_routing :: ToXmlElementFields > :: append_content (& self . extra , elem , context) . map_err (| error | error . at_field ("extra")) ? ;
+
+                } if true {
+                    < Output as crate :: facade :: serialization :: derive_support :: field_routing :: ToXmlElementFields > :: append_content (& self . output_only , elem , context) . map_err (| error | error . at_field ("output_only")) ? ;
+
+                } if true {
+                    < Attributes as crate :: facade :: serialization :: derive_support :: field_routing :: ToXmlElementFields > :: append_content (& self . attributes , elem , context) . map_err (| error | error . at_field ("attributes")) ? ;
+
+                } if true {
+                    < Children as crate :: facade :: serialization :: derive_support :: field_routing :: ToXmlElementFields > :: append_content (& self . children , elem , context) . map_err (| error | error . at_field ("children")) ? ;
+
+                } if true {
+                    < Text as crate :: facade :: serialization :: derive_support :: field_routing :: ToXmlElementFields > :: append_content (& self . text , elem , context) . map_err (| error | error . at_field ("text")) ? ;
+
+                } :: core :: result :: Result :: Ok (())
+            }
+        } impl < T > crate :: facade :: serialization :: ToXmlElement for Record < T > where T : crate :: facade :: serialization :: ToXmlValue , T : crate :: facade :: serialization :: ToXmlValue , Header : crate :: facade :: serialization :: derive_support :: field_routing :: ToXmlElementFields , Extra : crate :: facade :: serialization :: derive_support :: field_routing :: ToXmlElementFields , Output : crate :: facade :: serialization :: derive_support :: field_routing :: ToXmlElementFields , Attributes : crate :: facade :: serialization :: derive_support :: field_routing :: ToXmlElementFields , Children : crate :: facade :: serialization :: derive_support :: field_routing :: ToXmlElementFields , Text : crate :: facade :: serialization :: derive_support :: field_routing :: ToXmlElementFields {
+            const ROOT_LOCAL : :: core :: option :: Option < & 'static str >= :: core :: option :: Option :: Some ("outgoing") ;
+            const ROOT_NAMESPACE : :: core :: option :: Option < & 'static str >= :: core :: option :: Option :: None ;
+            const ROOT_PREFIX : :: core :: option :: Option < & 'static str >= :: core :: option :: Option :: None ;
+            fn append_xml_element_with_context < '__exemel_borrow > (& self , parent : & '__exemel_borrow mut crate :: facade :: dom :: NodeMut < '_ > , name : crate :: facade :: model :: XmlName < '_ > , context : & mut crate :: facade :: serialization :: Context) -> :: core :: result :: Result < crate :: facade :: dom :: ElementMut < '__exemel_borrow > , crate :: facade :: serialization :: Error > {
+                const {
+                    crate :: facade :: serialization :: derive_support :: field_routing :: validate_static (& [crate :: facade :: serialization :: derive_support :: field_routing :: FieldName :: Flatten (& [crate :: facade :: serialization :: derive_support :: field_routing :: FieldName :: Name (crate :: facade :: serialization :: derive_support :: field_routing :: FieldKind :: Element , "regular" , :: core :: option :: Option :: None)]) , crate :: facade :: serialization :: derive_support :: field_routing :: FieldName :: Flatten (< Header as crate :: facade :: serialization :: derive_support :: field_routing :: ToXmlElementFields > :: NAMES) , crate :: facade :: serialization :: derive_support :: field_routing :: FieldName :: Flatten (< Extra as crate :: facade :: serialization :: derive_support :: field_routing :: ToXmlElementFields > :: NAMES) , crate :: facade :: serialization :: derive_support :: field_routing :: FieldName :: Flatten (< Output as crate :: facade :: serialization :: derive_support :: field_routing :: ToXmlElementFields > :: NAMES) , crate :: facade :: serialization :: derive_support :: field_routing :: FieldName :: Flatten (< Attributes as crate :: facade :: serialization :: derive_support :: field_routing :: ToXmlElementFields > :: NAMES) , crate :: facade :: serialization :: derive_support :: field_routing :: FieldName :: Flatten (< Children as crate :: facade :: serialization :: derive_support :: field_routing :: ToXmlElementFields > :: NAMES) , crate :: facade :: serialization :: derive_support :: field_routing :: FieldName :: Flatten (< Text as crate :: facade :: serialization :: derive_support :: field_routing :: ToXmlElementFields > :: NAMES)]) ;
+                    crate :: facade :: serialization :: derive_support :: field_routing :: validate_capture (< Attributes as crate :: facade :: serialization :: derive_support :: field_routing :: ToXmlElementFields > :: NAMES , crate :: facade :: serialization :: derive_support :: field_routing :: FieldKind :: Attribute) ;
+                    crate :: facade :: serialization :: derive_support :: field_routing :: validate_capture (< Children as crate :: facade :: serialization :: derive_support :: field_routing :: ToXmlElementFields > :: NAMES , crate :: facade :: serialization :: derive_support :: field_routing :: FieldKind :: Element) ;
+                    crate :: facade :: serialization :: derive_support :: field_routing :: validate_capture (< Text as crate :: facade :: serialization :: derive_support :: field_routing :: ToXmlElementFields > :: NAMES , crate :: facade :: serialization :: derive_support :: field_routing :: FieldKind :: Text) ;
+
+                } let reserved : & [crate :: facade :: serialization :: derive_support :: field_routing :: FieldName] = & [crate :: facade :: serialization :: derive_support :: field_routing :: FieldName :: Flatten (& [crate :: facade :: serialization :: derive_support :: field_routing :: FieldName :: Name (crate :: facade :: serialization :: derive_support :: field_routing :: FieldKind :: Element , "regular" , :: core :: option :: Option :: None)]) , crate :: facade :: serialization :: derive_support :: field_routing :: FieldName :: Flatten (< Header as crate :: facade :: serialization :: derive_support :: field_routing :: ToXmlElementFields > :: NAMES) , crate :: facade :: serialization :: derive_support :: field_routing :: FieldName :: Flatten (< Extra as crate :: facade :: serialization :: derive_support :: field_routing :: ToXmlElementFields > :: NAMES) , crate :: facade :: serialization :: derive_support :: field_routing :: FieldName :: Flatten (< Output as crate :: facade :: serialization :: derive_support :: field_routing :: ToXmlElementFields > :: NAMES) , crate :: facade :: serialization :: derive_support :: field_routing :: FieldName :: Flatten (< Attributes as crate :: facade :: serialization :: derive_support :: field_routing :: ToXmlElementFields > :: NAMES) , crate :: facade :: serialization :: derive_support :: field_routing :: FieldName :: Flatten (< Children as crate :: facade :: serialization :: derive_support :: field_routing :: ToXmlElementFields > :: NAMES) , crate :: facade :: serialization :: derive_support :: field_routing :: FieldName :: Flatten (< Text as crate :: facade :: serialization :: derive_support :: field_routing :: ToXmlElementFields > :: NAMES)] ;
+                if true {
+                    < Header as crate :: facade :: serialization :: derive_support :: field_routing :: ToXmlElementFields > :: validate_fields (& self . header , reserved) . map_err (| error | error . at_field ("header")) ? ;
+
+                } if ! omit_extra (& self . extra) {
+                    < Extra as crate :: facade :: serialization :: derive_support :: field_routing :: ToXmlElementFields > :: validate_fields (& self . extra , reserved) . map_err (| error | error . at_field ("extra")) ? ;
+
+                } if true {
+                    < Output as crate :: facade :: serialization :: derive_support :: field_routing :: ToXmlElementFields > :: validate_fields (& self . output_only , reserved) . map_err (| error | error . at_field ("output_only")) ? ;
+
+                } if true {
+                    < Attributes as crate :: facade :: serialization :: derive_support :: field_routing :: ToXmlElementFields > :: validate_fields (& self . attributes , reserved) . map_err (| error | error . at_field ("attributes")) ? ;
+
+                } if true {
+                    < Children as crate :: facade :: serialization :: derive_support :: field_routing :: ToXmlElementFields > :: validate_fields (& self . children , reserved) . map_err (| error | error . at_field ("children")) ? ;
+
+                } if true {
+                    < Text as crate :: facade :: serialization :: derive_support :: field_routing :: ToXmlElementFields > :: validate_fields (& self . text , reserved) . map_err (| error | error . at_field ("text")) ? ;
+
+                } context . enter_element () ? ;
+                let result = (| context : & mut crate :: facade :: serialization :: Context | {
+                    let parent = parent ;
+                    let mut elem = parent . append_element_ns (name . namespace , name . prefix , name . local) ? ;
+                    {
+                        let elem = & mut elem ;
+                        (|| -> :: core :: result :: Result < () , crate :: facade :: serialization :: Error > {
+                            # [allow (unused_imports , reason = "generated DOM attribute writer imports String only when scalar attributes are present")] use __exemel_derive_to_xml___exemelflattenfields___exemel_derive_flatten_write_record_8a4ff2bd9c13498c_99d87b5b232758c0 :: String ;
+                            :: core :: result :: Result :: Ok (())
+                        }) () ? ;
+                        if true {
+                            < Header as crate :: facade :: serialization :: derive_support :: field_routing :: ToXmlElementFields > :: append_attributes (& self . header , elem , context) . map_err (| error | error . at_field ("header")) ? ;
+
+                        } if ! omit_extra (& self . extra) {
+                            < Extra as crate :: facade :: serialization :: derive_support :: field_routing :: ToXmlElementFields > :: append_attributes (& self . extra , elem , context) . map_err (| error | error . at_field ("extra")) ? ;
+
+                        } if true {
+                            < Output as crate :: facade :: serialization :: derive_support :: field_routing :: ToXmlElementFields > :: append_attributes (& self . output_only , elem , context) . map_err (| error | error . at_field ("output_only")) ? ;
+
+                        } if true {
+                            < Attributes as crate :: facade :: serialization :: derive_support :: field_routing :: ToXmlElementFields > :: append_attributes (& self . attributes , elem , context) . map_err (| error | error . at_field ("attributes")) ? ;
+
+                        } if true {
+                            < Children as crate :: facade :: serialization :: derive_support :: field_routing :: ToXmlElementFields > :: append_attributes (& self . children , elem , context) . map_err (| error | error . at_field ("children")) ? ;
+
+                        } if true {
+                            < Text as crate :: facade :: serialization :: derive_support :: field_routing :: ToXmlElementFields > :: append_attributes (& self . text , elem , context) . map_err (| error | error . at_field ("text")) ? ;
+
+                        }
+                    } crate :: facade :: serialization :: derive_support :: field_events :: validate_dom_prefixes (elem . as_ref ()) ? ;
+                    {
+                        let elem = & mut elem ;
+                        (|| -> :: core :: result :: Result < () , crate :: facade :: serialization :: Error > {
+                            # [allow (unused_imports , reason = "generated DOM content writer imports String only when scalar content is present")] use __exemel_derive_to_xml___exemelflattenfields___exemel_derive_flatten_write_record_8a4ff2bd9c13498c_99d87b5b232758c0 :: String ;
+                            (|| -> :: core :: result :: Result < () , crate :: facade :: serialization :: Error > {
+                                let value = & self . regular ;
+                                context . enter_element () ? ;
+                                let result = (|| -> :: core :: result :: Result < () , crate :: facade :: serialization :: Error > {
+                                    let child_namespace : :: core :: option :: Option < & str > = :: core :: option :: Option :: None ;
+                                    let child_prefix : :: core :: option :: Option < & str > = :: core :: option :: Option :: None ;
+                                    let mut child = elem . append_element_ns (child_namespace , child_prefix , "regular") ? ;
+                                    let mut text = String :: new () ;
+                                    context . format (& crate :: facade :: serialization :: ToXmlValue :: xml_value (value) , & mut text) ? ;
+                                    child . append_text (& text) ? ;
+                                    :: core :: result :: Result :: Ok (())
+                                }) () ;
+                                context . leave_element () ;
+                                result ? ;
+                                :: core :: result :: Result :: Ok (())
+                            }) () . map_err (| error | error . at_field ("regular")) ? ;
+                            :: core :: result :: Result :: Ok (())
+                        }) () ? ;
+                        if true {
+                            < Header as crate :: facade :: serialization :: derive_support :: field_routing :: ToXmlElementFields > :: append_content (& self . header , elem , context) . map_err (| error | error . at_field ("header")) ? ;
+
+                        } if ! omit_extra (& self . extra) {
+                            < Extra as crate :: facade :: serialization :: derive_support :: field_routing :: ToXmlElementFields > :: append_content (& self . extra , elem , context) . map_err (| error | error . at_field ("extra")) ? ;
+
+                        } if true {
+                            < Output as crate :: facade :: serialization :: derive_support :: field_routing :: ToXmlElementFields > :: append_content (& self . output_only , elem , context) . map_err (| error | error . at_field ("output_only")) ? ;
+
+                        } if true {
+                            < Attributes as crate :: facade :: serialization :: derive_support :: field_routing :: ToXmlElementFields > :: append_content (& self . attributes , elem , context) . map_err (| error | error . at_field ("attributes")) ? ;
+
+                        } if true {
+                            < Children as crate :: facade :: serialization :: derive_support :: field_routing :: ToXmlElementFields > :: append_content (& self . children , elem , context) . map_err (| error | error . at_field ("children")) ? ;
+
+                        } if true {
+                            < Text as crate :: facade :: serialization :: derive_support :: field_routing :: ToXmlElementFields > :: append_content (& self . text , elem , context) . map_err (| error | error . at_field ("text")) ? ;
+
+                        }
+                    } :: core :: result :: Result :: Ok (elem)
+                }) (context) ;
+                context . leave_element () ;
+                result
+            } fn write_xml_element_with_context (& self , name : crate :: facade :: model :: XmlName < '_ > , out : & mut __exemel_derive_flatten_write_record_8a4ff2bd9c13498c :: String , context : & mut crate :: facade :: serialization :: Context) -> :: core :: result :: Result < () , crate :: facade :: serialization :: Error > {
+                use crate :: facade :: serialization :: derive_support :: dom :: {
+                    write_name , esc_attr
+                } ;
+                crate :: facade :: serialization :: derive_support :: borrowed_events :: validate_name (name) ? ;
+                const {
+                    crate :: facade :: serialization :: derive_support :: field_routing :: validate_static (& [crate :: facade :: serialization :: derive_support :: field_routing :: FieldName :: Flatten (& [crate :: facade :: serialization :: derive_support :: field_routing :: FieldName :: Name (crate :: facade :: serialization :: derive_support :: field_routing :: FieldKind :: Element , "regular" , :: core :: option :: Option :: None)]) , crate :: facade :: serialization :: derive_support :: field_routing :: FieldName :: Flatten (< Header as crate :: facade :: serialization :: derive_support :: field_routing :: ToXmlElementFields > :: NAMES) , crate :: facade :: serialization :: derive_support :: field_routing :: FieldName :: Flatten (< Extra as crate :: facade :: serialization :: derive_support :: field_routing :: ToXmlElementFields > :: NAMES) , crate :: facade :: serialization :: derive_support :: field_routing :: FieldName :: Flatten (< Output as crate :: facade :: serialization :: derive_support :: field_routing :: ToXmlElementFields > :: NAMES) , crate :: facade :: serialization :: derive_support :: field_routing :: FieldName :: Flatten (< Attributes as crate :: facade :: serialization :: derive_support :: field_routing :: ToXmlElementFields > :: NAMES) , crate :: facade :: serialization :: derive_support :: field_routing :: FieldName :: Flatten (< Children as crate :: facade :: serialization :: derive_support :: field_routing :: ToXmlElementFields > :: NAMES) , crate :: facade :: serialization :: derive_support :: field_routing :: FieldName :: Flatten (< Text as crate :: facade :: serialization :: derive_support :: field_routing :: ToXmlElementFields > :: NAMES)]) ;
+                    crate :: facade :: serialization :: derive_support :: field_routing :: validate_capture (< Attributes as crate :: facade :: serialization :: derive_support :: field_routing :: ToXmlElementFields > :: NAMES , crate :: facade :: serialization :: derive_support :: field_routing :: FieldKind :: Attribute) ;
+                    crate :: facade :: serialization :: derive_support :: field_routing :: validate_capture (< Children as crate :: facade :: serialization :: derive_support :: field_routing :: ToXmlElementFields > :: NAMES , crate :: facade :: serialization :: derive_support :: field_routing :: FieldKind :: Element) ;
+                    crate :: facade :: serialization :: derive_support :: field_routing :: validate_capture (< Text as crate :: facade :: serialization :: derive_support :: field_routing :: ToXmlElementFields > :: NAMES , crate :: facade :: serialization :: derive_support :: field_routing :: FieldKind :: Text) ;
+
+                } let reserved : & [crate :: facade :: serialization :: derive_support :: field_routing :: FieldName] = & [crate :: facade :: serialization :: derive_support :: field_routing :: FieldName :: Flatten (& [crate :: facade :: serialization :: derive_support :: field_routing :: FieldName :: Name (crate :: facade :: serialization :: derive_support :: field_routing :: FieldKind :: Element , "regular" , :: core :: option :: Option :: None)]) , crate :: facade :: serialization :: derive_support :: field_routing :: FieldName :: Flatten (< Header as crate :: facade :: serialization :: derive_support :: field_routing :: ToXmlElementFields > :: NAMES) , crate :: facade :: serialization :: derive_support :: field_routing :: FieldName :: Flatten (< Extra as crate :: facade :: serialization :: derive_support :: field_routing :: ToXmlElementFields > :: NAMES) , crate :: facade :: serialization :: derive_support :: field_routing :: FieldName :: Flatten (< Output as crate :: facade :: serialization :: derive_support :: field_routing :: ToXmlElementFields > :: NAMES) , crate :: facade :: serialization :: derive_support :: field_routing :: FieldName :: Flatten (< Attributes as crate :: facade :: serialization :: derive_support :: field_routing :: ToXmlElementFields > :: NAMES) , crate :: facade :: serialization :: derive_support :: field_routing :: FieldName :: Flatten (< Children as crate :: facade :: serialization :: derive_support :: field_routing :: ToXmlElementFields > :: NAMES) , crate :: facade :: serialization :: derive_support :: field_routing :: FieldName :: Flatten (< Text as crate :: facade :: serialization :: derive_support :: field_routing :: ToXmlElementFields > :: NAMES)] ;
+                if true {
+                    < Header as crate :: facade :: serialization :: derive_support :: field_routing :: ToXmlElementFields > :: validate_fields (& self . header , reserved) . map_err (| error | error . at_field ("header")) ? ;
+
+                } if ! omit_extra (& self . extra) {
+                    < Extra as crate :: facade :: serialization :: derive_support :: field_routing :: ToXmlElementFields > :: validate_fields (& self . extra , reserved) . map_err (| error | error . at_field ("extra")) ? ;
+
+                } if true {
+                    < Output as crate :: facade :: serialization :: derive_support :: field_routing :: ToXmlElementFields > :: validate_fields (& self . output_only , reserved) . map_err (| error | error . at_field ("output_only")) ? ;
+
+                } if true {
+                    < Attributes as crate :: facade :: serialization :: derive_support :: field_routing :: ToXmlElementFields > :: validate_fields (& self . attributes , reserved) . map_err (| error | error . at_field ("attributes")) ? ;
+
+                } if true {
+                    < Children as crate :: facade :: serialization :: derive_support :: field_routing :: ToXmlElementFields > :: validate_fields (& self . children , reserved) . map_err (| error | error . at_field ("children")) ? ;
+
+                } if true {
+                    < Text as crate :: facade :: serialization :: derive_support :: field_routing :: ToXmlElementFields > :: validate_fields (& self . text , reserved) . map_err (| error | error . at_field ("text")) ? ;
+
+                } context . enter_element () ? ;
+                let __previous_default_namespace = context . has_default_namespace () ;
+                if name . prefix . is_none () {
+                    context . replace_default_namespace (name . namespace . is_some ()) ;
+
+                } let result = (|| {
+                    let start = out . len () ;
+                    out . push ('<') ;
+                    write_name (name . local , name . prefix , out) ;
+                    if let :: core :: option :: Option :: Some (namespace) = name . namespace {
+                        out . push_str (" xmlns") ;
+                        if let :: core :: option :: Option :: Some (prefix) = name . prefix {
+                            out . push (':') ;
+                            out . push_str (prefix) ;
+
+                        } out . push_str ("=\"") ;
+                        esc_attr (namespace , out) ;
+                        out . push ('"') ; } else { out . push_str (" xmlns=\"\"") ;
+
+                    } (|| -> :: core :: result :: Result < () , crate :: facade :: serialization :: Error > {
+                        use crate :: facade :: serialization :: derive_support :: dom :: * ;
+                        :: core :: result :: Result :: Ok (())
+                    }) () ? ;
+                    if true {
+                        < Header as crate :: facade :: serialization :: derive_support :: field_routing :: ToXmlElementFields > :: write_attributes (& self . header , out , context) . map_err (| error | error . at_field ("header")) ? ;
+
+                    } if ! omit_extra (& self . extra) {
+                        < Extra as crate :: facade :: serialization :: derive_support :: field_routing :: ToXmlElementFields > :: write_attributes (& self . extra , out , context) . map_err (| error | error . at_field ("extra")) ? ;
+
+                    } if true {
+                        < Output as crate :: facade :: serialization :: derive_support :: field_routing :: ToXmlElementFields > :: write_attributes (& self . output_only , out , context) . map_err (| error | error . at_field ("output_only")) ? ;
+
+                    } if true {
+                        < Attributes as crate :: facade :: serialization :: derive_support :: field_routing :: ToXmlElementFields > :: write_attributes (& self . attributes , out , context) . map_err (| error | error . at_field ("attributes")) ? ;
+
+                    } if true {
+                        < Children as crate :: facade :: serialization :: derive_support :: field_routing :: ToXmlElementFields > :: write_attributes (& self . children , out , context) . map_err (| error | error . at_field ("children")) ? ;
+
+                    } if true {
+                        < Text as crate :: facade :: serialization :: derive_support :: field_routing :: ToXmlElementFields > :: write_attributes (& self . text , out , context) . map_err (| error | error . at_field ("text")) ? ;
+
+                    } crate :: facade :: serialization :: derive_support :: field_events :: finish_header (out , start) ? ;
+                    out . push ('>') ;
+                    (|| -> :: core :: result :: Result < () , crate :: facade :: serialization :: Error > {
+                        use crate :: facade :: serialization :: derive_support :: dom :: * ;
+                        (|| -> :: core :: result :: Result < () , crate :: facade :: serialization :: Error > {
+                            context . enter_element () ? ;
+                            let result = (|| -> :: core :: result :: Result < () , crate :: facade :: serialization :: Error > {
+                                out . push_str (if context . has_default_namespace () {
+                                    "<regular xmlns=\"\">"
+                                } else {
+                                    "<regular>"
+                                }) ;
+                                context . write_text (& crate :: facade :: serialization :: ToXmlValue :: xml_value (& self . regular) , out) ? ;
+                                out . push_str ("</regular>") ;
+                                :: core :: result :: Result :: Ok (())
+                            }) () ;
+                            context . leave_element () ;
+                            result ? ;
+                            :: core :: result :: Result :: Ok (())
+                        }) () . map_err (| error | error . at_field ("regular")) ? ;
+                        :: core :: result :: Result :: Ok (())
+                    }) () ? ;
+                    if true {
+                        < Header as crate :: facade :: serialization :: derive_support :: field_routing :: ToXmlElementFields > :: write_content (& self . header , out , context) . map_err (| error | error . at_field ("header")) ? ;
+
+                    } if ! omit_extra (& self . extra) {
+                        < Extra as crate :: facade :: serialization :: derive_support :: field_routing :: ToXmlElementFields > :: write_content (& self . extra , out , context) . map_err (| error | error . at_field ("extra")) ? ;
+
+                    } if true {
+                        < Output as crate :: facade :: serialization :: derive_support :: field_routing :: ToXmlElementFields > :: write_content (& self . output_only , out , context) . map_err (| error | error . at_field ("output_only")) ? ;
+
+                    } if true {
+                        < Attributes as crate :: facade :: serialization :: derive_support :: field_routing :: ToXmlElementFields > :: write_content (& self . attributes , out , context) . map_err (| error | error . at_field ("attributes")) ? ;
+
+                    } if true {
+                        < Children as crate :: facade :: serialization :: derive_support :: field_routing :: ToXmlElementFields > :: write_content (& self . children , out , context) . map_err (| error | error . at_field ("children")) ? ;
+
+                    } if true {
+                        < Text as crate :: facade :: serialization :: derive_support :: field_routing :: ToXmlElementFields > :: write_content (& self . text , out , context) . map_err (| error | error . at_field ("text")) ? ;
+
+                    } out . push_str ("</") ;
+                    write_name (name . local , name . prefix , out) ;
+                    out . push ('>') ;
+                    :: core :: result :: Result :: Ok (())
+                }) () ;
+                context . replace_default_namespace (__previous_default_namespace) ;
+                context . leave_element () ;
+                result
+            }
+        }
+    } ;
+
+} mod to_events {
+    const _ : () = {
+        mod __exemel_derive_to_xml_events___exemelflattenfields___exemel_derive_flatten_source_record_8a4ff2bd9c13498c_63089384a690418c {
+            extern crate alloc ;
+            pub (super) use alloc :: {
+                string :: String , vec :: Vec
+            } ;
+
+        } mod __exemel_derive_flatten_source_record_8a4ff2bd9c13498c {
+            extern crate alloc ;
+            pub (super) use alloc :: string :: String ;
+
+        } impl < T > crate :: facade :: serialization :: derive_support :: field_routing :: ToXmlEventsFields for Record < T > where T : crate :: facade :: serialization :: ToXmlValue , T : crate :: facade :: serialization :: ToXmlValue , Header : crate :: facade :: serialization :: derive_support :: field_routing :: ToXmlEventsFields , Extra : crate :: facade :: serialization :: derive_support :: field_routing :: ToXmlEventsFields , Output : crate :: facade :: serialization :: derive_support :: field_routing :: ToXmlEventsFields , Attributes : crate :: facade :: serialization :: derive_support :: field_routing :: ToXmlEventsFields , Children : crate :: facade :: serialization :: derive_support :: field_routing :: ToXmlEventsFields , Text : crate :: facade :: serialization :: derive_support :: field_routing :: ToXmlEventsFields {
+            const NAMES : & 'static [crate :: facade :: serialization :: derive_support :: field_routing :: FieldName] = {
+                let names : & 'static [crate :: facade :: serialization :: derive_support :: field_routing :: FieldName] = & [crate :: facade :: serialization :: derive_support :: field_routing :: FieldName :: Flatten (& [crate :: facade :: serialization :: derive_support :: field_routing :: FieldName :: Name (crate :: facade :: serialization :: derive_support :: field_routing :: FieldKind :: Element , "regular" , :: core :: option :: Option :: None)]) , crate :: facade :: serialization :: derive_support :: field_routing :: FieldName :: Flatten (< Header as crate :: facade :: serialization :: derive_support :: field_routing :: ToXmlEventsFields > :: NAMES) , crate :: facade :: serialization :: derive_support :: field_routing :: FieldName :: Flatten (< Extra as crate :: facade :: serialization :: derive_support :: field_routing :: ToXmlEventsFields > :: NAMES) , crate :: facade :: serialization :: derive_support :: field_routing :: FieldName :: Flatten (< Output as crate :: facade :: serialization :: derive_support :: field_routing :: ToXmlEventsFields > :: NAMES) , crate :: facade :: serialization :: derive_support :: field_routing :: FieldName :: Flatten (< Attributes as crate :: facade :: serialization :: derive_support :: field_routing :: ToXmlEventsFields > :: NAMES) , crate :: facade :: serialization :: derive_support :: field_routing :: FieldName :: Flatten (< Children as crate :: facade :: serialization :: derive_support :: field_routing :: ToXmlEventsFields > :: NAMES) , crate :: facade :: serialization :: derive_support :: field_routing :: FieldName :: Flatten (< Text as crate :: facade :: serialization :: derive_support :: field_routing :: ToXmlEventsFields > :: NAMES)] ;
+                crate :: facade :: serialization :: derive_support :: field_routing :: validate_static (names) ;
+                crate :: facade :: serialization :: derive_support :: field_routing :: validate_capture (< Attributes as crate :: facade :: serialization :: derive_support :: field_routing :: ToXmlEventsFields > :: NAMES , crate :: facade :: serialization :: derive_support :: field_routing :: FieldKind :: Attribute) ;
+                crate :: facade :: serialization :: derive_support :: field_routing :: validate_capture (< Children as crate :: facade :: serialization :: derive_support :: field_routing :: ToXmlEventsFields > :: NAMES , crate :: facade :: serialization :: derive_support :: field_routing :: FieldKind :: Element) ;
+                crate :: facade :: serialization :: derive_support :: field_routing :: validate_capture (< Text as crate :: facade :: serialization :: derive_support :: field_routing :: ToXmlEventsFields > :: NAMES , crate :: facade :: serialization :: derive_support :: field_routing :: FieldKind :: Text) ;
+                names
+            } ;
+            fn validate_fields (& self , reserved : & [crate :: facade :: serialization :: derive_support :: field_routing :: FieldName]) -> :: core :: result :: Result < () , crate :: facade :: serialization :: Error > {
+                if true {
+                    < Header as crate :: facade :: serialization :: derive_support :: field_routing :: ToXmlEventsFields > :: validate_fields (& self . header , reserved) . map_err (| error | error . at_field ("header")) ? ;
+
+                } if ! omit_extra (& self . extra) {
+                    < Extra as crate :: facade :: serialization :: derive_support :: field_routing :: ToXmlEventsFields > :: validate_fields (& self . extra , reserved) . map_err (| error | error . at_field ("extra")) ? ;
+
+                } if true {
+                    < Output as crate :: facade :: serialization :: derive_support :: field_routing :: ToXmlEventsFields > :: validate_fields (& self . output_only , reserved) . map_err (| error | error . at_field ("output_only")) ? ;
+
+                } if true {
+                    < Attributes as crate :: facade :: serialization :: derive_support :: field_routing :: ToXmlEventsFields > :: validate_fields (& self . attributes , reserved) . map_err (| error | error . at_field ("attributes")) ? ;
+
+                } if true {
+                    < Children as crate :: facade :: serialization :: derive_support :: field_routing :: ToXmlEventsFields > :: validate_fields (& self . children , reserved) . map_err (| error | error . at_field ("children")) ? ;
+
+                } if true {
+                    < Text as crate :: facade :: serialization :: derive_support :: field_routing :: ToXmlEventsFields > :: validate_fields (& self . text , reserved) . map_err (| error | error . at_field ("text")) ? ;
+
+                } :: core :: result :: Result :: Ok (())
+            } fn fields_source < '__exemel_borrow > (& '__exemel_borrow self , __name : crate :: facade :: model :: XmlName < '__exemel_borrow >) -> impl crate :: facade :: serialization :: EventSource + '__exemel_borrow {
+                < Self as crate :: facade :: serialization :: ToXmlEvents > :: element_source (self , __name)
+            }
+        } impl < T > crate :: facade :: serialization :: ToXmlEvents for Record < T > where T : crate :: facade :: serialization :: ToXmlValue , T : crate :: facade :: serialization :: ToXmlValue , Header : crate :: facade :: serialization :: derive_support :: field_routing :: ToXmlEventsFields , Extra : crate :: facade :: serialization :: derive_support :: field_routing :: ToXmlEventsFields , Output : crate :: facade :: serialization :: derive_support :: field_routing :: ToXmlEventsFields , Attributes : crate :: facade :: serialization :: derive_support :: field_routing :: ToXmlEventsFields , Children : crate :: facade :: serialization :: derive_support :: field_routing :: ToXmlEventsFields , Text : crate :: facade :: serialization :: derive_support :: field_routing :: ToXmlEventsFields {
+            const ROOT_LOCAL : :: core :: option :: Option < & 'static str >= :: core :: option :: Option :: Some ("outgoing") ;
+            const ROOT_NAMESPACE : :: core :: option :: Option < & 'static str >= :: core :: option :: Option :: None ;
+            const ROOT_PREFIX : :: core :: option :: Option < & 'static str >= :: core :: option :: Option :: None ;
+            fn element_source < '__exemel_borrow > (& '__exemel_borrow self , __name : crate :: facade :: model :: XmlName < '__exemel_borrow >) -> impl crate :: facade :: serialization :: EventSource + '__exemel_borrow {
+                const {
+                    crate :: facade :: serialization :: derive_support :: field_routing :: validate_static (& [crate :: facade :: serialization :: derive_support :: field_routing :: FieldName :: Flatten (& [crate :: facade :: serialization :: derive_support :: field_routing :: FieldName :: Name (crate :: facade :: serialization :: derive_support :: field_routing :: FieldKind :: Element , "regular" , :: core :: option :: Option :: None)]) , crate :: facade :: serialization :: derive_support :: field_routing :: FieldName :: Flatten (< Header as crate :: facade :: serialization :: derive_support :: field_routing :: ToXmlEventsFields > :: NAMES) , crate :: facade :: serialization :: derive_support :: field_routing :: FieldName :: Flatten (< Extra as crate :: facade :: serialization :: derive_support :: field_routing :: ToXmlEventsFields > :: NAMES) , crate :: facade :: serialization :: derive_support :: field_routing :: FieldName :: Flatten (< Output as crate :: facade :: serialization :: derive_support :: field_routing :: ToXmlEventsFields > :: NAMES) , crate :: facade :: serialization :: derive_support :: field_routing :: FieldName :: Flatten (< Attributes as crate :: facade :: serialization :: derive_support :: field_routing :: ToXmlEventsFields > :: NAMES) , crate :: facade :: serialization :: derive_support :: field_routing :: FieldName :: Flatten (< Children as crate :: facade :: serialization :: derive_support :: field_routing :: ToXmlEventsFields > :: NAMES) , crate :: facade :: serialization :: derive_support :: field_routing :: FieldName :: Flatten (< Text as crate :: facade :: serialization :: derive_support :: field_routing :: ToXmlEventsFields > :: NAMES)]) ;
+                    crate :: facade :: serialization :: derive_support :: field_routing :: validate_capture (< Attributes as crate :: facade :: serialization :: derive_support :: field_routing :: ToXmlEventsFields > :: NAMES , crate :: facade :: serialization :: derive_support :: field_routing :: FieldKind :: Attribute) ;
+                    crate :: facade :: serialization :: derive_support :: field_routing :: validate_capture (< Children as crate :: facade :: serialization :: derive_support :: field_routing :: ToXmlEventsFields > :: NAMES , crate :: facade :: serialization :: derive_support :: field_routing :: FieldKind :: Element) ;
+                    crate :: facade :: serialization :: derive_support :: field_routing :: validate_capture (< Text as crate :: facade :: serialization :: derive_support :: field_routing :: ToXmlEventsFields > :: NAMES , crate :: facade :: serialization :: derive_support :: field_routing :: FieldKind :: Text) ;
+
+                } let __name = __name ;
+                let mut __source_0 = {
+                    let mut __stage = 0usize ;
+                    let mut __index = 0usize ;
+                    let mut __part = 0usize ;
+                    crate :: facade :: serialization :: PublicSource :: new (move | __events : & mut crate :: facade :: serialization :: EventContext < '_ > | -> :: core :: result :: Result < :: core :: option :: Option < crate :: facade :: serialization :: GeneratedEvent > , crate :: facade :: serialization :: Error > {
+                        loop {
+                            match __stage {
+                                0 => {
+                                    let context = __events . context () ;
+                                    context . limits () . check (crate :: facade :: serialization :: Limit :: Depth , context . depth () . saturating_add (1)) ? ;
+                                    __stage = 1 ;
+                                    let mut __attrs = __exemel_derive_to_xml_events___exemelflattenfields___exemel_derive_flatten_source_record_8a4ff2bd9c13498c_63089384a690418c :: Vec :: new () ;
+                                    return __events . start (__name , __attrs) . map (:: core :: option :: Option :: Some) ;
+
+                                } 1usize => {
+                                    if let :: core :: option :: Option :: Some (value) = :: core :: option :: Option :: Some (& self . regular) . filter (| _ | __index == 0) {
+                                        let __entry_index = __index ;
+                                        let event = (|| -> :: core :: result :: Result < :: core :: option :: Option < crate :: facade :: serialization :: GeneratedEvent > , crate :: facade :: serialization :: Error > {
+                                            let context = __events . context () ;
+                                            match __part {
+                                                0 => {
+                                                    context . limits () . check (crate :: facade :: serialization :: Limit :: Depth , context . depth () . saturating_add (1)) ? ;
+                                                    __part = 1 ;
+                                                    return __events . start (crate :: facade :: model :: XmlName {
+                                                        local : "regular" , namespace : :: core :: option :: Option :: None , prefix : :: core :: option :: Option :: None
+                                                    } , __exemel_derive_to_xml_events___exemelflattenfields___exemel_derive_flatten_source_record_8a4ff2bd9c13498c_63089384a690418c :: Vec :: new ()) . map (:: core :: option :: Option :: Some) ;
+
+                                                } 1 => {
+                                                    __part = 2 ;
+                                                    return __events . text (& crate :: facade :: serialization :: ToXmlValue :: xml_value (value)) . map (:: core :: option :: Option :: Some) ;
+
+                                                } _ => {
+                                                    __part = 0 ;
+                                                    __index += 1 ;
+                                                    return __events . end (crate :: facade :: model :: XmlName {
+                                                        local : "regular" , namespace : :: core :: option :: Option :: None , prefix : :: core :: option :: Option :: None
+                                                    }) . map (:: core :: option :: Option :: Some) ;
+
+                                                }
+                                            }
+                                        }) () . map_err (| error | error . at_field ("regular")) ? ;
+                                        if event . is_some () {
+                                            return :: core :: result :: Result :: Ok (event) ;
+
+                                        }
+                                    } else {
+                                        __stage = 2usize ;
+                                        __index = 0 ;
+
+                                    }
+                                } 2usize => {
+                                    __stage = 3usize ;
+                                    return __events . end (__name) . map (:: core :: option :: Option :: Some) ;
+
+                                } _ => return :: core :: result :: Result :: Ok (:: core :: option :: Option :: None) ,
+                            }
+                        }
+                    })
+                } ;
+                let __include_1 = true ;
+                let mut __source_1 = if __include_1 {
+                    crate :: facade :: serialization :: derive_support :: enum_support :: Either :: Left (< Header as crate :: facade :: serialization :: derive_support :: field_routing :: ToXmlEventsFields > :: fields_source (& self . header , __name))
+                } else {
+                    crate :: facade :: serialization :: derive_support :: enum_support :: Either :: Right (crate :: facade :: serialization :: ToXmlEvents :: element_source (& () , __name))
+                } ;
+                let __include_2 = ! omit_extra (& self . extra) ;
+                let mut __source_2 = if __include_2 {
+                    crate :: facade :: serialization :: derive_support :: enum_support :: Either :: Left (< Extra as crate :: facade :: serialization :: derive_support :: field_routing :: ToXmlEventsFields > :: fields_source (& self . extra , __name))
+                } else {
+                    crate :: facade :: serialization :: derive_support :: enum_support :: Either :: Right (crate :: facade :: serialization :: ToXmlEvents :: element_source (& () , __name))
+                } ;
+                let __include_3 = true ;
+                let mut __source_3 = if __include_3 {
+                    crate :: facade :: serialization :: derive_support :: enum_support :: Either :: Left (< Output as crate :: facade :: serialization :: derive_support :: field_routing :: ToXmlEventsFields > :: fields_source (& self . output_only , __name))
+                } else {
+                    crate :: facade :: serialization :: derive_support :: enum_support :: Either :: Right (crate :: facade :: serialization :: ToXmlEvents :: element_source (& () , __name))
+                } ;
+                let __include_4 = true ;
+                let mut __source_4 = if __include_4 {
+                    crate :: facade :: serialization :: derive_support :: enum_support :: Either :: Left (< Attributes as crate :: facade :: serialization :: derive_support :: field_routing :: ToXmlEventsFields > :: fields_source (& self . attributes , __name))
+                } else {
+                    crate :: facade :: serialization :: derive_support :: enum_support :: Either :: Right (crate :: facade :: serialization :: ToXmlEvents :: element_source (& () , __name))
+                } ;
+                let __include_5 = true ;
+                let mut __source_5 = if __include_5 {
+                    crate :: facade :: serialization :: derive_support :: enum_support :: Either :: Left (< Children as crate :: facade :: serialization :: derive_support :: field_routing :: ToXmlEventsFields > :: fields_source (& self . children , __name))
+                } else {
+                    crate :: facade :: serialization :: derive_support :: enum_support :: Either :: Right (crate :: facade :: serialization :: ToXmlEvents :: element_source (& () , __name))
+                } ;
+                let __include_6 = true ;
+                let mut __source_6 = if __include_6 {
+                    crate :: facade :: serialization :: derive_support :: enum_support :: Either :: Left (< Text as crate :: facade :: serialization :: derive_support :: field_routing :: ToXmlEventsFields > :: fields_source (& self . text , __name))
+                } else {
+                    crate :: facade :: serialization :: derive_support :: enum_support :: Either :: Right (crate :: facade :: serialization :: ToXmlEvents :: element_source (& () , __name))
+                } ;
+                crate :: facade :: serialization :: derive_support :: field_events :: source ([& [crate :: facade :: serialization :: derive_support :: field_routing :: FieldName :: Name (crate :: facade :: serialization :: derive_support :: field_routing :: FieldKind :: Element , "regular" , :: core :: option :: Option :: None)] , < Header as crate :: facade :: serialization :: derive_support :: field_routing :: ToXmlEventsFields > :: NAMES , < Extra as crate :: facade :: serialization :: derive_support :: field_routing :: ToXmlEventsFields > :: NAMES , < Output as crate :: facade :: serialization :: derive_support :: field_routing :: ToXmlEventsFields > :: NAMES , < Attributes as crate :: facade :: serialization :: derive_support :: field_routing :: ToXmlEventsFields > :: NAMES , < Children as crate :: facade :: serialization :: derive_support :: field_routing :: ToXmlEventsFields > :: NAMES , < Text as crate :: facade :: serialization :: derive_support :: field_routing :: ToXmlEventsFields > :: NAMES] , move | index , __events | {
+                    match index {
+                        0 => crate :: facade :: serialization :: EventSource :: next_event (& mut __source_0 , __events) , 1usize => crate :: facade :: serialization :: EventSource :: next_event (& mut __source_1 , __events) . map_err (| error | error . at_field ("header")) , 2usize => crate :: facade :: serialization :: EventSource :: next_event (& mut __source_2 , __events) . map_err (| error | error . at_field ("extra")) , 3usize => crate :: facade :: serialization :: EventSource :: next_event (& mut __source_3 , __events) . map_err (| error | error . at_field ("output_only")) , 4usize => crate :: facade :: serialization :: EventSource :: next_event (& mut __source_4 , __events) . map_err (| error | error . at_field ("attributes")) , 5usize => crate :: facade :: serialization :: EventSource :: next_event (& mut __source_5 , __events) . map_err (| error | error . at_field ("children")) , 6usize => crate :: facade :: serialization :: EventSource :: next_event (& mut __source_6 , __events) . map_err (| error | error . at_field ("text")) , _ => :: core :: result :: Result :: Ok (:: core :: option :: Option :: None)
+                    }
+                })
+            }
+        }
+    } ;
+
+}

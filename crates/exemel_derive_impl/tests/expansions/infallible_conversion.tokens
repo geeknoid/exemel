@@ -1,0 +1,74 @@
+mod from_element {
+    const _ : () = {
+        impl < T > :: exemel :: serialization :: FromXmlElement for Record < T > where Record < T > : :: core :: convert :: From < Wire < T > > , Wire < T > : :: exemel :: serialization :: FromXmlElement {
+            const ROOT_LOCAL : :: core :: option :: Option < & 'static str > = :: core :: option :: Option :: None ;
+            const ROOT_NAMESPACE : :: core :: option :: Option < & 'static str > = :: core :: option :: Option :: None ;
+            fn from_xml_element_with_context < __ExemelSource : :: exemel :: dom :: Navigator + ? Sized > (elem : :: exemel :: dom :: ElementRef < '_ , __ExemelSource > , context : & mut :: exemel :: serialization :: Context) -> :: core :: result :: Result < Self , :: exemel :: serialization :: Error > {
+                let value = < Wire < T > as :: exemel :: serialization :: FromXmlElement > :: from_xml_element_with_context (elem , context) ? ;
+                :: core :: result :: Result :: Ok (< Record < T > as :: core :: convert :: From < Wire < T > >> :: from (value))
+            }
+        }
+    } ;
+
+} mod from_events {
+    const _ : () = {
+        impl < T > :: exemel :: serialization :: FromXmlEvents for Record < T > where Record < T > : :: core :: convert :: From < Wire < T > > , Wire < T > : :: exemel :: serialization :: FromXmlEvents {
+            const ROOT_LOCAL : :: core :: option :: Option < & 'static str > = :: core :: option :: Option :: None ;
+            const ROOT_NAMESPACE : :: core :: option :: Option < & 'static str > = :: core :: option :: Option :: None ;
+            fn element_state () -> impl :: exemel :: serialization :: ElementState < Self > {
+                let mut state = < Wire < T > as :: exemel :: serialization :: FromXmlEvents > :: element_state () ;
+                :: exemel :: serialization :: PublicState :: new (move | event : & :: exemel :: model :: XmlEvent < '_ , '_ > , context : & mut :: exemel :: serialization :: Context | {
+                    :: exemel :: serialization :: ElementState :: push_event (& mut state , event , context) ? . map (| value | :: core :: result :: Result :: Ok (< Record < T > as :: core :: convert :: From < Wire < T > >> :: from (value))) . transpose ()
+                })
+            }
+        }
+    } ;
+
+} mod to_element {
+    const _ : () = {
+        mod __exemel_derive_convert_element_record_8a4ff2bd9c13498c {
+            extern crate alloc ;
+            pub (super) use alloc :: string :: String ;
+
+        } impl < T > :: exemel :: serialization :: ToXmlElement for Record < T > where for < '__exemel_borrow > & '__exemel_borrow Record < T > : :: core :: convert :: Into < Wire < T > > , for < '__exemel_borrow > Wire < T > : :: exemel :: serialization :: ToXmlElement {
+            const ROOT_LOCAL : :: core :: option :: Option < & 'static str > = :: core :: option :: Option :: None ;
+            const ROOT_NAMESPACE : :: core :: option :: Option < & 'static str > = :: core :: option :: Option :: None ;
+            const ROOT_PREFIX : :: core :: option :: Option < & 'static str > = :: core :: option :: Option :: None ;
+            fn write_xml_element_with_context (& self , name : :: exemel :: model :: XmlName < '_ > , out : & mut __exemel_derive_convert_element_record_8a4ff2bd9c13498c :: String , context : & mut :: exemel :: serialization :: Context) -> :: core :: result :: Result < () , :: exemel :: serialization :: Error > {
+                let value : Wire < T > = :: core :: convert :: Into :: into (self) ;
+                :: exemel :: serialization :: ToXmlElement :: write_xml_element_with_context (& value , name , out , context)
+            } fn append_xml_element_with_context < '__exemel_borrow > (& self , parent : & '__exemel_borrow mut :: exemel :: dom :: NodeMut < '_ > , name : :: exemel :: model :: XmlName < '_ > , context : & mut :: exemel :: serialization :: Context) -> :: core :: result :: Result < :: exemel :: dom :: ElementMut < '__exemel_borrow > , :: exemel :: serialization :: Error > {
+                let value : Wire < T > = :: core :: convert :: Into :: into (self) ;
+                :: exemel :: serialization :: ToXmlElement :: append_xml_element_with_context (& value , parent , name , context)
+            }
+        }
+    } ;
+
+} mod to_events {
+    const _ : () = {
+        mod __exemel_derive_convert_events_record_8a4ff2bd9c13498c {
+            extern crate alloc ;
+            pub (super) use alloc :: string :: String ;
+
+        } impl < T > :: exemel :: serialization :: ToXmlEvents for Record < T > where for < '__exemel_borrow > & '__exemel_borrow Record < T > : :: core :: convert :: Into < Wire < T > > , for < '__exemel_borrow > Wire < T > : :: exemel :: serialization :: IntoXmlEvents {
+            const ROOT_LOCAL : :: core :: option :: Option < & 'static str > = :: core :: option :: Option :: None ;
+            const ROOT_NAMESPACE : :: core :: option :: Option < & 'static str > = :: core :: option :: Option :: None ;
+            const ROOT_PREFIX : :: core :: option :: Option < & 'static str > = :: core :: option :: Option :: None ;
+            fn element_source < '__exemel_borrow > (& '__exemel_borrow self , name : :: exemel :: model :: XmlName < '__exemel_borrow >) -> impl :: exemel :: serialization :: EventSource + '__exemel_borrow {
+                let mut source = :: core :: option :: Option :: None ;
+                :: exemel :: serialization :: PublicSource :: new (move | __events : & mut :: exemel :: serialization :: EventContext < '_ > | {
+                    if source . is_none () {
+                        let context = __events . context () ;
+                        context . limits () . check (:: exemel :: serialization :: Limit :: Depth , context . depth () . saturating_add (1)) ? ;
+                        let value : Wire < T > = :: core :: convert :: Into :: into (self) ;
+                        source = :: core :: option :: Option :: Some (:: exemel :: serialization :: IntoXmlEvents :: into_element_source (value , name)) ;
+
+                    } match source . as_mut () {
+                        :: core :: option :: Option :: Some (source) => :: exemel :: serialization :: EventSource :: next_event (source , __events) , :: core :: option :: Option :: None => :: core :: result :: Result :: Ok (:: core :: option :: Option :: None) ,
+                    }
+                })
+            }
+        }
+    } ;
+
+}

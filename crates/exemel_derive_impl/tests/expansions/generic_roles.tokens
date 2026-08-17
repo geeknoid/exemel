@@ -1,0 +1,817 @@
+mod from_element {
+    const _ : () = {
+        mod __exemel_derive_from_xml_record_8a4ff2bd9c13498c {
+            extern crate alloc ;
+            pub (super) use alloc :: string :: String ;
+            pub (super) use alloc :: vec :: Vec ;
+
+        } impl < T_Value , T_Child , T_Skip , T_Hook , T_Adapter > :: exemel :: serialization :: FromXmlElement for Record < T_Value , T_Child , T_Skip , T_Hook , T_Adapter > where T_Value : :: exemel :: serialization :: FromXmlValue , T_Child : :: exemel :: serialization :: FromXmlElement , T_Value : :: exemel :: serialization :: FromXmlValue , T_Child : :: exemel :: serialization :: FromXmlElement , T_Skip : :: core :: default :: Default {
+            const ROOT_LOCAL : :: core :: option :: Option < & 'static str > = :: core :: option :: Option :: None ;
+            const ROOT_NAMESPACE : :: core :: option :: Option < & 'static str > = :: core :: option :: Option :: None ;
+            fn from_xml_element_with_context < __ExemelSource : :: exemel :: dom :: Navigator + ? Sized > (elem : :: exemel :: dom :: ElementRef < '_ , __ExemelSource > , context : & mut :: exemel :: serialization :: Context ,) -> :: core :: result :: Result < Self , :: exemel :: serialization :: Error > {
+                use :: exemel :: serialization :: derive_support :: dom :: reject_nil_with_context ;
+                context . enter_element () ? ;
+                let result = (|| {
+                    reject_nil_with_context (elem , context) ? ;
+                    < Self as :: exemel :: serialization :: derive_support :: field_routing :: FromXmlElementFields > :: read_fields (elem , context , & [] ,)
+                }) () ;
+                context . leave_element () ;
+                result
+            }
+        } impl < T_Value , T_Child , T_Skip , T_Hook , T_Adapter > :: exemel :: serialization :: derive_support :: field_routing :: FromXmlElementFields for Record < T_Value , T_Child , T_Skip , T_Hook , T_Adapter > where T_Value : :: exemel :: serialization :: FromXmlValue , T_Child : :: exemel :: serialization :: FromXmlElement , T_Value : :: exemel :: serialization :: FromXmlValue , T_Child : :: exemel :: serialization :: FromXmlElement , T_Skip : :: core :: default :: Default {
+            const DENY_UNKNOWN : bool = false ;
+            const NAMES : & 'static [:: exemel :: serialization :: derive_support :: field_routing :: FieldName] = {
+                let names : & 'static [:: exemel :: serialization :: derive_support :: field_routing :: FieldName] = & [:: exemel :: serialization :: derive_support :: field_routing :: FieldName :: Name (:: exemel :: serialization :: derive_support :: field_routing :: FieldKind :: Attribute , "value" , :: core :: option :: Option :: None) , :: exemel :: serialization :: derive_support :: field_routing :: FieldName :: Name (:: exemel :: serialization :: derive_support :: field_routing :: FieldKind :: Element , "child" , :: core :: option :: Option :: None) , :: exemel :: serialization :: derive_support :: field_routing :: FieldName :: Name (:: exemel :: serialization :: derive_support :: field_routing :: FieldKind :: Element , "hooked" , :: core :: option :: Option :: None) , :: exemel :: serialization :: derive_support :: field_routing :: FieldName :: Name (:: exemel :: serialization :: derive_support :: field_routing :: FieldKind :: Attribute , "hooked" , :: core :: option :: Option :: None) , :: exemel :: serialization :: derive_support :: field_routing :: FieldName :: Name (:: exemel :: serialization :: derive_support :: field_routing :: FieldKind :: Element , "adapted" , :: core :: option :: Option :: None)] ;
+                :: exemel :: serialization :: derive_support :: field_routing :: validate_static (names) ;
+                names
+            } ;
+            fn read_fields < __ExemelSource : :: exemel :: dom :: Navigator + ? Sized > (elem : :: exemel :: dom :: ElementRef < '_ , __ExemelSource > , context : & mut :: exemel :: serialization :: Context , _reserved : & [:: exemel :: serialization :: derive_support :: field_routing :: FieldName] ,) -> :: core :: result :: Result < Self , :: exemel :: serialization :: Error > {
+                # [allow (unused_imports , reason = "generated reader imports Vec only when repeated fields are present")] use __exemel_derive_from_xml_record_8a4ff2bd9c13498c :: Vec ;
+                use :: exemel :: serialization :: derive_support :: dom :: * ;
+                fn parse_scalar < T : :: exemel :: serialization :: FromXmlValue > (text : & str , local : & str , context : & :: exemel :: serialization :: Context) -> :: core :: result :: Result < T , :: exemel :: serialization :: Error > {
+                    context . limits () . check (:: exemel :: serialization :: Limit :: ScalarBytes , text . len ()) ? ;
+                    T :: parse_xml_value (text) . map_err (| error | :: exemel :: serialization :: Error :: invalid_value (local , error))
+                } fn read_scalar_element < T : :: exemel :: serialization :: FromXmlValue , S : :: exemel :: dom :: Navigator + ? Sized > (elem : :: exemel :: dom :: ElementRef < '_ , S > , local : & str , context : & mut :: exemel :: serialization :: Context ,) -> :: core :: result :: Result < T , :: exemel :: serialization :: Error > {
+                    context . enter_element () ? ;
+                    let result = (|| {
+                        reject_nil_with_context (elem , context) ? ;
+                        let text = string_value_cow (elem , context) ? ;
+                        parse_scalar :: < T > (& text , local , context)
+                    }) () ;
+                    context . leave_element () ;
+                    result
+                } fn read_custom_scalar_element < T , S : :: exemel :: dom :: Navigator + ? Sized > (elem : :: exemel :: dom :: ElementRef < '_ , S > , context : & mut :: exemel :: serialization :: Context , parse : impl FnOnce (& str) -> :: core :: result :: Result < T , :: exemel :: serialization :: Error > ,) -> :: core :: result :: Result < T , :: exemel :: serialization :: Error > {
+                    context . enter_element () ? ;
+                    let result = (|| {
+                        reject_nil_with_context (elem , context) ? ;
+                        let text = string_value_cow (elem , context) ? ;
+                        parse (& text)
+                    }) () ;
+                    context . leave_element () ;
+                    result
+                } let mut __exemel_attribute_0 = :: core :: option :: Option :: None ;
+                let mut __exemel_attribute_0_duplicate = false ;
+                let mut __exemel_attribute_3 = :: core :: option :: Option :: None ;
+                let mut __exemel_attribute_3_duplicate = false ;
+                for node in elem . attributes () {
+                    match (node . local_name () , node . namespace_uri ()) {
+                        ("value" , :: core :: option :: Option :: None) => {
+                            let previous = __exemel_attribute_0 . get_or_insert (node) ;
+                            if previous . local_name () != node . local_name () {
+                                __exemel_attribute_0_duplicate = true ;
+
+                            }
+                        } ("hooked" , :: core :: option :: Option :: None) => {
+                            let previous = __exemel_attribute_3 . get_or_insert (node) ;
+                            if previous . local_name () != node . local_name () {
+                                __exemel_attribute_3_duplicate = true ;
+
+                            }
+                        } _ => {
+
+                        }
+                    }
+                } let mut __exemel_child_1 : :: core :: option :: Option < _ > = :: core :: option :: Option :: None ;
+                let mut __exemel_child_1_duplicate = false ;
+                let mut __exemel_child_3 : :: core :: option :: Option < _ > = :: core :: option :: Option :: None ;
+                let mut __exemel_child_3_duplicate = false ;
+                let mut __exemel_child_4 : :: core :: option :: Option < _ > = :: core :: option :: Option :: None ;
+                let mut __exemel_child_4_duplicate = false ;
+                for child in elem . as_node () . child_elements () {
+                    match (child . local_name () , child . namespace_uri ()) {
+                        ("child" , :: core :: option :: Option :: None) => {
+                            if __exemel_child_1 . is_some () {
+                                __exemel_child_1_duplicate = true ;
+
+                            } else {
+                                __exemel_child_1 = :: core :: option :: Option :: Some (child) ;
+
+                            }
+                        } ("hooked" , :: core :: option :: Option :: None) => {
+                            if __exemel_child_3 . is_some () {
+                                __exemel_child_3_duplicate = true ;
+
+                            } else {
+                                __exemel_child_3 = :: core :: option :: Option :: Some (child) ;
+
+                            }
+                        } ("adapted" , :: core :: option :: Option :: None) => {
+                            if __exemel_child_4 . is_some () {
+                                __exemel_child_4_duplicate = true ;
+
+                            } else {
+                                __exemel_child_4 = :: core :: option :: Option :: Some (child) ;
+
+                            }
+                        } _ => {
+
+                        }
+                    }
+                } :: core :: result :: Result :: Ok (Self {
+                    value : (|| -> :: core :: result :: Result < _ , :: exemel :: serialization :: Error > {
+                        if __exemel_attribute_0_duplicate {
+                            return :: core :: result :: Result :: Err (duplicate_field ("value") . into ()) ;
+
+                        } let __attribute = __exemel_attribute_0 . map (| node | node . as_node () . string_value ()) ;
+                        if let :: core :: option :: Option :: Some (text) = __attribute . as_deref () {
+                            context . limits () . check (:: exemel :: serialization :: Limit :: ScalarBytes , text . len ()) ? ;
+
+                        } :: core :: result :: Result :: Ok ({
+                            let text = __attribute . ok_or_else (|| missing_field ("value")) ? ;
+                            parse_scalar :: < T_Value > (& text , "value" , context) ?
+                        })
+                    }) () . map_err (| error | error . at_field ("value")) ? , child : (|| -> :: core :: result :: Result < _ , :: exemel :: serialization :: Error > {
+                        :: core :: result :: Result :: Ok ({
+                            if __exemel_child_1_duplicate {
+                                return :: core :: result :: Result :: Err (duplicate_field ("child") . into ()) ;
+
+                            } let child = __exemel_child_1 . ok_or_else (|| missing_field ("child")) ? ;
+                            < T_Child as :: exemel :: serialization :: FromXmlElement > :: from_xml_element_with_context (child , context) ?
+                        })
+                    }) () . map_err (| error | error . at_field ("child")) ? , ignored : :: core :: default :: Default :: default () , hooked : (|| -> :: core :: result :: Result < _ , :: exemel :: serialization :: Error > {
+                        if __exemel_attribute_3_duplicate {
+                            return :: core :: result :: Result :: Err (duplicate_field ("hooked") . into ()) ;
+
+                        } let __attribute = __exemel_attribute_3 . map (| node | node . as_node () . string_value ()) ;
+                        if let :: core :: option :: Option :: Some (text) = __attribute . as_deref () {
+                            context . limits () . check (:: exemel :: serialization :: Limit :: ScalarBytes , text . len ()) ? ;
+
+                        } if __exemel_child_3 . is_some () && __attribute . is_some () {
+                            return :: core :: result :: Result :: Err (duplicate_field ("hooked") . into ()) ;
+
+                        } let __custom_error = :: exemel :: serialization :: Error :: custom ;
+                        :: core :: result :: Result :: Ok ({
+                            if __exemel_child_3_duplicate {
+                                return :: core :: result :: Result :: Err (duplicate_field ("hooked") . into ()) ;
+
+                            } match __exemel_child_3 {
+                                :: core :: option :: Option :: Some (child) => read_custom_scalar_element (child , context , | text | hook :: read (text) . map_err (__custom_error)) ? , :: core :: option :: Option :: None => {
+                                    match __attribute {
+                                        :: core :: option :: Option :: Some (attr) => hook :: read (& attr) . map_err (__custom_error) ? , :: core :: option :: Option :: None => return :: core :: result :: Result :: Err (missing_field ("hooked") . into ()) ,
+                                    }
+                                }
+                            }
+                        })
+                    }) () . map_err (| error | error . at_field ("hooked")) ? , adapted : (|| -> :: core :: result :: Result < _ , :: exemel :: serialization :: Error > {
+                        :: core :: result :: Result :: Ok ({
+                            if __exemel_child_4_duplicate {
+                                return :: core :: result :: Result :: Err (duplicate_field ("adapted") . into ()) ;
+
+                            } let child = __exemel_child_4 . ok_or_else (|| missing_field ("adapted")) ? ;
+                            Adapter :: from_element (child , context) ?
+                        })
+                    }) () . map_err (| error | error . at_field ("adapted")) ? ,
+                })
+            }
+        }
+    } ;
+
+} mod from_events {
+    const _ : () = {
+        mod __exemel_derive_from_xml_events_record_8a4ff2bd9c13498c {
+            extern crate alloc ;
+            # [allow (unused_imports , reason = "generated event reader imports String and Vec regardless of which field kinds are present")] pub (super) use alloc :: {
+                string :: String , vec :: Vec
+            } ;
+
+        } impl < T_Value , T_Child , T_Skip , T_Hook , T_Adapter > :: exemel :: serialization :: FromXmlEvents for Record < T_Value , T_Child , T_Skip , T_Hook , T_Adapter > where T_Value : :: exemel :: serialization :: FromXmlValue , T_Child : :: exemel :: serialization :: FromXmlEvents , T_Value : :: exemel :: serialization :: FromXmlValue , T_Child : :: exemel :: serialization :: FromXmlEvents , T_Skip : :: core :: default :: Default {
+            const ROOT_LOCAL : :: core :: option :: Option < & 'static str > = :: core :: option :: Option :: None ;
+            const ROOT_NAMESPACE : :: core :: option :: Option < & 'static str > = :: core :: option :: Option :: None ;
+            fn element_state () -> impl :: exemel :: serialization :: ElementState < Self > {
+                let mut __field_0 : :: core :: option :: Option < T_Value > = :: core :: option :: Option :: None ;
+                let mut __field_1 : :: core :: option :: Option < T_Child > = :: core :: option :: Option :: None ;
+                let mut __nested_1 = :: core :: option :: Option :: None ;
+                let mut __field_3 : :: core :: option :: Option < T_Hook > = :: core :: option :: Option :: None ;
+                let mut __fallback_3 : :: core :: option :: Option < __exemel_derive_from_xml_events_record_8a4ff2bd9c13498c :: String > = :: core :: option :: Option :: None ;
+                let mut __field_4 : :: core :: option :: Option < T_Adapter > = :: core :: option :: Option :: None ;
+                let mut __nested_4 = :: core :: option :: Option :: None ;
+                let mut __depth = 0usize ;
+                let mut __active = :: core :: primitive :: usize :: MAX ;
+                let mut __scalar = __exemel_derive_from_xml_events_record_8a4ff2bd9c13498c :: String :: new () ;
+                let mut __nil = false ;
+                :: exemel :: serialization :: PublicState :: new (move | event : & :: exemel :: model :: XmlEvent < '_ , '_ > , context : & mut :: exemel :: serialization :: Context | -> :: core :: result :: Result < :: core :: option :: Option < Self > , :: exemel :: serialization :: Error > {
+                    if __depth == 0 {
+                        let :: exemel :: model :: EventKind :: StartElement {
+                            attributes , ..
+                        } = event . kind () else {
+                            return :: core :: result :: Result :: Err (:: exemel :: serialization :: Error :: mapping ("expected an XML element")) ;
+
+                        } ;
+                        :: exemel :: serialization :: derive_support :: borrowed_events :: reject_nil (event) ? ;
+                        let mut __attribute_values = [:: core :: option :: Option :: < (& str , usize) > :: None ;
+                        5usize] ;
+                        let mut __attribute_duplicates = [false ;
+                        5usize] ;
+                        for attr in attributes {
+                            match (attr . name . namespace , attr . name . local) {
+                                (:: core :: option :: Option :: None , "value") => {
+                                    if let :: core :: option :: Option :: Some ((_ , previous)) = __attribute_values [0usize] {
+                                        __attribute_duplicates [0usize] |= previous != 0usize ;
+
+                                    } else {
+                                        __attribute_values [0usize] = :: core :: option :: Option :: Some ((attr . value , 0usize)) ;
+
+                                    }
+                                } , (:: core :: option :: Option :: None , "hooked") => {
+                                    if let :: core :: option :: Option :: Some ((_ , previous)) = __attribute_values [3usize] {
+                                        __attribute_duplicates [3usize] |= previous != 0usize ;
+
+                                    } else {
+                                        __attribute_values [3usize] = :: core :: option :: Option :: Some ((attr . value , 0usize)) ;
+
+                                    }
+                                } , _ => {
+
+                                }
+                            }
+                        } (|| -> :: core :: result :: Result < () , :: exemel :: serialization :: Error > {
+                            if __attribute_duplicates [0usize] {
+                                return :: core :: result :: Result :: Err (:: exemel :: serialization :: derive_support :: borrowed_events :: duplicate_field ("value")) ;
+
+                            } let __attribute = __attribute_values [0usize] . map (| (text , _) | text) ;
+                            if let :: core :: option :: Option :: Some (text) = __attribute {
+                                __field_0 = :: core :: option :: Option :: Some ({
+                                    context . limits () . check (:: exemel :: serialization :: Limit :: ScalarBytes , text . len ()) ? ;
+                                    < T_Value as :: exemel :: serialization :: FromXmlValue > :: parse_xml_value (text) . map_err (| error | :: exemel :: serialization :: derive_support :: borrowed_events :: parse_error ("value" , error)) ?
+                                }) ;
+
+                            } :: core :: result :: Result :: Ok (())
+                        }) () . map_err (| error | error . at_field ("value")) ? ;
+                        if __attribute_duplicates [3usize] {
+                            return :: core :: result :: Result :: Err (:: exemel :: serialization :: derive_support :: borrowed_events :: duplicate_field ("hooked")) ;
+
+                        } let __attribute = __attribute_values [3usize] . map (| (text , _) | text) ;
+                        if let :: core :: option :: Option :: Some (text) = __attribute {
+                            context . limits () . check (:: exemel :: serialization :: Limit :: ScalarBytes , text . len ()) . map_err (| error | error . at_field ("hooked")) ? ;
+                            __fallback_3 = :: core :: option :: Option :: Some (__exemel_derive_from_xml_events_record_8a4ff2bd9c13498c :: String :: from (text)) ;
+
+                        } __depth = 1 ;
+                        return :: core :: result :: Result :: Ok (:: core :: option :: Option :: None) ;
+
+                    } if __depth == 1 {
+                        match event . kind () {
+                            :: exemel :: model :: EventKind :: EndElement {
+                                ..
+                            } => {
+                                return :: core :: result :: Result :: Ok (:: core :: option :: Option :: Some (Self {
+                                    value : (|| -> :: core :: result :: Result < _ , :: exemel :: serialization :: Error > {
+                                        __field_0 . take () . ok_or_else (|| :: exemel :: serialization :: derive_support :: borrowed_events :: missing_field ("value"))
+                                    }) () . map_err (| error | error . at_field ("value")) ? , child : (|| -> :: core :: result :: Result < _ , :: exemel :: serialization :: Error > {
+                                        __field_1 . take () . ok_or_else (|| :: exemel :: serialization :: derive_support :: borrowed_events :: missing_field ("child"))
+                                    }) () . map_err (| error | error . at_field ("child")) ? , ignored : :: core :: default :: Default :: default () , hooked : (|| -> :: core :: result :: Result < _ , :: exemel :: serialization :: Error > {
+                                        if ! (__field_3 . is_none ()) && __fallback_3 . is_some () {
+                                            return :: core :: result :: Result :: Err (:: exemel :: serialization :: derive_support :: borrowed_events :: duplicate_field ("hooked")) ;
+
+                                        } if __field_3 . is_none () {
+                                            if let :: core :: option :: Option :: Some (text) = __fallback_3 . as_deref () {
+                                                __field_3 = :: core :: option :: Option :: Some ({
+                                                    context . limits () . check (:: exemel :: serialization :: Limit :: ScalarBytes , text . len ()) ? ;
+                                                    hook :: read (text) . map_err (:: exemel :: serialization :: Error :: custom) ?
+                                                }) ;
+
+                                            }
+                                        } __field_3 . take () . ok_or_else (|| :: exemel :: serialization :: derive_support :: borrowed_events :: missing_field ("hooked"))
+                                    }) () . map_err (| error | error . at_field ("hooked")) ? , adapted : (|| -> :: core :: result :: Result < _ , :: exemel :: serialization :: Error > {
+                                        __field_4 . take () . ok_or_else (|| :: exemel :: serialization :: derive_support :: borrowed_events :: missing_field ("adapted"))
+                                    }) () . map_err (| error | error . at_field ("adapted")) ? ,
+                                })) ;
+
+                            } :: exemel :: model :: EventKind :: Text (text) | :: exemel :: model :: EventKind :: CData (text) => {
+
+                            } :: exemel :: model :: EventKind :: EntityReference (_) => {
+                                return :: core :: result :: Result :: Err (:: exemel :: serialization :: Error :: mapping ("unexpanded entity reference")) ;
+
+                            } :: exemel :: model :: EventKind :: StartElement {
+                                name : expanded , ..
+                            } => {
+                                match (expanded . namespace , expanded . local) {
+                                    (:: core :: option :: Option :: None , "child") => {
+                                        __active = 1usize ;
+                                        (|| -> :: core :: result :: Result < () , :: exemel :: serialization :: Error > {
+                                            __nested_1 = :: core :: option :: Option :: Some (< T_Child as :: exemel :: serialization :: FromXmlEvents > :: element_state ()) ;
+                                            :: core :: result :: Result :: Ok (())
+                                        }) () . map_err (| error | error . at_field ("child")) ? ;
+
+                                    } , (:: core :: option :: Option :: None , "hooked") => {
+                                        __active = 3usize ;
+                                        (|| -> :: core :: result :: Result < () , :: exemel :: serialization :: Error > {
+                                            :: exemel :: serialization :: derive_support :: borrowed_events :: reject_nil (event) ? ;
+                                            __nil = false ;
+                                            __scalar . clear () ;
+                                            :: core :: result :: Result :: Ok (())
+                                        }) () . map_err (| error | error . at_field ("hooked")) ? ;
+
+                                    } , (:: core :: option :: Option :: None , "adapted") => {
+                                        __active = 4usize ;
+                                        (|| -> :: core :: result :: Result < () , :: exemel :: serialization :: Error > {
+                                            __nested_4 = :: core :: option :: Option :: Some (Adapter :: element_state ()) ;
+                                            :: core :: result :: Result :: Ok (())
+                                        }) () . map_err (| error | error . at_field ("adapted")) ? ;
+
+                                    } , _ => {
+                                        __active = :: core :: primitive :: usize :: MAX ;
+
+                                    }
+                                }
+                            } _ => {
+
+                            }
+                        }
+                    } if __depth > 1 || matches ! (event . kind () , :: exemel :: model :: EventKind :: StartElement {
+                        ..
+                    }) {
+                        match __active {
+                            1usize => {
+                                (|| -> :: core :: result :: Result < () , :: exemel :: serialization :: Error > {
+                                    if let :: core :: option :: Option :: Some (state) = __nested_1 . as_mut () {
+                                        if let :: core :: option :: Option :: Some (value) = :: exemel :: serialization :: ElementState :: push_event (state , event , context) ? {
+                                            if __field_1 . replace (value) . is_some () {
+                                                return :: core :: result :: Result :: Err (:: exemel :: serialization :: derive_support :: borrowed_events :: duplicate_field ("child")) ;
+
+                                            } __nested_1 = :: core :: option :: Option :: None ;
+
+                                        }
+                                    } :: core :: result :: Result :: Ok (())
+                                }) () . map_err (| error | error . at_field ("child")) ? ;
+
+                            } , 3usize => {
+                                (|| -> :: core :: result :: Result < () , :: exemel :: serialization :: Error > {
+                                    match event . kind () {
+                                        :: exemel :: model :: EventKind :: StartElement {
+                                            ..
+                                        } if __nil && __depth > 1 => {
+                                            return :: core :: result :: Result :: Err (:: exemel :: serialization :: Error :: mapping ("nil element cannot contain child elements")) ;
+
+                                        } :: exemel :: model :: EventKind :: Text (text) | :: exemel :: model :: EventKind :: CData (text) => {
+                                            if __nil && ! text . is_empty () {
+                                                return :: core :: result :: Result :: Err (:: exemel :: serialization :: Error :: mapping ("nil element cannot contain text")) ;
+
+                                            } context . limits () . check (:: exemel :: serialization :: Limit :: ScalarBytes , __scalar . len () . saturating_add (text . len ())) ? ;
+                                            __scalar . push_str (text) ;
+
+                                        } :: exemel :: model :: EventKind :: EntityReference (_) => {
+                                            return :: core :: result :: Result :: Err (:: exemel :: serialization :: Error :: mapping ("unexpanded entity reference in scalar value")) ;
+
+                                        } :: exemel :: model :: EventKind :: EndElement {
+                                            ..
+                                        } if __depth == 2 => {
+                                            if ! __nil {
+                                                let text = __scalar . as_str () ;
+                                                let value = {
+                                                    context . limits () . check (:: exemel :: serialization :: Limit :: ScalarBytes , text . len ()) ? ;
+                                                    hook :: read (text) . map_err (:: exemel :: serialization :: Error :: custom) ?
+                                                } ;
+                                                if __field_3 . replace (value) . is_some () {
+                                                    return :: core :: result :: Result :: Err (:: exemel :: serialization :: derive_support :: borrowed_events :: duplicate_field ("hooked")) ;
+
+                                                }
+                                            } __scalar . clear () ;
+
+                                        } _ => {
+
+                                        }
+                                    } :: core :: result :: Result :: Ok (())
+                                }) () . map_err (| error | error . at_field ("hooked")) ? ;
+
+                            } , 4usize => {
+                                (|| -> :: core :: result :: Result < () , :: exemel :: serialization :: Error > {
+                                    if let :: core :: option :: Option :: Some (state) = __nested_4 . as_mut () {
+                                        if let :: core :: option :: Option :: Some (value) = :: exemel :: serialization :: ElementState :: push_event (state , event , context) ? {
+                                            if __field_4 . replace (value) . is_some () {
+                                                return :: core :: result :: Result :: Err (:: exemel :: serialization :: derive_support :: borrowed_events :: duplicate_field ("adapted")) ;
+
+                                            } __nested_4 = :: core :: option :: Option :: None ;
+
+                                        }
+                                    } :: core :: result :: Result :: Ok (())
+                                }) () . map_err (| error | error . at_field ("adapted")) ? ;
+
+                            } , _ => {
+
+                            }
+                        }
+                    } match event . kind () {
+                        :: exemel :: model :: EventKind :: StartElement {
+                            ..
+                        } => __depth += 1 , :: exemel :: model :: EventKind :: EndElement {
+                            ..
+                        } => __depth -= 1 , _ => {
+
+                        }
+                    } :: core :: result :: Result :: Ok (:: core :: option :: Option :: None)
+                })
+            }
+        } impl < T_Value , T_Child , T_Skip , T_Hook , T_Adapter > :: exemel :: serialization :: derive_support :: field_routing :: FromXmlEventsFields for Record < T_Value , T_Child , T_Skip , T_Hook , T_Adapter > where T_Value : :: exemel :: serialization :: FromXmlValue , T_Child : :: exemel :: serialization :: FromXmlEvents , T_Value : :: exemel :: serialization :: FromXmlValue , T_Child : :: exemel :: serialization :: FromXmlEvents , T_Skip : :: core :: default :: Default {
+            const DENY_UNKNOWN : bool = false ;
+            const NAMES : & 'static [:: exemel :: serialization :: derive_support :: field_routing :: FieldName] = {
+                let names : & 'static [:: exemel :: serialization :: derive_support :: field_routing :: FieldName] = & [:: exemel :: serialization :: derive_support :: field_routing :: FieldName :: Name (:: exemel :: serialization :: derive_support :: field_routing :: FieldKind :: Attribute , "value" , :: core :: option :: Option :: None) , :: exemel :: serialization :: derive_support :: field_routing :: FieldName :: Name (:: exemel :: serialization :: derive_support :: field_routing :: FieldKind :: Element , "child" , :: core :: option :: Option :: None) , :: exemel :: serialization :: derive_support :: field_routing :: FieldName :: Name (:: exemel :: serialization :: derive_support :: field_routing :: FieldKind :: Element , "hooked" , :: core :: option :: Option :: None) , :: exemel :: serialization :: derive_support :: field_routing :: FieldName :: Name (:: exemel :: serialization :: derive_support :: field_routing :: FieldKind :: Attribute , "hooked" , :: core :: option :: Option :: None) , :: exemel :: serialization :: derive_support :: field_routing :: FieldName :: Name (:: exemel :: serialization :: derive_support :: field_routing :: FieldKind :: Element , "adapted" , :: core :: option :: Option :: None)] ;
+                :: exemel :: serialization :: derive_support :: field_routing :: validate_static (names) ;
+                names
+            } ;
+            fn fields_state () -> impl :: exemel :: serialization :: ElementState < Self > {
+                < Self as :: exemel :: serialization :: FromXmlEvents > :: element_state ()
+            }
+        }
+    } ;
+
+} mod to_element {
+    const _ : () = {
+        mod __exemel_derive_to_xml_record_8a4ff2bd9c13498c {
+            extern crate alloc ;
+            pub (super) use alloc :: string :: String ;
+
+        } impl < T_Value , T_Child , T_Skip , T_Hook , T_Adapter > :: exemel :: serialization :: ToXmlElement for Record < T_Value , T_Child , T_Skip , T_Hook , T_Adapter > where T_Value : :: exemel :: serialization :: ToXmlValue , T_Child : :: exemel :: serialization :: ToXmlElement , T_Value : :: exemel :: serialization :: ToXmlValue , T_Child : :: exemel :: serialization :: ToXmlElement {
+            const ROOT_LOCAL : :: core :: option :: Option < & 'static str > = :: core :: option :: Option :: None ;
+            const ROOT_NAMESPACE : :: core :: option :: Option < & 'static str > = :: core :: option :: Option :: None ;
+            const ROOT_PREFIX : :: core :: option :: Option < & 'static str > = :: core :: option :: Option :: None ;
+            fn to_xml_document (& self , root : :: exemel :: model :: XmlName < '_ >) -> :: core :: result :: Result < :: exemel :: dom :: Document , :: exemel :: serialization :: Error > {
+                let mut doc = :: exemel :: dom :: Document :: new () ? ;
+                let local = match :: core :: option :: Option :: None {
+                    :: core :: option :: Option :: Some (local) => local , :: core :: option :: Option :: None => root . local ,
+                } ;
+                self . append_xml_element (& mut doc . root_mut () . into_node () , :: exemel :: model :: XmlName {
+                    local , namespace : < Self as :: exemel :: serialization :: ToXmlElement > :: ROOT_NAMESPACE . or (root . namespace) , prefix : < Self as :: exemel :: serialization :: ToXmlElement > :: ROOT_PREFIX . or (root . prefix)
+                }) ? ;
+                :: core :: result :: Result :: Ok (doc)
+            } fn append_xml_element_with_context < '__exemel_parent > (& self , parent : & '__exemel_parent mut :: exemel :: dom :: NodeMut < '_ > , name : :: exemel :: model :: XmlName < '_ > , context : & mut :: exemel :: serialization :: Context ,) -> :: core :: result :: Result < :: exemel :: dom :: ElementMut < '__exemel_parent > , :: exemel :: serialization :: Error > {
+                # [allow (unused_imports , reason = "generated DOM writer imports String only when scalar fields are present")] use __exemel_derive_to_xml_record_8a4ff2bd9c13498c :: String ;
+                context . enter_element () ? ;
+                let result = (| context : & mut :: exemel :: serialization :: Context | {
+                    let parent = parent ;
+                    let mut elem = parent . append_element_ns (name . namespace , name . prefix , name . local) ? ;
+                    (|| -> :: core :: result :: Result < () , :: exemel :: serialization :: Error > {
+                        let mut text = String :: new () ;
+                        context . format (& :: exemel :: serialization :: ToXmlValue :: xml_value (& self . value) , & mut text) ? ;
+                        elem . set_attribute_ns (:: core :: option :: Option :: None , :: core :: option :: Option :: None , "value" , & text) ? ;
+                        :: core :: result :: Result :: Ok (())
+                    }) () . map_err (| error | error . at_field ("value")) ? ;
+                    (|| -> :: core :: result :: Result < () , :: exemel :: serialization :: Error > {
+                        let value = & self . child ;
+                        :: exemel :: serialization :: ToXmlElement :: append_xml_element_with_context (value , & mut elem . as_node_mut () , :: exemel :: model :: XmlName {
+                            local : "child" , namespace : :: core :: option :: Option :: None , prefix : :: core :: option :: Option :: None
+                        } , context) ? ;
+                        :: core :: result :: Result :: Ok (())
+                    }) () . map_err (| error | error . at_field ("child")) ? ;
+                    (|| -> :: core :: result :: Result < () , :: exemel :: serialization :: Error > {
+                        let __custom_error = :: exemel :: serialization :: Error :: custom ;
+                        let value = & self . hooked ;
+                        context . enter_element () ? ;
+                        let result = (|| -> :: core :: result :: Result < () , :: exemel :: serialization :: Error > {
+                            let child_namespace : :: core :: option :: Option < & str > = :: core :: option :: Option :: None ;
+                            let child_prefix : :: core :: option :: Option < & str > = :: core :: option :: Option :: None ;
+                            let mut child = elem . append_element_ns (child_namespace , child_prefix , "hooked") ? ;
+                            let mut text = String :: new () ;
+                            context . format (& hook :: write (value) . map_err (__custom_error) ? , & mut text) ? ;
+                            child . append_text (& text) ? ;
+                            :: core :: result :: Result :: Ok (())
+                        }) () ;
+                        context . leave_element () ;
+                        result ? ;
+                        :: core :: result :: Result :: Ok (())
+                    }) () . map_err (| error | error . at_field ("hooked")) ? ;
+                    (|| -> :: core :: result :: Result < () , :: exemel :: serialization :: Error > {
+                        Adapter :: append_element (& self . adapted , & mut elem . as_node_mut () , :: exemel :: model :: XmlName {
+                            local : "adapted" , namespace : :: core :: option :: Option :: None , prefix : :: core :: option :: Option :: None
+                        } , context) ? ;
+                        :: core :: result :: Result :: Ok (())
+                    }) () . map_err (| error | error . at_field ("adapted")) ? ;
+                    :: core :: result :: Result :: Ok (elem)
+                }) (context) ;
+                context . leave_element () ;
+                result
+            } fn to_xml_element_string (& self , root : :: exemel :: model :: XmlName < '_ >) -> :: core :: result :: Result < __exemel_derive_to_xml_record_8a4ff2bd9c13498c :: String , :: exemel :: serialization :: Error > {
+                let mut out = __exemel_derive_to_xml_record_8a4ff2bd9c13498c :: String :: with_capacity (105usize) ;
+                let __exemel_root_local = match :: core :: option :: Option :: None {
+                    :: core :: option :: Option :: Some (local) => local , :: core :: option :: Option :: None => root . local ,
+                } ;
+                self . write_xml_element (:: exemel :: model :: XmlName {
+                    local : __exemel_root_local , namespace : < Self as :: exemel :: serialization :: ToXmlElement > :: ROOT_NAMESPACE . or (root . namespace) , prefix : < Self as :: exemel :: serialization :: ToXmlElement > :: ROOT_PREFIX . or (root . prefix)
+                } , & mut out) ? ;
+                :: core :: result :: Result :: Ok (out)
+            } fn write_xml_element_with_context (& self , name : :: exemel :: model :: XmlName < '_ > , out : & mut __exemel_derive_to_xml_record_8a4ff2bd9c13498c :: String , context : & mut :: exemel :: serialization :: Context ,) -> :: core :: result :: Result < () , :: exemel :: serialization :: Error > {
+                use :: exemel :: serialization :: derive_support :: dom :: * ;
+                :: exemel :: serialization :: derive_support :: borrowed_events :: validate_name (name) ? ;
+                let :: exemel :: model :: XmlName {
+                    local , namespace , prefix
+                } = name ;
+                context . enter_element () ? ;
+                let __previous_default_namespace = context . has_default_namespace () ;
+                if prefix . is_none () {
+                    context . replace_default_namespace (namespace . is_some ()) ;
+
+                } let result = (|| {
+                    out . push ('<') ;
+                    write_name (local , prefix , out) ;
+                    if let :: core :: option :: Option :: Some (namespace) = namespace {
+                        match prefix {
+                            :: core :: option :: Option :: Some (prefix) => {
+                                out . push_str (" xmlns:") ;
+                                out . push_str (prefix) ;
+                                out . push_str ("=\"") ;
+
+                            } :: core :: option :: Option :: None => out . push_str (" xmlns=\"") ,
+                        } esc_attr (namespace , out) ;
+                        out . push ('"') ; } else if prefix . is_none () && __previous_default_namespace { out . push_str (" xmlns=\"\"") ;
+
+                    } (|| -> :: core :: result :: Result < () , :: exemel :: serialization :: Error > {
+                        out . push_str (" value=\"") ;
+                        context . write_attribute (& :: exemel :: serialization :: ToXmlValue :: xml_value (& self . value) , out) ? ;
+                        out . push ('"') ; :: core :: result :: Result :: Ok (()) }) () . map_err (| error | error . at_field ("value")) ? ; out . push ('>') ; (|| -> :: core :: result :: Result < () , :: exemel :: serialization :: Error > { :: exemel :: serialization :: ToXmlElement :: write_xml_element_with_context (& self . child , :: exemel :: model :: XmlName { local : "child" , namespace : :: core :: option :: Option :: None , prefix : :: core :: option :: Option :: None } , out , context) ? ; :: core :: result :: Result :: Ok (()) }) () . map_err (| error | error . at_field ("child")) ? ; (|| -> :: core :: result :: Result < () , :: exemel :: serialization :: Error > { let __custom_error = :: exemel :: serialization :: Error :: custom ; context . enter_element () ? ; let result = (|| -> :: core :: result :: Result < () , :: exemel :: serialization :: Error > { out . push_str (if context . has_default_namespace () { "<hooked xmlns=\"\">"
+                    } else {
+                        "<hooked>"
+                    }) ;
+                    context . write_text (& hook :: write (& self . hooked) . map_err (__custom_error) ? , out) ? ;
+                    out . push_str ("</hooked>") ;
+                    :: core :: result :: Result :: Ok (())
+                }) () ;
+                context . leave_element () ;
+                result ? ;
+                :: core :: result :: Result :: Ok (())
+            }) () . map_err (| error | error . at_field ("hooked")) ? ;
+            (|| -> :: core :: result :: Result < () , :: exemel :: serialization :: Error > {
+                Adapter :: write_element (& self . adapted , :: exemel :: model :: XmlName {
+                    local : "adapted" , namespace : :: core :: option :: Option :: None , prefix : :: core :: option :: Option :: None
+                } , out , context) ? ;
+                :: core :: result :: Result :: Ok (())
+            }) () . map_err (| error | error . at_field ("adapted")) ? ;
+            out . push_str ("</") ;
+            write_name (local , prefix , out) ;
+            out . push ('>') ;
+            :: core :: result :: Result :: Ok (())
+        }) () ;
+        context . replace_default_namespace (__previous_default_namespace) ;
+        context . leave_element () ;
+        result
+    }
+} impl < T_Value , T_Child , T_Skip , T_Hook , T_Adapter > :: exemel :: serialization :: derive_support :: field_routing :: ToXmlElementFields for Record < T_Value , T_Child , T_Skip , T_Hook , T_Adapter > where T_Value : :: exemel :: serialization :: ToXmlValue , T_Child : :: exemel :: serialization :: ToXmlElement , T_Value : :: exemel :: serialization :: ToXmlValue , T_Child : :: exemel :: serialization :: ToXmlElement {
+    const NAMES : & 'static [:: exemel :: serialization :: derive_support :: field_routing :: FieldName] = {
+        let names : & 'static [:: exemel :: serialization :: derive_support :: field_routing :: FieldName] = & [:: exemel :: serialization :: derive_support :: field_routing :: FieldName :: Name (:: exemel :: serialization :: derive_support :: field_routing :: FieldKind :: Attribute , "value" , :: core :: option :: Option :: None) , :: exemel :: serialization :: derive_support :: field_routing :: FieldName :: Name (:: exemel :: serialization :: derive_support :: field_routing :: FieldKind :: Element , "child" , :: core :: option :: Option :: None) , :: exemel :: serialization :: derive_support :: field_routing :: FieldName :: Name (:: exemel :: serialization :: derive_support :: field_routing :: FieldKind :: Element , "hooked" , :: core :: option :: Option :: None) , :: exemel :: serialization :: derive_support :: field_routing :: FieldName :: Name (:: exemel :: serialization :: derive_support :: field_routing :: FieldKind :: Element , "adapted" , :: core :: option :: Option :: None)] ;
+        :: exemel :: serialization :: derive_support :: field_routing :: validate_static (names) ;
+        names
+    } ;
+    fn write_attributes (& self , out : & mut __exemel_derive_to_xml_record_8a4ff2bd9c13498c :: String , context : & mut :: exemel :: serialization :: Context) -> :: core :: result :: Result < () , :: exemel :: serialization :: Error > {
+        use :: exemel :: serialization :: derive_support :: dom :: * ;
+        (|| -> :: core :: result :: Result < () , :: exemel :: serialization :: Error > {
+            out . push_str (" value=\"") ;
+            context . write_attribute (& :: exemel :: serialization :: ToXmlValue :: xml_value (& self . value) , out) ? ;
+            out . push ('"') ; :: core :: result :: Result :: Ok (()) }) () . map_err (| error | error . at_field ("value")) ? ; :: core :: result :: Result :: Ok (()) } fn write_content (& self , out : & mut __exemel_derive_to_xml_record_8a4ff2bd9c13498c :: String , context : & mut :: exemel :: serialization :: Context) -> :: core :: result :: Result < () , :: exemel :: serialization :: Error > { use :: exemel :: serialization :: derive_support :: dom :: * ; (|| -> :: core :: result :: Result < () , :: exemel :: serialization :: Error > { :: exemel :: serialization :: ToXmlElement :: write_xml_element_with_context (& self . child , :: exemel :: model :: XmlName { local : "child" , namespace : :: core :: option :: Option :: None , prefix : :: core :: option :: Option :: None } , out , context) ? ; :: core :: result :: Result :: Ok (()) }) () . map_err (| error | error . at_field ("child")) ? ; (|| -> :: core :: result :: Result < () , :: exemel :: serialization :: Error > { let __custom_error = :: exemel :: serialization :: Error :: custom ; context . enter_element () ? ; let result = (|| -> :: core :: result :: Result < () , :: exemel :: serialization :: Error > { out . push_str (if context . has_default_namespace () { "<hooked xmlns=\"\">"
+        } else {
+            "<hooked>"
+        }) ;
+        context . write_text (& hook :: write (& self . hooked) . map_err (__custom_error) ? , out) ? ;
+        out . push_str ("</hooked>") ;
+        :: core :: result :: Result :: Ok (())
+    }) () ;
+    context . leave_element () ;
+    result ? ;
+    :: core :: result :: Result :: Ok (())
+}) () . map_err (| error | error . at_field ("hooked")) ? ;
+(|| -> :: core :: result :: Result < () , :: exemel :: serialization :: Error > {
+    Adapter :: write_element (& self . adapted , :: exemel :: model :: XmlName {
+        local : "adapted" , namespace : :: core :: option :: Option :: None , prefix : :: core :: option :: Option :: None
+    } , out , context) ? ;
+    :: core :: result :: Result :: Ok (())
+}) () . map_err (| error | error . at_field ("adapted")) ? ;
+:: core :: result :: Result :: Ok (())
+} fn append_attributes (& self , elem : & mut :: exemel :: dom :: ElementMut < '_ > , context : & mut :: exemel :: serialization :: Context) -> :: core :: result :: Result < () , :: exemel :: serialization :: Error > {
+    # [allow (unused_imports , reason = "generated DOM attribute writer imports String only when scalar attributes are present")] use __exemel_derive_to_xml_record_8a4ff2bd9c13498c :: String ;
+    (|| -> :: core :: result :: Result < () , :: exemel :: serialization :: Error > {
+        let mut text = String :: new () ;
+        context . format (& :: exemel :: serialization :: ToXmlValue :: xml_value (& self . value) , & mut text) ? ;
+        elem . set_attribute_ns (:: core :: option :: Option :: None , :: core :: option :: Option :: None , "value" , & text) ? ;
+        :: core :: result :: Result :: Ok (())
+    }) () . map_err (| error | error . at_field ("value")) ? ;
+    :: core :: result :: Result :: Ok (())
+} fn append_content (& self , elem : & mut :: exemel :: dom :: ElementMut < '_ > , context : & mut :: exemel :: serialization :: Context) -> :: core :: result :: Result < () , :: exemel :: serialization :: Error > {
+    # [allow (unused_imports , reason = "generated DOM content writer imports String only when scalar content is present")] use __exemel_derive_to_xml_record_8a4ff2bd9c13498c :: String ;
+    (|| -> :: core :: result :: Result < () , :: exemel :: serialization :: Error > {
+        let value = & self . child ;
+        :: exemel :: serialization :: ToXmlElement :: append_xml_element_with_context (value , & mut elem . as_node_mut () , :: exemel :: model :: XmlName {
+            local : "child" , namespace : :: core :: option :: Option :: None , prefix : :: core :: option :: Option :: None
+        } , context) ? ;
+        :: core :: result :: Result :: Ok (())
+    }) () . map_err (| error | error . at_field ("child")) ? ;
+    (|| -> :: core :: result :: Result < () , :: exemel :: serialization :: Error > {
+        let __custom_error = :: exemel :: serialization :: Error :: custom ;
+        let value = & self . hooked ;
+        context . enter_element () ? ;
+        let result = (|| -> :: core :: result :: Result < () , :: exemel :: serialization :: Error > {
+            let child_namespace : :: core :: option :: Option < & str > = :: core :: option :: Option :: None ;
+            let child_prefix : :: core :: option :: Option < & str > = :: core :: option :: Option :: None ;
+            let mut child = elem . append_element_ns (child_namespace , child_prefix , "hooked") ? ;
+            let mut text = String :: new () ;
+            context . format (& hook :: write (value) . map_err (__custom_error) ? , & mut text) ? ;
+            child . append_text (& text) ? ;
+            :: core :: result :: Result :: Ok (())
+        }) () ;
+        context . leave_element () ;
+        result ? ;
+        :: core :: result :: Result :: Ok (())
+    }) () . map_err (| error | error . at_field ("hooked")) ? ;
+    (|| -> :: core :: result :: Result < () , :: exemel :: serialization :: Error > {
+        Adapter :: append_element (& self . adapted , & mut elem . as_node_mut () , :: exemel :: model :: XmlName {
+            local : "adapted" , namespace : :: core :: option :: Option :: None , prefix : :: core :: option :: Option :: None
+        } , context) ? ;
+        :: core :: result :: Result :: Ok (())
+    }) () . map_err (| error | error . at_field ("adapted")) ? ;
+    :: core :: result :: Result :: Ok (())
+}
+}
+} ;
+
+} mod to_events {
+    const _ : () = {
+        mod __exemel_derive_to_xml_events_record_8a4ff2bd9c13498c {
+            extern crate alloc ;
+            pub (super) use alloc :: {
+                string :: String , vec :: Vec
+            } ;
+
+        } impl < T_Value , T_Child , T_Skip , T_Hook , T_Adapter > :: exemel :: serialization :: ToXmlEvents for Record < T_Value , T_Child , T_Skip , T_Hook , T_Adapter > where T_Value : :: exemel :: serialization :: ToXmlValue , T_Child : :: exemel :: serialization :: ToXmlEvents , T_Value : :: exemel :: serialization :: ToXmlValue , T_Child : :: exemel :: serialization :: ToXmlEvents {
+            const ROOT_LOCAL : :: core :: option :: Option < & 'static str > = :: core :: option :: Option :: None ;
+            const ROOT_NAMESPACE : :: core :: option :: Option < & 'static str > = :: core :: option :: Option :: None ;
+            const ROOT_PREFIX : :: core :: option :: Option < & 'static str > = :: core :: option :: Option :: None ;
+            fn element_source < '__exemel_events_0 > (& '__exemel_events_0 self , __name : :: exemel :: model :: XmlName < '__exemel_events_0 >) -> impl :: exemel :: serialization :: EventSource + '__exemel_events_0 {
+                let mut __stage = 0usize ;
+                let mut __index = 0usize ;
+                let mut __part = 0usize ;
+                let mut __nested_1 = :: core :: option :: Option :: None ;
+                let mut __nested_4 = :: core :: option :: Option :: None ;
+                :: exemel :: serialization :: PublicSource :: new (move | __events : & mut :: exemel :: serialization :: EventContext < '_ > | -> :: core :: result :: Result < :: core :: option :: Option < :: exemel :: serialization :: GeneratedEvent > , :: exemel :: serialization :: Error > {
+                    loop {
+                        match __stage {
+                            0 => {
+                                let context = __events . context () ;
+                                context . limits () . check (:: exemel :: serialization :: Limit :: Depth , context . depth () . saturating_add (1)) ? ;
+                                __stage = 1 ;
+                                let mut __attrs = __exemel_derive_to_xml_events_record_8a4ff2bd9c13498c :: Vec :: new () ;
+                                let value = & self . value ;
+                                __attrs . push ((:: exemel :: model :: XmlName {
+                                    local : "value" , namespace : :: core :: option :: Option :: None , prefix : :: core :: option :: Option :: None
+                                } , (|| -> :: core :: result :: Result < _ , :: exemel :: serialization :: Error > {
+                                    :: exemel :: serialization :: derive_support :: borrowed_events :: format (& :: exemel :: serialization :: ToXmlValue :: xml_value (value) , context)
+                                }) () . map_err (| error | error . at_field ("value")) ?)) ;
+                                return __events . start (__name , __attrs) . map (:: core :: option :: Option :: Some) ;
+
+                            } 1usize => {
+                                if let :: core :: option :: Option :: Some (value) = :: core :: option :: Option :: Some (& self . child) . filter (| _ | __index == 0) {
+                                    let __entry_index = __index ;
+                                    let event = (|| -> :: core :: result :: Result < :: core :: option :: Option < :: exemel :: serialization :: GeneratedEvent > , :: exemel :: serialization :: Error > {
+                                        let context = __events . context () ;
+                                        if __nested_1 . is_none () {
+                                            context . limits () . check (:: exemel :: serialization :: Limit :: Depth , context . depth () . saturating_add (1)) ? ;
+                                            __nested_1 = :: core :: option :: Option :: Some (:: exemel :: serialization :: ToXmlEvents :: element_source (value , :: exemel :: model :: XmlName {
+                                                local : "child" , namespace : :: core :: option :: Option :: None , prefix : :: core :: option :: Option :: None
+                                            })) ;
+
+                                        } if let :: core :: option :: Option :: Some (state) = __nested_1 . as_mut () {
+                                            if let :: core :: option :: Option :: Some (event) = :: exemel :: serialization :: EventSource :: next_event (state , __events) ? {
+                                                return :: core :: result :: Result :: Ok (:: core :: option :: Option :: Some (event)) ;
+
+                                            }
+                                        } __nested_1 = :: core :: option :: Option :: None ;
+                                        __index += 1 ;
+                                        :: core :: result :: Result :: Ok (:: core :: option :: Option :: None)
+                                    }) () . map_err (| error | error . at_field ("child")) ? ;
+                                    if event . is_some () {
+                                        return :: core :: result :: Result :: Ok (event) ;
+
+                                    }
+                                } else {
+                                    __stage = 2usize ;
+                                    __index = 0 ;
+
+                                }
+                            } 2usize => {
+                                if let :: core :: option :: Option :: Some (value) = :: core :: option :: Option :: Some (& self . hooked) . filter (| _ | __index == 0) {
+                                    let __entry_index = __index ;
+                                    let event = (|| -> :: core :: result :: Result < :: core :: option :: Option < :: exemel :: serialization :: GeneratedEvent > , :: exemel :: serialization :: Error > {
+                                        let context = __events . context () ;
+                                        match __part {
+                                            0 => {
+                                                context . limits () . check (:: exemel :: serialization :: Limit :: Depth , context . depth () . saturating_add (1)) ? ;
+                                                __part = 1 ;
+                                                return __events . start (:: exemel :: model :: XmlName {
+                                                    local : "hooked" , namespace : :: core :: option :: Option :: None , prefix : :: core :: option :: Option :: None
+                                                } , __exemel_derive_to_xml_events_record_8a4ff2bd9c13498c :: Vec :: new ()) . map (:: core :: option :: Option :: Some) ;
+
+                                            } 1 => {
+                                                __part = 2 ;
+                                                return __events . text (& hook :: write (value) . map_err (:: exemel :: serialization :: Error :: custom) ?) . map (:: core :: option :: Option :: Some) ;
+
+                                            } _ => {
+                                                __part = 0 ;
+                                                __index += 1 ;
+                                                return __events . end (:: exemel :: model :: XmlName {
+                                                    local : "hooked" , namespace : :: core :: option :: Option :: None , prefix : :: core :: option :: Option :: None
+                                                }) . map (:: core :: option :: Option :: Some) ;
+
+                                            }
+                                        }
+                                    }) () . map_err (| error | error . at_field ("hooked")) ? ;
+                                    if event . is_some () {
+                                        return :: core :: result :: Result :: Ok (event) ;
+
+                                    }
+                                } else {
+                                    __stage = 3usize ;
+                                    __index = 0 ;
+
+                                }
+                            } 3usize => {
+                                if let :: core :: option :: Option :: Some (value) = :: core :: option :: Option :: Some (& self . adapted) . filter (| _ | __index == 0) {
+                                    let __entry_index = __index ;
+                                    let event = (|| -> :: core :: result :: Result < :: core :: option :: Option < :: exemel :: serialization :: GeneratedEvent > , :: exemel :: serialization :: Error > {
+                                        let context = __events . context () ;
+                                        if __nested_4 . is_none () {
+                                            context . limits () . check (:: exemel :: serialization :: Limit :: Depth , context . depth () . saturating_add (1)) ? ;
+                                            __nested_4 = :: core :: option :: Option :: Some (Adapter :: element_source (value , :: exemel :: model :: XmlName {
+                                                local : "adapted" , namespace : :: core :: option :: Option :: None , prefix : :: core :: option :: Option :: None
+                                            })) ;
+
+                                        } if let :: core :: option :: Option :: Some (state) = __nested_4 . as_mut () {
+                                            if let :: core :: option :: Option :: Some (event) = :: exemel :: serialization :: EventSource :: next_event (state , __events) ? {
+                                                return :: core :: result :: Result :: Ok (:: core :: option :: Option :: Some (event)) ;
+
+                                            }
+                                        } __nested_4 = :: core :: option :: Option :: None ;
+                                        __index += 1 ;
+                                        :: core :: result :: Result :: Ok (:: core :: option :: Option :: None)
+                                    }) () . map_err (| error | error . at_field ("adapted")) ? ;
+                                    if event . is_some () {
+                                        return :: core :: result :: Result :: Ok (event) ;
+
+                                    }
+                                } else {
+                                    __stage = 4usize ;
+                                    __index = 0 ;
+
+                                }
+                            } 4usize => {
+                                __stage = 5usize ;
+                                return __events . end (__name) . map (:: core :: option :: Option :: Some) ;
+
+                            } _ => return :: core :: result :: Result :: Ok (:: core :: option :: Option :: None) ,
+                        }
+                    }
+                })
+            } fn write_direct (& self , __name : :: exemel :: model :: XmlName < '_ > , __writer : & mut :: exemel :: serialization :: DirectWriter < '_ > ,) -> :: core :: result :: Result < () , :: exemel :: serialization :: Error > {
+                let __attrs = {
+                    let context = __writer . context () ;
+                    context . limits () . check (:: exemel :: serialization :: Limit :: Depth , context . depth () . saturating_add (1)) ? ;
+                    let mut __attrs = __exemel_derive_to_xml_events_record_8a4ff2bd9c13498c :: Vec :: new () ;
+                    let value = & self . value ;
+                    __attrs . push ((:: exemel :: model :: XmlName {
+                        local : "value" , namespace : :: core :: option :: Option :: None , prefix : :: core :: option :: Option :: None
+                    } , (|| -> :: core :: result :: Result < _ , :: exemel :: serialization :: Error > {
+                        :: exemel :: serialization :: derive_support :: borrowed_events :: format (& :: exemel :: serialization :: ToXmlValue :: xml_value (value) , context)
+                    }) () . map_err (| error | error . at_field ("value")) ?)) ;
+                    __attrs
+                } ;
+                __writer . start (__name , __attrs) ? ;
+                (|| -> :: core :: result :: Result < () , :: exemel :: serialization :: Error > {
+                    let value = & self . child ;
+                    let context = __writer . context () ;
+                    context . limits () . check (:: exemel :: serialization :: Limit :: Depth , context . depth () . saturating_add (1)) ? ;
+                    :: exemel :: serialization :: ToXmlEvents :: write_direct (value , :: exemel :: model :: XmlName {
+                        local : "child" , namespace : :: core :: option :: Option :: None , prefix : :: core :: option :: Option :: None
+                    } , __writer) ? ;
+                    :: core :: result :: Result :: Ok (())
+                }) () . map_err (| error | __writer . field_error (error , "child")) ? ;
+                (|| -> :: core :: result :: Result < () , :: exemel :: serialization :: Error > {
+                    let value = & self . hooked ;
+                    let context = __writer . context () ;
+                    context . limits () . check (:: exemel :: serialization :: Limit :: Depth , context . depth () . saturating_add (1)) ? ;
+                    __writer . start (:: exemel :: model :: XmlName {
+                        local : "hooked" , namespace : :: core :: option :: Option :: None , prefix : :: core :: option :: Option :: None
+                    } , __exemel_derive_to_xml_events_record_8a4ff2bd9c13498c :: Vec :: new ()) ? ;
+                    __writer . text (& hook :: write (value) . map_err (:: exemel :: serialization :: Error :: custom) ?) ? ;
+                    __writer . end (:: exemel :: model :: XmlName {
+                        local : "hooked" , namespace : :: core :: option :: Option :: None , prefix : :: core :: option :: Option :: None
+                    }) ? ;
+                    :: core :: result :: Result :: Ok (())
+                }) () . map_err (| error | __writer . field_error (error , "hooked")) ? ;
+                (|| -> :: core :: result :: Result < () , :: exemel :: serialization :: Error > {
+                    let value = & self . adapted ;
+                    let context = __writer . context () ;
+                    context . limits () . check (:: exemel :: serialization :: Limit :: Depth , context . depth () . saturating_add (1)) ? ;
+                    __writer . write_source (Adapter :: element_source (value , :: exemel :: model :: XmlName {
+                        local : "adapted" , namespace : :: core :: option :: Option :: None , prefix : :: core :: option :: Option :: None
+                    })) ? ;
+                    :: core :: result :: Result :: Ok (())
+                }) () . map_err (| error | __writer . field_error (error , "adapted")) ? ;
+                __writer . end (__name)
+            }
+        } impl < T_Value , T_Child , T_Skip , T_Hook , T_Adapter > :: exemel :: serialization :: derive_support :: field_routing :: ToXmlEventsFields for Record < T_Value , T_Child , T_Skip , T_Hook , T_Adapter > where T_Value : :: exemel :: serialization :: ToXmlValue , T_Child : :: exemel :: serialization :: ToXmlEvents , T_Value : :: exemel :: serialization :: ToXmlValue , T_Child : :: exemel :: serialization :: ToXmlEvents {
+            const NAMES : & 'static [:: exemel :: serialization :: derive_support :: field_routing :: FieldName] = {
+                let names : & 'static [:: exemel :: serialization :: derive_support :: field_routing :: FieldName] = & [:: exemel :: serialization :: derive_support :: field_routing :: FieldName :: Name (:: exemel :: serialization :: derive_support :: field_routing :: FieldKind :: Attribute , "value" , :: core :: option :: Option :: None) , :: exemel :: serialization :: derive_support :: field_routing :: FieldName :: Name (:: exemel :: serialization :: derive_support :: field_routing :: FieldKind :: Element , "child" , :: core :: option :: Option :: None) , :: exemel :: serialization :: derive_support :: field_routing :: FieldName :: Name (:: exemel :: serialization :: derive_support :: field_routing :: FieldKind :: Element , "hooked" , :: core :: option :: Option :: None) , :: exemel :: serialization :: derive_support :: field_routing :: FieldName :: Name (:: exemel :: serialization :: derive_support :: field_routing :: FieldKind :: Element , "adapted" , :: core :: option :: Option :: None)] ;
+                :: exemel :: serialization :: derive_support :: field_routing :: validate_static (names) ;
+                names
+            } ;
+            fn fields_source < '__exemel_events_0 > (& '__exemel_events_0 self , __name : :: exemel :: model :: XmlName < '__exemel_events_0 >) -> impl :: exemel :: serialization :: EventSource + '__exemel_events_0 {
+                < Self as :: exemel :: serialization :: ToXmlEvents > :: element_source (self , __name)
+            }
+        }
+    } ;
+
+}

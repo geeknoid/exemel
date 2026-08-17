@@ -1,0 +1,7 @@
+crates/exemel_test_corpus/corpus/**/*.tar.zst filter=lfs diff=lfs merge=lfs -text
+
+# Conformance corpora are compared byte-for-byte against LF-only canonical
+# output, so they must never be checked out with CRLF (e.g. core.autocrlf=true).
+crates/exemel_test_corpus/corpus/**/*.out text eol=lf
+crates/exemel_test_corpus/corpus/**/*.xml text eol=lf
+crates/exemel_test_corpus/corpus/**/*.tsv text eol=lf

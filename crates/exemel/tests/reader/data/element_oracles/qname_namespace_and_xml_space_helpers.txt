@@ -1,0 +1,41 @@
+qname_matches: a "" false
+qname_matches: a a true
+qname_matches: a aa false
+qname_matches: a p:a false
+qname_matches: a p: false
+qname_matches: a p:aa false
+qname_matches: a x:a false
+qname_matches: a pa false
+qname_matches: a pXa false
+qname_matches: a xp:a false
+qname_matches: p:a "" false
+qname_matches: p:a a false
+qname_matches: p:a aa false
+qname_matches: p:a p:a true
+qname_matches: p:a p: false
+qname_matches: p:a p:aa false
+qname_matches: p:a x:a false
+qname_matches: p:a pa false
+qname_matches: p:a pXa false
+qname_matches: p:a xp:a false
+find_open_matching in x,p:a,a: a 2
+find_open_matching in x,p:a,a: p:a 1
+find_open_matching in x,p:a,a: x 0
+find_open_matching in x,p:a,a: missing none
+find_open_matching in x,p:a,a: pXa none
+is_namespace_declaration: xmlns:p true
+is_namespace_declaration: xmlns true
+is_namespace_declaration: p:xmlns false
+is_namespace_declaration: a false
+is_namespace_declaration: "default#0:xmlns:p" true
+is_namespace_declaration: "default#0:xmlns" true
+xml_space: xml:space preserve true
+xml_space: xml:space default false
+xml_space: xml:space other false
+xml_space: space preserve false
+xml_space: xml:other preserve false
+xml_space inherited=preserve: xml:space preserve true
+xml_space inherited=preserve: xml:space default false
+xml_space inherited=preserve: xml:space other false
+xml_space inherited=preserve: space preserve true
+xml_space inherited=preserve: xml:other preserve true

@@ -1,0 +1,25 @@
+//! Leaf catalogs in the pinned W3C XML suite, including OASIS/NIST.
+
+pub(super) const CATALOGS: &[&str] = &[
+    "xmltest/xmltest.xml",
+    "sun/sun-valid.xml",
+    "sun/sun-invalid.xml",
+    "sun/sun-not-wf.xml",
+    "sun/sun-error.xml",
+    "oasis/oasis.xml",
+    "japanese/japanese.xml",
+    "ibm/ibm_oasis_valid.xml",
+    "ibm/ibm_oasis_invalid.xml",
+    "ibm/ibm_oasis_not-wf.xml",
+    "ibm/xml-1.1/ibm_valid.xml",
+    "ibm/xml-1.1/ibm_invalid.xml",
+    "ibm/xml-1.1/ibm_not-wf.xml",
+    "eduni/errata-2e/errata2e.xml",
+    "eduni/errata-3e/errata3e.xml",
+    "eduni/errata-4e/errata4e.xml",
+    "eduni/misc/ht-bh.xml",
+    "eduni/namespaces/1.0/rmt-ns10.xml",
+    "eduni/namespaces/1.1/rmt-ns11.xml",
+    "eduni/namespaces/errata-1e/errata1e.xml",
+    "eduni/xml-1.1/xml11.xml",
+];

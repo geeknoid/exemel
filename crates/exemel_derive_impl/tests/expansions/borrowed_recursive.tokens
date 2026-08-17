@@ -1,0 +1,204 @@
+mod from_element {
+    const _ : () = {
+        mod __exemel_derive_borrowed_element_linked_record_d651575f7d79bfe4 {
+            extern crate alloc ;
+            pub (super) use alloc :: {
+                borrow :: Cow , string :: String , vec :: Vec
+            } ;
+
+        } impl < '__exemel_borrow , 'a > :: exemel :: serialization :: FromXmlElementBorrowed < '__exemel_borrow > for Linked_Record < 'a > where '__exemel_borrow : 'a , Linked_Inner < 'a > : :: exemel :: serialization :: FromXmlElementBorrowed < '__exemel_borrow > {
+            fn from_xml_element_borrowed_with_context < __ExemelSource : :: exemel :: dom :: Navigator + ? Sized + '__exemel_borrow > (elem : :: exemel :: dom :: ElementRef < '__exemel_borrow , __ExemelSource > , context : & mut :: exemel :: serialization :: Context) -> :: core :: result :: Result < Self , :: exemel :: serialization :: Error > {
+                use __exemel_derive_borrowed_element_linked_record_d651575f7d79bfe4 :: Cow as __Cow ;
+                context . enter_element () ? ;
+                let result = (|| {
+                    :: exemel :: serialization :: derive_support :: dom :: reject_nil_with_context (elem , context) ? ;
+                    :: core :: result :: Result :: Ok (Self {
+                        next : {
+                            let mut __slot_0 = :: core :: option :: Option :: < Box < Linked_Record < 'a > > > :: None ;
+                            let mut __seen_0 = false ;
+                            for child in elem . as_node () . child_elements () {
+                                if (child . local_name () == "next") && child . namespace_uri () == :: core :: option :: Option :: None {
+                                    if __seen_0 {
+                                        return :: core :: result :: Result :: Err (:: exemel :: serialization :: Error :: DuplicateField (__exemel_derive_borrowed_element_linked_record_d651575f7d79bfe4 :: String :: from ("next")) . at_field ("next")) ;
+
+                                    } __seen_0 = true ;
+                                    (|| -> :: core :: result :: Result < () , :: exemel :: serialization :: Error > {
+                                        let value = < :: core :: option :: Option < Box < Linked_Record < 'a > > > as :: exemel :: serialization :: FromXmlElementBorrowed < '__exemel_borrow > > :: from_xml_element_borrowed_with_context (child , context) ? ;
+                                        __slot_0 = value ;
+                                        :: core :: result :: Result :: Ok (())
+                                    }) () . map_err (| error | error . at_field ("next")) ? ;
+
+                                }
+                            } __slot_0 . take ()
+                        } , other : {
+                            let mut __slot_1 = :: core :: option :: Option :: < Linked_Inner < 'a > > :: None ;
+                            let mut __seen_1 = false ;
+                            for child in elem . as_node () . child_elements () {
+                                if (child . local_name () == "other") && child . namespace_uri () == :: core :: option :: Option :: None {
+                                    if __seen_1 {
+                                        return :: core :: result :: Result :: Err (:: exemel :: serialization :: Error :: DuplicateField (__exemel_derive_borrowed_element_linked_record_d651575f7d79bfe4 :: String :: from ("other")) . at_field ("other")) ;
+
+                                    } __seen_1 = true ;
+                                    (|| -> :: core :: result :: Result < () , :: exemel :: serialization :: Error > {
+                                        let value = < Linked_Inner < 'a > as :: exemel :: serialization :: FromXmlElementBorrowed < '__exemel_borrow > > :: from_xml_element_borrowed_with_context (child , context) ? ;
+                                        __slot_1 = :: core :: option :: Option :: Some (value) ;
+                                        :: core :: result :: Result :: Ok (())
+                                    }) () . map_err (| error | error . at_field ("other")) ? ;
+
+                                }
+                            } __slot_1 . take () . ok_or_else (|| :: exemel :: serialization :: Error :: MissingField (__exemel_derive_borrowed_element_linked_record_d651575f7d79bfe4 :: String :: from ("other")) . at_field ("other")) ?
+                        } , text : {
+                            let __value = :: exemel :: serialization :: derive_support :: dom :: direct_text_cow (elem , context) ? ;
+                            match __value {
+                                __Cow :: Borrowed (text) => text , __Cow :: Owned (_) => return :: core :: result :: Result :: Err (:: exemel :: serialization :: Error :: mapping ("source text requires owned storage; use Cow")) ,
+                            }
+                        } ,
+                    })
+                }) () ;
+                context . leave_element () ;
+                result
+            }
+        }
+    } ;
+
+} mod from_events {
+    const _ : () = {
+        mod __exemel_derive_borrowed_events_linked_record_d651575f7d79bfe4 {
+            extern crate alloc ;
+            pub (super) use alloc :: {
+                borrow :: Cow , string :: String , vec :: Vec
+            } ;
+
+        } impl < '__exemel_borrow , 'a > :: exemel :: serialization :: FromXmlEventsBorrowed < '__exemel_borrow > for Linked_Record < 'a > where '__exemel_borrow : 'a , Linked_Inner < 'a > : :: exemel :: serialization :: FromXmlEventsBorrowed < '__exemel_borrow > {
+            const ROOT_LOCAL : :: core :: option :: Option < & 'static str > = :: core :: option :: Option :: None ;
+            const ROOT_NAMESPACE : :: core :: option :: Option < & 'static str > = :: core :: option :: Option :: None ;
+            fn borrowed_element_state < '__exemel_state > () -> impl :: exemel :: serialization :: BorrowedElementState < '__exemel_borrow , Self > + '__exemel_state where Self : '__exemel_state , '__exemel_borrow : '__exemel_state {
+                use __exemel_derive_borrowed_events_linked_record_d651575f7d79bfe4 :: Cow as __Cow ;
+                let mut __slot_0 = :: core :: option :: Option :: < Box < Linked_Record < 'a > > > :: None ;
+                let mut __state_0 = :: core :: option :: Option :: None ;
+                let mut __seen_0 = false ;
+                let mut __slot_1 = :: core :: option :: Option :: < Linked_Inner < 'a > > :: None ;
+                let mut __state_1 = :: core :: option :: Option :: None ;
+                let mut __seen_1 = false ;
+                let mut __slot_2 = :: core :: option :: Option :: < & 'a str > :: None ;
+                let mut __text_2 : __Cow < '__exemel_borrow , str > = __Cow :: Borrowed ("") ;
+                let mut __depth = 0usize ;
+                let mut __active = :: core :: primitive :: usize :: MAX ;
+                :: exemel :: serialization :: PublicBorrowedState :: new (move | event : & :: exemel :: model :: XmlEvent < '_ , '__exemel_borrow > , context : & mut :: exemel :: serialization :: Context | {
+                    if __depth == 0 {
+                        :: exemel :: serialization :: derive_support :: borrowed_events :: reject_nil (event) ? ;
+                        let :: exemel :: model :: EventKind :: StartElement {
+                            attributes , ..
+                        } = event . kind () else {
+                            return :: core :: result :: Result :: Err (:: exemel :: serialization :: Error :: mapping ("expected borrowed root")) ;
+
+                        } ;
+                        __depth = 1 ;
+                        return :: core :: result :: Result :: Ok (:: core :: option :: Option :: None) ;
+
+                    } if __depth == 1 {
+                        match event . kind () {
+                            :: exemel :: model :: EventKind :: EndElement {
+                                ..
+                            } => {
+                                return :: core :: result :: Result :: Ok (:: core :: option :: Option :: Some (Self {
+                                    next : __slot_0 . take () , other : __slot_1 . take () . ok_or_else (|| :: exemel :: serialization :: Error :: MissingField (__exemel_derive_borrowed_events_linked_record_d651575f7d79bfe4 :: String :: from ("other")) . at_field ("other")) ? , text : {
+                                        let __value = :: core :: mem :: replace (& mut __text_2 , __Cow :: Borrowed ("")) ;
+                                        match __value {
+                                            __Cow :: Borrowed (text) => text , __Cow :: Owned (_) => return :: core :: result :: Result :: Err (:: exemel :: serialization :: Error :: mapping ("source text requires owned storage; use Cow")) ,
+                                        }
+                                    } ,
+                                })) ;
+
+                            } :: exemel :: model :: EventKind :: Text (text) | :: exemel :: model :: EventKind :: CData (text) => {
+                                if ! text . is_empty () {
+                                    context . limits () . check (:: exemel :: serialization :: Limit :: ScalarBytes , __text_2 . len () . saturating_add (text . len ())) ? ;
+                                    if __text_2 . is_empty () {
+                                        __text_2 = event . text_cow () . expect ("text event was matched") ;
+
+                                    } else {
+                                        __text_2 . to_mut () . push_str (text) ;
+
+                                    }
+                                }
+                            } :: exemel :: model :: EventKind :: EntityReference (_) => {
+                                return :: core :: result :: Result :: Err (:: exemel :: serialization :: Error :: mapping ("unexpanded entity reference")) ;
+
+                            } :: exemel :: model :: EventKind :: StartElement {
+                                name : expanded , ..
+                            } => {
+                                __active = :: core :: primitive :: usize :: MAX ;
+                                if :: exemel :: serialization :: derive_support :: borrowed_events :: matches_name (expanded , :: core :: option :: Option :: None , "next") {
+                                    if __seen_0 {
+                                        return :: core :: result :: Result :: Err (:: exemel :: serialization :: Error :: DuplicateField (__exemel_derive_borrowed_events_linked_record_d651575f7d79bfe4 :: String :: from ("next")) . at_field ("next")) ;
+
+                                    } __seen_0 = true ;
+                                    __state_0 = :: core :: option :: Option :: Some (< :: core :: option :: Option < Box < Linked_Record < 'a > > > as :: exemel :: serialization :: FromXmlEventsBorrowed < '__exemel_borrow > > :: borrowed_element_state ()) ;
+                                    __active = 0usize ;
+
+                                } else if :: exemel :: serialization :: derive_support :: borrowed_events :: matches_name (expanded , :: core :: option :: Option :: None , "other") {
+                                    if __seen_1 {
+                                        return :: core :: result :: Result :: Err (:: exemel :: serialization :: Error :: DuplicateField (__exemel_derive_borrowed_events_linked_record_d651575f7d79bfe4 :: String :: from ("other")) . at_field ("other")) ;
+
+                                    } __seen_1 = true ;
+                                    __state_1 = :: core :: option :: Option :: Some (< Linked_Inner < 'a > as :: exemel :: serialization :: FromXmlEventsBorrowed < '__exemel_borrow > > :: borrowed_element_state ()) ;
+                                    __active = 1usize ;
+
+                                } else {
+
+                                }
+                            } _ => {
+
+                            }
+                        }
+                    } if __depth > 1 || matches ! (event . kind () , :: exemel :: model :: EventKind :: StartElement {
+                        ..
+                    }) {
+                        match __active {
+                            0usize => {
+                                if let :: core :: option :: Option :: Some (state) = __state_0 . as_mut () {
+                                    let __done = (|| -> :: core :: result :: Result < :: core :: primitive :: bool , :: exemel :: serialization :: Error > {
+                                        if let :: core :: option :: Option :: Some (value) = :: exemel :: serialization :: BorrowedElementState :: push (state , event , context) ? {
+                                            __slot_0 = value ;
+                                            return :: core :: result :: Result :: Ok (true) ;
+
+                                        } :: core :: result :: Result :: Ok (false)
+                                    }) () . map_err (| error | error . at_field ("next")) ? ;
+                                    if __done {
+                                        __state_0 = :: core :: option :: Option :: None ;
+
+                                    }
+                                }
+                            } , 1usize => {
+                                if let :: core :: option :: Option :: Some (state) = __state_1 . as_mut () {
+                                    let __done = (|| -> :: core :: result :: Result < :: core :: primitive :: bool , :: exemel :: serialization :: Error > {
+                                        if let :: core :: option :: Option :: Some (value) = :: exemel :: serialization :: BorrowedElementState :: push (state , event , context) ? {
+                                            __slot_1 = :: core :: option :: Option :: Some (value) ;
+                                            return :: core :: result :: Result :: Ok (true) ;
+
+                                        } :: core :: result :: Result :: Ok (false)
+                                    }) () . map_err (| error | error . at_field ("other")) ? ;
+                                    if __done {
+                                        __state_1 = :: core :: option :: Option :: None ;
+
+                                    }
+                                }
+                            } , _ => {
+
+                            }
+                        }
+                    } match event . kind () {
+                        :: exemel :: model :: EventKind :: StartElement {
+                            ..
+                        } => __depth += 1 , :: exemel :: model :: EventKind :: EndElement {
+                            ..
+                        } => __depth -= 1 , _ => {
+
+                        }
+                    } :: core :: result :: Result :: Ok (:: core :: option :: Option :: None)
+                })
+            }
+        }
+    } ;
+
+}

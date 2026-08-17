@@ -1,0 +1,4 @@
+# SchXslt Schematron conformance gaps (testcase ids). Regenerate with
+# EXEMEL_SCHXSLT_BLESS=1 cargo test -p exemel --all-features --test schematron_conformance conformance_schxslt::
+svrl-name-path
+svrl-value-of

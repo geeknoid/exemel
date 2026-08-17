@@ -1,0 +1,134 @@
+mod from_element {
+    const _ : () = {
+        impl < T , U > :: exemel :: serialization :: FromXmlElement for Pair < T , U > where T : :: exemel :: serialization :: FromXmlElement , U : :: exemel :: serialization :: FromXmlElement {
+            const ROOT_LOCAL : :: core :: option :: Option < & 'static str > = :: core :: option :: Option :: None ;
+            const ROOT_NAMESPACE : :: core :: option :: Option < & 'static str > = :: core :: option :: Option :: None ;
+            fn from_xml_element_with_context < __ExemelSource : :: exemel :: dom :: Navigator + ? Sized > (elem : :: exemel :: dom :: ElementRef < '_ , __ExemelSource > , context : & mut :: exemel :: serialization :: Context ,) -> :: core :: result :: Result < Self , :: exemel :: serialization :: Error > {
+                :: exemel :: serialization :: derive_support :: ordered :: dom :: read (elem , 2usize , context , | elem , context | {
+                    # [allow (unused_mut , unused_variables , reason = "zero-field tuple structs")] let mut children = elem . as_node () . children () . filter_map (| node | node . as_element ()) ;
+                    :: core :: result :: Result :: Ok (Self ({
+                        :: exemel :: serialization :: derive_support :: ordered :: check_item (0usize , context) ? ;
+                        < T as :: exemel :: serialization :: FromXmlElement > :: from_xml_element_with_context (children . next () . ok_or_else (|| :: exemel :: serialization :: derive_support :: ordered :: length_error (0usize)) ? , context ,) . map_err (| error | error . at_index (0usize)) ?
+                    } , {
+                        :: exemel :: serialization :: derive_support :: ordered :: check_item (1usize , context) ? ;
+                        < U as :: exemel :: serialization :: FromXmlElement > :: from_xml_element_with_context (children . next () . ok_or_else (|| :: exemel :: serialization :: derive_support :: ordered :: length_error (1usize)) ? , context ,) . map_err (| error | error . at_index (1usize)) ?
+                    }))
+                })
+            }
+        }
+    } ;
+
+} mod from_events {
+    const _ : () = {
+        impl < T , U > :: exemel :: serialization :: FromXmlEvents for Pair < T , U > where T : :: exemel :: serialization :: FromXmlEvents , U : :: exemel :: serialization :: FromXmlEvents {
+            const ROOT_LOCAL : :: core :: option :: Option < & 'static str > = :: core :: option :: Option :: None ;
+            const ROOT_NAMESPACE : :: core :: option :: Option < & 'static str > = :: core :: option :: Option :: None ;
+            fn element_state () -> impl :: exemel :: serialization :: ElementState < Self > {
+                let mut __value_0 = :: core :: option :: Option :: None ;
+                let mut __value_1 = :: core :: option :: Option :: None ;
+                let mut __state_0 = :: core :: option :: Option :: None ;
+                let mut __state_1 = :: core :: option :: Option :: None ;
+                let mut __index = 0usize ;
+                :: exemel :: serialization :: derive_support :: ordered :: state (2usize , :: exemel :: serialization :: PublicState :: new (move | event : & :: exemel :: model :: XmlEvent < '_ , '_ > , context : & mut :: exemel :: serialization :: Context | {
+                    match __index {
+                        0usize => {
+                            let active = __state_0 . get_or_insert_with (< T as :: exemel :: serialization :: FromXmlEvents > :: element_state) ;
+                            if let :: core :: option :: Option :: Some (value) = :: exemel :: serialization :: ElementState :: push_event (active , event , context) . map_err (| error | error . at_index (0usize)) ? {
+                                __value_0 = :: core :: option :: Option :: Some (value) ;
+                                __state_0 = :: core :: option :: Option :: None ;
+                                __index += 1 ;
+
+                            } :: core :: result :: Result :: Ok (:: core :: option :: Option :: None)
+                        } 1usize => {
+                            let active = __state_1 . get_or_insert_with (< U as :: exemel :: serialization :: FromXmlEvents > :: element_state) ;
+                            if let :: core :: option :: Option :: Some (value) = :: exemel :: serialization :: ElementState :: push_event (active , event , context) . map_err (| error | error . at_index (1usize)) ? {
+                                __value_1 = :: core :: option :: Option :: Some (value) ;
+                                __state_1 = :: core :: option :: Option :: None ;
+                                __index += 1 ;
+
+                            } :: core :: result :: Result :: Ok (:: core :: option :: Option :: None)
+                        } _ => :: core :: result :: Result :: Ok (:: core :: option :: Option :: Some (Self (__value_0 . take () . ok_or_else (|| :: exemel :: serialization :: derive_support :: ordered :: length_error (0usize)) ? , __value_1 . take () . ok_or_else (|| :: exemel :: serialization :: derive_support :: ordered :: length_error (1usize)) ?))) ,
+                    }
+                }))
+            }
+        }
+    } ;
+
+} mod to_element {
+    const _ : () = {
+        mod __exemel_derive_ordered_to_element_pair_2df72619ecf90e11 {
+            extern crate alloc ;
+            pub (super) use alloc :: string :: String ;
+
+        } impl < T , U > :: exemel :: serialization :: ToXmlElement for Pair < T , U > where T : :: exemel :: serialization :: ToXmlElement , U : :: exemel :: serialization :: ToXmlElement {
+            const ROOT_LOCAL : :: core :: option :: Option < & 'static str > = :: core :: option :: Option :: None ;
+            const ROOT_NAMESPACE : :: core :: option :: Option < & 'static str > = :: core :: option :: Option :: None ;
+            const ROOT_PREFIX : :: core :: option :: Option < & 'static str > = :: core :: option :: Option :: None ;
+            fn append_xml_element_with_context < '__exemel_borrow > (& self , parent : & '__exemel_borrow mut :: exemel :: dom :: NodeMut < '_ > , name : :: exemel :: model :: XmlName < '_ > , context : & mut :: exemel :: serialization :: Context ,) -> :: core :: result :: Result < :: exemel :: dom :: ElementMut < '__exemel_borrow > , :: exemel :: serialization :: Error > {
+                :: exemel :: serialization :: derive_support :: ordered :: dom :: append (parent , name , context , | elem , context | {
+                    :: exemel :: serialization :: derive_support :: ordered :: check_item (0usize , context) ? ;
+                    < T as :: exemel :: serialization :: ToXmlElement > :: append_xml_element_with_context (& self . 0 , & mut elem . as_node_mut () , :: exemel :: serialization :: derive_support :: ordered :: ITEM , context ,) . map_err (| error | error . at_index (0usize)) ? ;
+                    :: exemel :: serialization :: derive_support :: ordered :: check_item (1usize , context) ? ;
+                    < U as :: exemel :: serialization :: ToXmlElement > :: append_xml_element_with_context (& self . 1 , & mut elem . as_node_mut () , :: exemel :: serialization :: derive_support :: ordered :: ITEM , context ,) . map_err (| error | error . at_index (1usize)) ? ;
+                    :: core :: result :: Result :: Ok (())
+                })
+            } fn write_xml_element_with_context (& self , name : :: exemel :: model :: XmlName < '_ > , out : & mut __exemel_derive_ordered_to_element_pair_2df72619ecf90e11 :: String , context : & mut :: exemel :: serialization :: Context ,) -> :: core :: result :: Result < () , :: exemel :: serialization :: Error > {
+                :: exemel :: serialization :: derive_support :: ordered :: dom :: write (name , out , context , | out , context | {
+                    :: exemel :: serialization :: derive_support :: ordered :: check_item (0usize , context) ? ;
+                    < T as :: exemel :: serialization :: ToXmlElement > :: write_xml_element_with_context (& self . 0 , :: exemel :: serialization :: derive_support :: ordered :: ITEM , out , context ,) . map_err (| error | error . at_index (0usize)) ? ;
+                    :: exemel :: serialization :: derive_support :: ordered :: check_item (1usize , context) ? ;
+                    < U as :: exemel :: serialization :: ToXmlElement > :: write_xml_element_with_context (& self . 1 , :: exemel :: serialization :: derive_support :: ordered :: ITEM , out , context ,) . map_err (| error | error . at_index (1usize)) ? ;
+                    :: core :: result :: Result :: Ok (())
+                })
+            }
+        }
+    } ;
+
+} mod to_events {
+    const _ : () = {
+        mod __exemel_derive_ordered_to_events_pair_2df72619ecf90e11 {
+            extern crate alloc ;
+            pub (super) use alloc :: string :: String ;
+
+        } impl < T , U > :: exemel :: serialization :: ToXmlEvents for Pair < T , U > where T : :: exemel :: serialization :: ToXmlEvents , U : :: exemel :: serialization :: ToXmlEvents {
+            const ROOT_LOCAL : :: core :: option :: Option < & 'static str > = :: core :: option :: Option :: None ;
+            const ROOT_NAMESPACE : :: core :: option :: Option < & 'static str > = :: core :: option :: Option :: None ;
+            const ROOT_PREFIX : :: core :: option :: Option < & 'static str > = :: core :: option :: Option :: None ;
+            fn element_source < '__exemel_borrow > (& '__exemel_borrow self , name : :: exemel :: model :: XmlName < '__exemel_borrow > ,) -> impl :: exemel :: serialization :: EventSource + '__exemel_borrow {
+                let mut __source_0 = :: core :: option :: Option :: None ;
+                let mut __source_1 = :: core :: option :: Option :: None ;
+                let mut __index = 0usize ;
+                :: exemel :: serialization :: derive_support :: ordered :: source (name , :: exemel :: serialization :: PublicSource :: new (move | __events : & mut :: exemel :: serialization :: EventContext < '_ > | {
+                    loop {
+                        match __index {
+                            0usize => {
+                                if __source_0 . is_none () {
+                                    :: exemel :: serialization :: derive_support :: ordered :: check_item (0usize , __events . context ()) ? ;
+                                    __source_0 = :: core :: option :: Option :: Some (< T as :: exemel :: serialization :: ToXmlEvents > :: element_source (& self . 0 , :: exemel :: serialization :: derive_support :: ordered :: ITEM)) ;
+
+                                } if let :: core :: option :: Option :: Some (active) = & mut __source_0 && let :: core :: option :: Option :: Some (event) = :: exemel :: serialization :: EventSource :: next_event (active , __events) . map_err (| error | error . at_index (0usize)) ? {
+                                    return :: core :: result :: Result :: Ok (:: core :: option :: Option :: Some (event)) ;
+
+                                } __source_0 = :: core :: option :: Option :: None ;
+                                __index += 1 ;
+
+                            } 1usize => {
+                                if __source_1 . is_none () {
+                                    :: exemel :: serialization :: derive_support :: ordered :: check_item (1usize , __events . context ()) ? ;
+                                    __source_1 = :: core :: option :: Option :: Some (< U as :: exemel :: serialization :: ToXmlEvents > :: element_source (& self . 1 , :: exemel :: serialization :: derive_support :: ordered :: ITEM)) ;
+
+                                } if let :: core :: option :: Option :: Some (active) = & mut __source_1 && let :: core :: option :: Option :: Some (event) = :: exemel :: serialization :: EventSource :: next_event (active , __events) . map_err (| error | error . at_index (1usize)) ? {
+                                    return :: core :: result :: Result :: Ok (:: core :: option :: Option :: Some (event)) ;
+
+                                } __source_1 = :: core :: option :: Option :: None ;
+                                __index += 1 ;
+
+                            } _ => return :: core :: result :: Result :: Ok (:: core :: option :: Option :: None) ,
+                        }
+                    }
+                }))
+            }
+        }
+    } ;
+
+}

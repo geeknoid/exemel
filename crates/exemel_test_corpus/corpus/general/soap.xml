@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<soap:Envelope xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/" xmlns:m="urn:example:stock">
+  <soap:Header>
+    <m:transaction soap:mustUnderstand="1">TX-42</m:transaction>
+  </soap:Header>
+  <soap:Body>
+    <m:GetPrice>
+      <m:symbol>ACME</m:symbol>
+      <m:currency>USD</m:currency>
+    </m:GetPrice>
+  </soap:Body>
+</soap:Envelope>

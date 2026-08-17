@@ -1,0 +1,1 @@
+<catalog><rewriteSystem systemIdStartString="https://service.test/" rewritePrefix="https://mirror.test/"/><rewriteSystem systemIdStartString="https://service.test/p/" rewritePrefix="https://mirror.test/deep/"/></catalog>

@@ -1,0 +1,32 @@
+{
+  "provenance": {
+    "source": "xmlsec tests/merlin-xmldsig-twenty-three",
+    "declared_upstream_commit": "a400a7a714ab26f0cac99c57e008c03f16e2b22f",
+    "canonicalizer": "libxml2 21502",
+    "cryptography": "OpenSSL 3.5.5 27 Jan 2026 (Library: OpenSSL 3.5.5 27 Jan 2026)",
+    "scope": "Two upstream HMAC cases only; output length follows the declared method parameter.",
+    "review_status": "candidate"
+  },
+  "cases": [
+    {
+      "case": "signature-enveloping-hmac-sha1.xml",
+      "sha256": "84c6e855276d6f4208178c98dd71b20d0393794cbb3d8036417f1a0d396a410c",
+      "canonical_reference": "<Object xmlns=\"http://www.w3.org/2000/09/xmldsig#\" Id=\"object\">some text</Object>",
+      "canonical_signed_info": "<SignedInfo xmlns=\"http://www.w3.org/2000/09/xmldsig#\">\n    <CanonicalizationMethod Algorithm=\"http://www.w3.org/TR/2001/REC-xml-c14n-20010315\"></CanonicalizationMethod>\n    <SignatureMethod Algorithm=\"http://www.w3.org/2000/09/xmldsig#hmac-sha1\"></SignatureMethod>\n    <Reference URI=\"#object\">\n      <DigestMethod Algorithm=\"http://www.w3.org/2000/09/xmldsig#sha1\"></DigestMethod>\n      <DigestValue>7/XTsHaBSOnJ/jXD5v0zL6VKYsk=</DigestValue>\n    </Reference>\n  </SignedInfo>",
+      "digest": "7/XTsHaBSOnJ/jXD5v0zL6VKYsk=",
+      "signature": "JElPttIT4Am7Q+MNoMyv+WDfAZw=",
+      "declared_hmac_bits": 160,
+      "expected_verdict": true
+    },
+    {
+      "case": "signature-enveloping-hmac-sha1-40.xml",
+      "sha256": "78c22e827096accf6d505c76816b93988b08be26c683d0464a7d8b82c227cbc3",
+      "canonical_reference": "<Object xmlns=\"http://www.w3.org/2000/09/xmldsig#\" Id=\"object\">some text</Object>",
+      "canonical_signed_info": "<SignedInfo xmlns=\"http://www.w3.org/2000/09/xmldsig#\">\n    <CanonicalizationMethod Algorithm=\"http://www.w3.org/TR/2001/REC-xml-c14n-20010315\"></CanonicalizationMethod>\n    <SignatureMethod Algorithm=\"http://www.w3.org/2000/09/xmldsig#hmac-sha1\">\n      <HMACOutputLength>80</HMACOutputLength>\n    </SignatureMethod>\n    <Reference URI=\"#object\">\n      <DigestMethod Algorithm=\"http://www.w3.org/2000/09/xmldsig#sha1\"></DigestMethod>\n      <DigestValue>7/XTsHaBSOnJ/jXD5v0zL6VKYsk=</DigestValue>\n    </Reference>\n  </SignedInfo>",
+      "digest": "7/XTsHaBSOnJ/jXD5v0zL6VKYsk=",
+      "signature": "xjqFz/yYQRTOrw==",
+      "declared_hmac_bits": 80,
+      "expected_verdict": true
+    }
+  ]
+}

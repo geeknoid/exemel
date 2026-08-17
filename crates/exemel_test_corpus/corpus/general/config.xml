@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<configuration>
+  <service name="gateway" enabled="true">
+    <listen host="0.0.0.0" port="8080"/>
+    <timeout connect="5s" read="30s"/>
+    <routes>
+      <route path="/api" upstream="backend-a"/>
+      <route path="/static" upstream="cdn"/>
+    </routes>
+  </service>
+  <logging level="info" format="json"/>
+</configuration>

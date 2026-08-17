@@ -1,0 +1,537 @@
+mod from_element {
+    const _ : () = {
+        # [allow (non_camel_case_types , reason = "generated flatten helper")] const _ : () = {
+            struct __ExemelFlattenFields___exemel_derive_flatten_read_record_8a4ff2bd9c13498c {
+                __exemel_marker : :: core :: marker :: PhantomData < fn () -> () >
+            } mod __exemel_derive_from_xml___exemelflattenfields___exemel_derive_flatten_read_record_8a4ff2bd9c13498c_e9796964ada43d71 {
+                extern crate alloc ;
+                pub (super) use alloc :: string :: String ;
+                pub (super) use alloc :: vec :: Vec ;
+
+            } impl :: exemel :: serialization :: FromXmlElement for __ExemelFlattenFields___exemel_derive_flatten_read_record_8a4ff2bd9c13498c where :: core :: marker :: PhantomData < fn () -> () > : :: core :: default :: Default {
+                const ROOT_LOCAL : :: core :: option :: Option < & 'static str > = :: core :: option :: Option :: None ;
+                const ROOT_NAMESPACE : :: core :: option :: Option < & 'static str > = :: core :: option :: Option :: None ;
+                fn from_xml_element_with_context < __ExemelSource : :: exemel :: dom :: Navigator + ? Sized > (elem : :: exemel :: dom :: ElementRef < '_ , __ExemelSource > , context : & mut :: exemel :: serialization :: Context ,) -> :: core :: result :: Result < Self , :: exemel :: serialization :: Error > {
+                    use :: exemel :: serialization :: derive_support :: dom :: reject_nil_with_context ;
+                    context . enter_element () ? ;
+                    let result = (|| {
+                        reject_nil_with_context (elem , context) ? ;
+                        < Self as :: exemel :: serialization :: derive_support :: field_routing :: FromXmlElementFields > :: read_fields (elem , context , & [] ,)
+                    }) () ;
+                    context . leave_element () ;
+                    result
+                }
+            } impl :: exemel :: serialization :: derive_support :: field_routing :: FromXmlElementFields for __ExemelFlattenFields___exemel_derive_flatten_read_record_8a4ff2bd9c13498c where :: core :: marker :: PhantomData < fn () -> () > : :: core :: default :: Default {
+                const DENY_UNKNOWN : bool = false ;
+                const NAMES : & 'static [:: exemel :: serialization :: derive_support :: field_routing :: FieldName] = {
+                    let names : & 'static [:: exemel :: serialization :: derive_support :: field_routing :: FieldName] = & [] ;
+                    :: exemel :: serialization :: derive_support :: field_routing :: validate_static (names) ;
+                    names
+                } ;
+                fn read_fields < __ExemelSource : :: exemel :: dom :: Navigator + ? Sized > (elem : :: exemel :: dom :: ElementRef < '_ , __ExemelSource > , context : & mut :: exemel :: serialization :: Context , _reserved : & [:: exemel :: serialization :: derive_support :: field_routing :: FieldName] ,) -> :: core :: result :: Result < Self , :: exemel :: serialization :: Error > {
+                    # [allow (unused_imports , reason = "generated reader imports Vec only when repeated fields are present")] use __exemel_derive_from_xml___exemelflattenfields___exemel_derive_flatten_read_record_8a4ff2bd9c13498c_e9796964ada43d71 :: Vec ;
+                    use :: exemel :: serialization :: derive_support :: dom :: * ;
+                    fn parse_scalar < T : :: exemel :: serialization :: FromXmlValue > (text : & str , local : & str , context : & :: exemel :: serialization :: Context) -> :: core :: result :: Result < T , :: exemel :: serialization :: Error > {
+                        context . limits () . check (:: exemel :: serialization :: Limit :: ScalarBytes , text . len ()) ? ;
+                        T :: parse_xml_value (text) . map_err (| error | :: exemel :: serialization :: Error :: invalid_value (local , error))
+                    } fn read_scalar_element < T : :: exemel :: serialization :: FromXmlValue , S : :: exemel :: dom :: Navigator + ? Sized > (elem : :: exemel :: dom :: ElementRef < '_ , S > , local : & str , context : & mut :: exemel :: serialization :: Context ,) -> :: core :: result :: Result < T , :: exemel :: serialization :: Error > {
+                        context . enter_element () ? ;
+                        let result = (|| {
+                            reject_nil_with_context (elem , context) ? ;
+                            let text = string_value_cow (elem , context) ? ;
+                            parse_scalar :: < T > (& text , local , context)
+                        }) () ;
+                        context . leave_element () ;
+                        result
+                    } fn read_custom_scalar_element < T , S : :: exemel :: dom :: Navigator + ? Sized > (elem : :: exemel :: dom :: ElementRef < '_ , S > , context : & mut :: exemel :: serialization :: Context , parse : impl FnOnce (& str) -> :: core :: result :: Result < T , :: exemel :: serialization :: Error > ,) -> :: core :: result :: Result < T , :: exemel :: serialization :: Error > {
+                        context . enter_element () ? ;
+                        let result = (|| {
+                            reject_nil_with_context (elem , context) ? ;
+                            let text = string_value_cow (elem , context) ? ;
+                            parse (& text)
+                        }) () ;
+                        context . leave_element () ;
+                        result
+                    } :: core :: result :: Result :: Ok (Self {
+                        __exemel_marker : :: core :: default :: Default :: default () ,
+                    })
+                }
+            } impl :: exemel :: serialization :: derive_support :: field_routing :: FromXmlElementFields for Record where __ExemelFlattenFields___exemel_derive_flatten_read_record_8a4ff2bd9c13498c : :: exemel :: serialization :: derive_support :: field_routing :: FromXmlElementFields , First : :: exemel :: serialization :: derive_support :: field_routing :: FromXmlElementFields , Second : :: exemel :: serialization :: derive_support :: field_routing :: FromXmlElementFields {
+                const DENY_UNKNOWN : bool = false || < First as :: exemel :: serialization :: derive_support :: field_routing :: FromXmlElementFields > :: DENY_UNKNOWN || < Second as :: exemel :: serialization :: derive_support :: field_routing :: FromXmlElementFields > :: DENY_UNKNOWN ;
+                const NAMES : & 'static [:: exemel :: serialization :: derive_support :: field_routing :: FieldName] = {
+                    let names : & 'static [:: exemel :: serialization :: derive_support :: field_routing :: FieldName] = & [:: exemel :: serialization :: derive_support :: field_routing :: FieldName :: Flatten (& []) , :: exemel :: serialization :: derive_support :: field_routing :: FieldName :: Flatten (< First as :: exemel :: serialization :: derive_support :: field_routing :: FromXmlElementFields > :: NAMES) , :: exemel :: serialization :: derive_support :: field_routing :: FieldName :: Flatten (< Second as :: exemel :: serialization :: derive_support :: field_routing :: FromXmlElementFields > :: NAMES)] ;
+                    :: exemel :: serialization :: derive_support :: field_routing :: validate_static (names) ;
+                    names
+                } ;
+                fn read_fields < __ExemelSource : :: exemel :: dom :: Navigator + ? Sized > (elem : :: exemel :: dom :: ElementRef < '_ , __ExemelSource > , context : & mut :: exemel :: serialization :: Context , reserved : & [:: exemel :: serialization :: derive_support :: field_routing :: FieldName]) -> :: core :: result :: Result < Self , :: exemel :: serialization :: Error > {
+                    let regular = < __ExemelFlattenFields___exemel_derive_flatten_read_record_8a4ff2bd9c13498c as :: exemel :: serialization :: derive_support :: field_routing :: FromXmlElementFields > :: read_fields (elem , context , reserved) ? ;
+                    :: core :: result :: Result :: Ok (Self {
+                        first : < First as :: exemel :: serialization :: derive_support :: field_routing :: FromXmlElementFields > :: read_fields (elem , context , reserved) . map_err (| error | error . at_field ("first")) ? , second : < Second as :: exemel :: serialization :: derive_support :: field_routing :: FromXmlElementFields > :: read_fields (elem , context , reserved) . map_err (| error | error . at_field ("second")) ? ,
+                    })
+                }
+            } impl :: exemel :: serialization :: FromXmlElement for Record where __ExemelFlattenFields___exemel_derive_flatten_read_record_8a4ff2bd9c13498c : :: exemel :: serialization :: derive_support :: field_routing :: FromXmlElementFields , First : :: exemel :: serialization :: derive_support :: field_routing :: FromXmlElementFields , Second : :: exemel :: serialization :: derive_support :: field_routing :: FromXmlElementFields {
+                const ROOT_LOCAL : :: core :: option :: Option < & 'static str >= :: core :: option :: Option :: None ;
+                const ROOT_NAMESPACE : :: core :: option :: Option < & 'static str >= :: core :: option :: Option :: None ;
+                fn from_xml_element_with_context < __ExemelSource : :: exemel :: dom :: Navigator + ? Sized > (elem : :: exemel :: dom :: ElementRef < '_ , __ExemelSource > , context : & mut :: exemel :: serialization :: Context) -> :: core :: result :: Result < Self , :: exemel :: serialization :: Error > {
+                    context . enter_element () ? ;
+                    let result = (|| {
+                        :: exemel :: serialization :: derive_support :: dom :: reject_nil_with_context (elem , context) ? ;
+                        :: exemel :: serialization :: derive_support :: field_routing :: validate_element (elem , < Self as :: exemel :: serialization :: derive_support :: field_routing :: FromXmlElementFields > :: NAMES , false || < First as :: exemel :: serialization :: derive_support :: field_routing :: FromXmlElementFields > :: DENY_UNKNOWN || < Second as :: exemel :: serialization :: derive_support :: field_routing :: FromXmlElementFields > :: DENY_UNKNOWN , context) ? ;
+                        < Self as :: exemel :: serialization :: derive_support :: field_routing :: FromXmlElementFields > :: read_fields (elem , context , < Self as :: exemel :: serialization :: derive_support :: field_routing :: FromXmlElementFields > :: NAMES)
+                    }) () ;
+                    context . leave_element () ;
+                    result
+                }
+            } const _ : () = {
+                :: exemel :: serialization :: derive_support :: field_routing :: validate_static (& [:: exemel :: serialization :: derive_support :: field_routing :: FieldName :: Flatten (& []) , :: exemel :: serialization :: derive_support :: field_routing :: FieldName :: Flatten (< First as :: exemel :: serialization :: derive_support :: field_routing :: FromXmlElementFields > :: NAMES) , :: exemel :: serialization :: derive_support :: field_routing :: FieldName :: Flatten (< Second as :: exemel :: serialization :: derive_support :: field_routing :: FromXmlElementFields > :: NAMES)]) ;
+
+            } ;
+
+        } ;
+
+    } ;
+
+} mod from_events {
+    const _ : () = {
+        # [allow (non_camel_case_types , reason = "generated flatten helper")] const _ : () = {
+            struct __ExemelFlattenFields___exemel_derive_flatten_events_record_8a4ff2bd9c13498c {
+                __exemel_marker : :: core :: marker :: PhantomData < fn () -> () >
+            } mod __exemel_derive_from_xml_events___exemelflattenfields___exemel_derive_flatten_events_record_8a4ff2bd9c13498c_7eea2847752713e8 {
+                extern crate alloc ;
+                # [allow (unused_imports , reason = "generated event reader imports String and Vec regardless of which field kinds are present")] pub (super) use alloc :: {
+                    string :: String , vec :: Vec
+                } ;
+
+            } impl :: exemel :: serialization :: FromXmlEvents for __ExemelFlattenFields___exemel_derive_flatten_events_record_8a4ff2bd9c13498c where :: core :: marker :: PhantomData < fn () -> () > : :: core :: default :: Default {
+                const ROOT_LOCAL : :: core :: option :: Option < & 'static str > = :: core :: option :: Option :: None ;
+                const ROOT_NAMESPACE : :: core :: option :: Option < & 'static str > = :: core :: option :: Option :: None ;
+                fn element_state () -> impl :: exemel :: serialization :: ElementState < Self > {
+                    let mut __depth = 0usize ;
+                    let mut __active = :: core :: primitive :: usize :: MAX ;
+                    let mut __scalar = __exemel_derive_from_xml_events___exemelflattenfields___exemel_derive_flatten_events_record_8a4ff2bd9c13498c_7eea2847752713e8 :: String :: new () ;
+                    let mut __nil = false ;
+                    :: exemel :: serialization :: PublicState :: new (move | event : & :: exemel :: model :: XmlEvent < '_ , '_ > , context : & mut :: exemel :: serialization :: Context | -> :: core :: result :: Result < :: core :: option :: Option < Self > , :: exemel :: serialization :: Error > {
+                        if __depth == 0 {
+                            let :: exemel :: model :: EventKind :: StartElement {
+                                attributes , ..
+                            } = event . kind () else {
+                                return :: core :: result :: Result :: Err (:: exemel :: serialization :: Error :: mapping ("expected an XML element")) ;
+
+                            } ;
+                            :: exemel :: serialization :: derive_support :: borrowed_events :: reject_nil (event) ? ;
+                            __depth = 1 ;
+                            return :: core :: result :: Result :: Ok (:: core :: option :: Option :: None) ;
+
+                        } if __depth == 1 {
+                            match event . kind () {
+                                :: exemel :: model :: EventKind :: EndElement {
+                                    ..
+                                } => {
+                                    return :: core :: result :: Result :: Ok (:: core :: option :: Option :: Some (Self {
+                                        __exemel_marker : :: core :: default :: Default :: default () ,
+                                    })) ;
+
+                                } :: exemel :: model :: EventKind :: Text (text) | :: exemel :: model :: EventKind :: CData (text) => {
+
+                                } :: exemel :: model :: EventKind :: EntityReference (_) => {
+                                    return :: core :: result :: Result :: Err (:: exemel :: serialization :: Error :: mapping ("unexpanded entity reference")) ;
+
+                                } :: exemel :: model :: EventKind :: StartElement {
+                                    name : expanded , ..
+                                } => {
+                                    match (expanded . namespace , expanded . local) {
+                                        _ => {
+                                            __active = :: core :: primitive :: usize :: MAX ;
+
+                                        }
+                                    }
+                                } _ => {
+
+                                }
+                            }
+                        } if __depth > 1 || matches ! (event . kind () , :: exemel :: model :: EventKind :: StartElement {
+                            ..
+                        }) {
+                            match __active {
+                                _ => {
+
+                                }
+                            }
+                        } match event . kind () {
+                            :: exemel :: model :: EventKind :: StartElement {
+                                ..
+                            } => __depth += 1 , :: exemel :: model :: EventKind :: EndElement {
+                                ..
+                            } => __depth -= 1 , _ => {
+
+                            }
+                        } :: core :: result :: Result :: Ok (:: core :: option :: Option :: None)
+                    })
+                }
+            } impl :: exemel :: serialization :: derive_support :: field_routing :: FromXmlEventsFields for __ExemelFlattenFields___exemel_derive_flatten_events_record_8a4ff2bd9c13498c where :: core :: marker :: PhantomData < fn () -> () > : :: core :: default :: Default {
+                const DENY_UNKNOWN : bool = false ;
+                const NAMES : & 'static [:: exemel :: serialization :: derive_support :: field_routing :: FieldName] = {
+                    let names : & 'static [:: exemel :: serialization :: derive_support :: field_routing :: FieldName] = & [] ;
+                    :: exemel :: serialization :: derive_support :: field_routing :: validate_static (names) ;
+                    names
+                } ;
+                fn fields_state () -> impl :: exemel :: serialization :: ElementState < Self > {
+                    < Self as :: exemel :: serialization :: FromXmlEvents > :: element_state ()
+                }
+            } impl :: exemel :: serialization :: derive_support :: field_routing :: FromXmlEventsFields for Record where __ExemelFlattenFields___exemel_derive_flatten_events_record_8a4ff2bd9c13498c : :: exemel :: serialization :: derive_support :: field_routing :: FromXmlEventsFields , First : :: exemel :: serialization :: derive_support :: field_routing :: FromXmlEventsFields , Second : :: exemel :: serialization :: derive_support :: field_routing :: FromXmlEventsFields {
+                const DENY_UNKNOWN : bool = false || < First as :: exemel :: serialization :: derive_support :: field_routing :: FromXmlEventsFields > :: DENY_UNKNOWN || < Second as :: exemel :: serialization :: derive_support :: field_routing :: FromXmlEventsFields > :: DENY_UNKNOWN ;
+                const NAMES : & 'static [:: exemel :: serialization :: derive_support :: field_routing :: FieldName] = {
+                    let names : & 'static [:: exemel :: serialization :: derive_support :: field_routing :: FieldName] = & [:: exemel :: serialization :: derive_support :: field_routing :: FieldName :: Flatten (& []) , :: exemel :: serialization :: derive_support :: field_routing :: FieldName :: Flatten (< First as :: exemel :: serialization :: derive_support :: field_routing :: FromXmlEventsFields > :: NAMES) , :: exemel :: serialization :: derive_support :: field_routing :: FieldName :: Flatten (< Second as :: exemel :: serialization :: derive_support :: field_routing :: FromXmlEventsFields > :: NAMES)] ;
+                    :: exemel :: serialization :: derive_support :: field_routing :: validate_static (names) ;
+                    names
+                } ;
+                fn fields_state () -> impl :: exemel :: serialization :: ElementState < Self > {
+                    Self :: __exemel_flatten_from_xml_events_state (false)
+                }
+            } impl :: exemel :: serialization :: FromXmlEvents for Record where __ExemelFlattenFields___exemel_derive_flatten_events_record_8a4ff2bd9c13498c : :: exemel :: serialization :: derive_support :: field_routing :: FromXmlEventsFields , First : :: exemel :: serialization :: derive_support :: field_routing :: FromXmlEventsFields , Second : :: exemel :: serialization :: derive_support :: field_routing :: FromXmlEventsFields {
+                const ROOT_LOCAL : :: core :: option :: Option < & 'static str >= :: core :: option :: Option :: None ;
+                const ROOT_NAMESPACE : :: core :: option :: Option < & 'static str >= :: core :: option :: Option :: None ;
+                fn element_state () -> impl :: exemel :: serialization :: ElementState < Self > {
+                    let _ = < Self as :: exemel :: serialization :: derive_support :: field_routing :: FromXmlEventsFields > :: NAMES ;
+                    Self :: __exemel_flatten_from_xml_events_state (false || < First as :: exemel :: serialization :: derive_support :: field_routing :: FromXmlEventsFields > :: DENY_UNKNOWN || < Second as :: exemel :: serialization :: derive_support :: field_routing :: FromXmlEventsFields > :: DENY_UNKNOWN)
+                }
+            } impl Record where __ExemelFlattenFields___exemel_derive_flatten_events_record_8a4ff2bd9c13498c : :: exemel :: serialization :: derive_support :: field_routing :: FromXmlEventsFields , First : :: exemel :: serialization :: derive_support :: field_routing :: FromXmlEventsFields , Second : :: exemel :: serialization :: derive_support :: field_routing :: FromXmlEventsFields {
+                fn __exemel_flatten_from_xml_events_state (__deny : :: core :: primitive :: bool) -> impl :: exemel :: serialization :: ElementState < Self > {
+                    let mut __state_0 = < __ExemelFlattenFields___exemel_derive_flatten_events_record_8a4ff2bd9c13498c as :: exemel :: serialization :: derive_support :: field_routing :: FromXmlEventsFields > :: fields_state () ;
+                    let mut __value_0 = :: core :: option :: Option :: None ;
+                    let mut __state_1 = < First as :: exemel :: serialization :: derive_support :: field_routing :: FromXmlEventsFields > :: fields_state () ;
+                    let mut __value_1 = :: core :: option :: Option :: None ;
+                    let mut __state_2 = < Second as :: exemel :: serialization :: derive_support :: field_routing :: FromXmlEventsFields > :: fields_state () ;
+                    let mut __value_2 = :: core :: option :: Option :: None ;
+                    let mut router = :: exemel :: serialization :: derive_support :: field_events :: Router :: < 3usize > :: new ([& [] , < First as :: exemel :: serialization :: derive_support :: field_routing :: FromXmlEventsFields > :: NAMES , < Second as :: exemel :: serialization :: derive_support :: field_routing :: FromXmlEventsFields > :: NAMES] , __deny) ;
+                    :: exemel :: serialization :: PublicState :: new (move | event : & :: exemel :: model :: XmlEvent < '_ , '_ > , context : & mut :: exemel :: serialization :: Context | {
+                        let finishing = router . finishing (event) ;
+                        let __touched_1 = router . touched (1usize) ;
+                        let __touched_2 = router . touched (2usize) ;
+                        let done = router . push (event , context , | index , event , context | {
+                            match index {
+                                0 => {
+                                    if let :: core :: option :: Option :: Some (value) = :: exemel :: serialization :: ElementState :: push_event (& mut __state_0 , event , context) ? {
+                                        __value_0 = :: core :: option :: Option :: Some (value) ;
+
+                                    }
+                                } , 1usize => {
+                                    if ! (finishing && ! __touched_1 && false) {
+                                        if let :: core :: option :: Option :: Some (value) = :: exemel :: serialization :: ElementState :: push_event (& mut __state_1 , event , context) . map_err (| error | error . at_field ("first")) ? {
+                                            __value_1 = :: core :: option :: Option :: Some (value) ;
+
+                                        }
+                                    }
+                                } , 2usize => {
+                                    if ! (finishing && ! __touched_2 && false) {
+                                        if let :: core :: option :: Option :: Some (value) = :: exemel :: serialization :: ElementState :: push_event (& mut __state_2 , event , context) . map_err (| error | error . at_field ("second")) ? {
+                                            __value_2 = :: core :: option :: Option :: Some (value) ;
+
+                                        }
+                                    }
+                                } , _ => {
+
+                                }
+                            } :: core :: result :: Result :: Ok (())
+                        }) ? ;
+                        if done {
+                            let regular = __value_0 . take () . ok_or_else (|| :: exemel :: serialization :: Error :: mapping ("flattened regular fields did not finish")) ? ;
+                            :: core :: result :: Result :: Ok (:: core :: option :: Option :: Some (Self {
+                                first : __value_1 . take () . ok_or_else (|| :: exemel :: serialization :: Error :: mapping ("flattened field did not finish") . at_field ("first")) ? , second : __value_2 . take () . ok_or_else (|| :: exemel :: serialization :: Error :: mapping ("flattened field did not finish") . at_field ("second")) ? ,
+                            }))
+                        } else {
+                            :: core :: result :: Result :: Ok (:: core :: option :: Option :: None)
+                        }
+                    })
+                }
+            } const _ : () = {
+                :: exemel :: serialization :: derive_support :: field_routing :: validate_static (& [:: exemel :: serialization :: derive_support :: field_routing :: FieldName :: Flatten (& []) , :: exemel :: serialization :: derive_support :: field_routing :: FieldName :: Flatten (< First as :: exemel :: serialization :: derive_support :: field_routing :: FromXmlEventsFields > :: NAMES) , :: exemel :: serialization :: derive_support :: field_routing :: FieldName :: Flatten (< Second as :: exemel :: serialization :: derive_support :: field_routing :: FromXmlEventsFields > :: NAMES)]) ;
+
+            } ;
+
+        } ;
+
+    } ;
+
+} mod to_element {
+    const _ : () = {
+        mod __exemel_derive_to_xml___exemelflattenfields___exemel_derive_flatten_write_record_8a4ff2bd9c13498c_99d87b5b232758c0 {
+            extern crate alloc ;
+            pub (super) use alloc :: string :: String ;
+
+        } mod __exemel_derive_flatten_write_record_8a4ff2bd9c13498c {
+            extern crate alloc ;
+            pub (super) use alloc :: string :: String ;
+
+        } impl :: exemel :: serialization :: derive_support :: field_routing :: ToXmlElementFields for Record where First : :: exemel :: serialization :: derive_support :: field_routing :: ToXmlElementFields , Second : :: exemel :: serialization :: derive_support :: field_routing :: ToXmlElementFields {
+            const NAMES : & 'static [:: exemel :: serialization :: derive_support :: field_routing :: FieldName] = {
+                let names : & 'static [:: exemel :: serialization :: derive_support :: field_routing :: FieldName] = & [:: exemel :: serialization :: derive_support :: field_routing :: FieldName :: Flatten (& []) , :: exemel :: serialization :: derive_support :: field_routing :: FieldName :: Flatten (< First as :: exemel :: serialization :: derive_support :: field_routing :: ToXmlElementFields > :: NAMES) , :: exemel :: serialization :: derive_support :: field_routing :: FieldName :: Flatten (< Second as :: exemel :: serialization :: derive_support :: field_routing :: ToXmlElementFields > :: NAMES)] ;
+                :: exemel :: serialization :: derive_support :: field_routing :: validate_static (names) ;
+                names
+            } ;
+            fn validate_fields (& self , reserved : & [:: exemel :: serialization :: derive_support :: field_routing :: FieldName]) -> :: core :: result :: Result < () , :: exemel :: serialization :: Error > {
+                if true {
+                    < First as :: exemel :: serialization :: derive_support :: field_routing :: ToXmlElementFields > :: validate_fields (& self . first , reserved) . map_err (| error | error . at_field ("first")) ? ;
+
+                } if true {
+                    < Second as :: exemel :: serialization :: derive_support :: field_routing :: ToXmlElementFields > :: validate_fields (& self . second , reserved) . map_err (| error | error . at_field ("second")) ? ;
+
+                } :: core :: result :: Result :: Ok (())
+            } fn write_attributes (& self , out : & mut __exemel_derive_flatten_write_record_8a4ff2bd9c13498c :: String , context : & mut :: exemel :: serialization :: Context) -> :: core :: result :: Result < () , :: exemel :: serialization :: Error > {
+                (|| -> :: core :: result :: Result < () , :: exemel :: serialization :: Error > {
+                    use :: exemel :: serialization :: derive_support :: dom :: * ;
+                    :: core :: result :: Result :: Ok (())
+                }) () ? ;
+                if true {
+                    < First as :: exemel :: serialization :: derive_support :: field_routing :: ToXmlElementFields > :: write_attributes (& self . first , out , context) . map_err (| error | error . at_field ("first")) ? ;
+
+                } if true {
+                    < Second as :: exemel :: serialization :: derive_support :: field_routing :: ToXmlElementFields > :: write_attributes (& self . second , out , context) . map_err (| error | error . at_field ("second")) ? ;
+
+                } :: core :: result :: Result :: Ok (())
+            } fn write_content (& self , out : & mut __exemel_derive_flatten_write_record_8a4ff2bd9c13498c :: String , context : & mut :: exemel :: serialization :: Context) -> :: core :: result :: Result < () , :: exemel :: serialization :: Error > {
+                (|| -> :: core :: result :: Result < () , :: exemel :: serialization :: Error > {
+                    use :: exemel :: serialization :: derive_support :: dom :: * ;
+                    :: core :: result :: Result :: Ok (())
+                }) () ? ;
+                if true {
+                    < First as :: exemel :: serialization :: derive_support :: field_routing :: ToXmlElementFields > :: write_content (& self . first , out , context) . map_err (| error | error . at_field ("first")) ? ;
+
+                } if true {
+                    < Second as :: exemel :: serialization :: derive_support :: field_routing :: ToXmlElementFields > :: write_content (& self . second , out , context) . map_err (| error | error . at_field ("second")) ? ;
+
+                } :: core :: result :: Result :: Ok (())
+            } fn append_attributes (& self , elem : & mut :: exemel :: dom :: ElementMut < '_ > , context : & mut :: exemel :: serialization :: Context) -> :: core :: result :: Result < () , :: exemel :: serialization :: Error > {
+                (|| -> :: core :: result :: Result < () , :: exemel :: serialization :: Error > {
+                    # [allow (unused_imports , reason = "generated DOM attribute writer imports String only when scalar attributes are present")] use __exemel_derive_to_xml___exemelflattenfields___exemel_derive_flatten_write_record_8a4ff2bd9c13498c_99d87b5b232758c0 :: String ;
+                    :: core :: result :: Result :: Ok (())
+                }) () ? ;
+                if true {
+                    < First as :: exemel :: serialization :: derive_support :: field_routing :: ToXmlElementFields > :: append_attributes (& self . first , elem , context) . map_err (| error | error . at_field ("first")) ? ;
+
+                } if true {
+                    < Second as :: exemel :: serialization :: derive_support :: field_routing :: ToXmlElementFields > :: append_attributes (& self . second , elem , context) . map_err (| error | error . at_field ("second")) ? ;
+
+                } :: core :: result :: Result :: Ok (())
+            } fn append_content (& self , elem : & mut :: exemel :: dom :: ElementMut < '_ > , context : & mut :: exemel :: serialization :: Context) -> :: core :: result :: Result < () , :: exemel :: serialization :: Error > {
+                (|| -> :: core :: result :: Result < () , :: exemel :: serialization :: Error > {
+                    # [allow (unused_imports , reason = "generated DOM content writer imports String only when scalar content is present")] use __exemel_derive_to_xml___exemelflattenfields___exemel_derive_flatten_write_record_8a4ff2bd9c13498c_99d87b5b232758c0 :: String ;
+                    :: core :: result :: Result :: Ok (())
+                }) () ? ;
+                if true {
+                    < First as :: exemel :: serialization :: derive_support :: field_routing :: ToXmlElementFields > :: append_content (& self . first , elem , context) . map_err (| error | error . at_field ("first")) ? ;
+
+                } if true {
+                    < Second as :: exemel :: serialization :: derive_support :: field_routing :: ToXmlElementFields > :: append_content (& self . second , elem , context) . map_err (| error | error . at_field ("second")) ? ;
+
+                } :: core :: result :: Result :: Ok (())
+            }
+        } impl :: exemel :: serialization :: ToXmlElement for Record where First : :: exemel :: serialization :: derive_support :: field_routing :: ToXmlElementFields , Second : :: exemel :: serialization :: derive_support :: field_routing :: ToXmlElementFields {
+            const ROOT_LOCAL : :: core :: option :: Option < & 'static str >= :: core :: option :: Option :: None ;
+            const ROOT_NAMESPACE : :: core :: option :: Option < & 'static str >= :: core :: option :: Option :: None ;
+            const ROOT_PREFIX : :: core :: option :: Option < & 'static str >= :: core :: option :: Option :: None ;
+            fn append_xml_element_with_context < '__exemel_borrow > (& self , parent : & '__exemel_borrow mut :: exemel :: dom :: NodeMut < '_ > , name : :: exemel :: model :: XmlName < '_ > , context : & mut :: exemel :: serialization :: Context) -> :: core :: result :: Result < :: exemel :: dom :: ElementMut < '__exemel_borrow > , :: exemel :: serialization :: Error > {
+                const {
+                    :: exemel :: serialization :: derive_support :: field_routing :: validate_static (& [:: exemel :: serialization :: derive_support :: field_routing :: FieldName :: Flatten (& []) , :: exemel :: serialization :: derive_support :: field_routing :: FieldName :: Flatten (< First as :: exemel :: serialization :: derive_support :: field_routing :: ToXmlElementFields > :: NAMES) , :: exemel :: serialization :: derive_support :: field_routing :: FieldName :: Flatten (< Second as :: exemel :: serialization :: derive_support :: field_routing :: ToXmlElementFields > :: NAMES)]) ;
+
+                } let reserved : & [:: exemel :: serialization :: derive_support :: field_routing :: FieldName] = & [:: exemel :: serialization :: derive_support :: field_routing :: FieldName :: Flatten (& []) , :: exemel :: serialization :: derive_support :: field_routing :: FieldName :: Flatten (< First as :: exemel :: serialization :: derive_support :: field_routing :: ToXmlElementFields > :: NAMES) , :: exemel :: serialization :: derive_support :: field_routing :: FieldName :: Flatten (< Second as :: exemel :: serialization :: derive_support :: field_routing :: ToXmlElementFields > :: NAMES)] ;
+                if true {
+                    < First as :: exemel :: serialization :: derive_support :: field_routing :: ToXmlElementFields > :: validate_fields (& self . first , reserved) . map_err (| error | error . at_field ("first")) ? ;
+
+                } if true {
+                    < Second as :: exemel :: serialization :: derive_support :: field_routing :: ToXmlElementFields > :: validate_fields (& self . second , reserved) . map_err (| error | error . at_field ("second")) ? ;
+
+                } context . enter_element () ? ;
+                let result = (| context : & mut :: exemel :: serialization :: Context | {
+                    let parent = parent ;
+                    let mut elem = parent . append_element_ns (name . namespace , name . prefix , name . local) ? ;
+                    {
+                        let elem = & mut elem ;
+                        (|| -> :: core :: result :: Result < () , :: exemel :: serialization :: Error > {
+                            # [allow (unused_imports , reason = "generated DOM attribute writer imports String only when scalar attributes are present")] use __exemel_derive_to_xml___exemelflattenfields___exemel_derive_flatten_write_record_8a4ff2bd9c13498c_99d87b5b232758c0 :: String ;
+                            :: core :: result :: Result :: Ok (())
+                        }) () ? ;
+                        if true {
+                            < First as :: exemel :: serialization :: derive_support :: field_routing :: ToXmlElementFields > :: append_attributes (& self . first , elem , context) . map_err (| error | error . at_field ("first")) ? ;
+
+                        } if true {
+                            < Second as :: exemel :: serialization :: derive_support :: field_routing :: ToXmlElementFields > :: append_attributes (& self . second , elem , context) . map_err (| error | error . at_field ("second")) ? ;
+
+                        }
+                    } :: exemel :: serialization :: derive_support :: field_events :: validate_dom_prefixes (elem . as_ref ()) ? ;
+                    {
+                        let elem = & mut elem ;
+                        (|| -> :: core :: result :: Result < () , :: exemel :: serialization :: Error > {
+                            # [allow (unused_imports , reason = "generated DOM content writer imports String only when scalar content is present")] use __exemel_derive_to_xml___exemelflattenfields___exemel_derive_flatten_write_record_8a4ff2bd9c13498c_99d87b5b232758c0 :: String ;
+                            :: core :: result :: Result :: Ok (())
+                        }) () ? ;
+                        if true {
+                            < First as :: exemel :: serialization :: derive_support :: field_routing :: ToXmlElementFields > :: append_content (& self . first , elem , context) . map_err (| error | error . at_field ("first")) ? ;
+
+                        } if true {
+                            < Second as :: exemel :: serialization :: derive_support :: field_routing :: ToXmlElementFields > :: append_content (& self . second , elem , context) . map_err (| error | error . at_field ("second")) ? ;
+
+                        }
+                    } :: core :: result :: Result :: Ok (elem)
+                }) (context) ;
+                context . leave_element () ;
+                result
+            } fn write_xml_element_with_context (& self , name : :: exemel :: model :: XmlName < '_ > , out : & mut __exemel_derive_flatten_write_record_8a4ff2bd9c13498c :: String , context : & mut :: exemel :: serialization :: Context) -> :: core :: result :: Result < () , :: exemel :: serialization :: Error > {
+                use :: exemel :: serialization :: derive_support :: dom :: {
+                    write_name , esc_attr
+                } ;
+                :: exemel :: serialization :: derive_support :: borrowed_events :: validate_name (name) ? ;
+                const {
+                    :: exemel :: serialization :: derive_support :: field_routing :: validate_static (& [:: exemel :: serialization :: derive_support :: field_routing :: FieldName :: Flatten (& []) , :: exemel :: serialization :: derive_support :: field_routing :: FieldName :: Flatten (< First as :: exemel :: serialization :: derive_support :: field_routing :: ToXmlElementFields > :: NAMES) , :: exemel :: serialization :: derive_support :: field_routing :: FieldName :: Flatten (< Second as :: exemel :: serialization :: derive_support :: field_routing :: ToXmlElementFields > :: NAMES)]) ;
+
+                } let reserved : & [:: exemel :: serialization :: derive_support :: field_routing :: FieldName] = & [:: exemel :: serialization :: derive_support :: field_routing :: FieldName :: Flatten (& []) , :: exemel :: serialization :: derive_support :: field_routing :: FieldName :: Flatten (< First as :: exemel :: serialization :: derive_support :: field_routing :: ToXmlElementFields > :: NAMES) , :: exemel :: serialization :: derive_support :: field_routing :: FieldName :: Flatten (< Second as :: exemel :: serialization :: derive_support :: field_routing :: ToXmlElementFields > :: NAMES)] ;
+                if true {
+                    < First as :: exemel :: serialization :: derive_support :: field_routing :: ToXmlElementFields > :: validate_fields (& self . first , reserved) . map_err (| error | error . at_field ("first")) ? ;
+
+                } if true {
+                    < Second as :: exemel :: serialization :: derive_support :: field_routing :: ToXmlElementFields > :: validate_fields (& self . second , reserved) . map_err (| error | error . at_field ("second")) ? ;
+
+                } context . enter_element () ? ;
+                let __previous_default_namespace = context . has_default_namespace () ;
+                if name . prefix . is_none () {
+                    context . replace_default_namespace (name . namespace . is_some ()) ;
+
+                } let result = (|| {
+                    let start = out . len () ;
+                    out . push ('<') ;
+                    write_name (name . local , name . prefix , out) ;
+                    if let :: core :: option :: Option :: Some (namespace) = name . namespace {
+                        out . push_str (" xmlns") ;
+                        if let :: core :: option :: Option :: Some (prefix) = name . prefix {
+                            out . push (':') ;
+                            out . push_str (prefix) ;
+
+                        } out . push_str ("=\"") ;
+                        esc_attr (namespace , out) ;
+                        out . push ('"') ; } else { out . push_str (" xmlns=\"\"") ;
+
+                    } (|| -> :: core :: result :: Result < () , :: exemel :: serialization :: Error > {
+                        use :: exemel :: serialization :: derive_support :: dom :: * ;
+                        :: core :: result :: Result :: Ok (())
+                    }) () ? ;
+                    if true {
+                        < First as :: exemel :: serialization :: derive_support :: field_routing :: ToXmlElementFields > :: write_attributes (& self . first , out , context) . map_err (| error | error . at_field ("first")) ? ;
+
+                    } if true {
+                        < Second as :: exemel :: serialization :: derive_support :: field_routing :: ToXmlElementFields > :: write_attributes (& self . second , out , context) . map_err (| error | error . at_field ("second")) ? ;
+
+                    } :: exemel :: serialization :: derive_support :: field_events :: finish_header (out , start) ? ;
+                    out . push ('>') ;
+                    (|| -> :: core :: result :: Result < () , :: exemel :: serialization :: Error > {
+                        use :: exemel :: serialization :: derive_support :: dom :: * ;
+                        :: core :: result :: Result :: Ok (())
+                    }) () ? ;
+                    if true {
+                        < First as :: exemel :: serialization :: derive_support :: field_routing :: ToXmlElementFields > :: write_content (& self . first , out , context) . map_err (| error | error . at_field ("first")) ? ;
+
+                    } if true {
+                        < Second as :: exemel :: serialization :: derive_support :: field_routing :: ToXmlElementFields > :: write_content (& self . second , out , context) . map_err (| error | error . at_field ("second")) ? ;
+
+                    } out . push_str ("</") ;
+                    write_name (name . local , name . prefix , out) ;
+                    out . push ('>') ;
+                    :: core :: result :: Result :: Ok (())
+                }) () ;
+                context . replace_default_namespace (__previous_default_namespace) ;
+                context . leave_element () ;
+                result
+            }
+        } const _ : () = {
+            :: exemel :: serialization :: derive_support :: field_routing :: validate_static (& [:: exemel :: serialization :: derive_support :: field_routing :: FieldName :: Flatten (& []) , :: exemel :: serialization :: derive_support :: field_routing :: FieldName :: Flatten (< First as :: exemel :: serialization :: derive_support :: field_routing :: ToXmlElementFields > :: NAMES) , :: exemel :: serialization :: derive_support :: field_routing :: FieldName :: Flatten (< Second as :: exemel :: serialization :: derive_support :: field_routing :: ToXmlElementFields > :: NAMES)]) ;
+
+        } ;
+
+    } ;
+
+} mod to_events {
+    const _ : () = {
+        mod __exemel_derive_to_xml_events___exemelflattenfields___exemel_derive_flatten_source_record_8a4ff2bd9c13498c_63089384a690418c {
+            extern crate alloc ;
+            pub (super) use alloc :: {
+                string :: String , vec :: Vec
+            } ;
+
+        } mod __exemel_derive_flatten_source_record_8a4ff2bd9c13498c {
+            extern crate alloc ;
+            pub (super) use alloc :: string :: String ;
+
+        } impl :: exemel :: serialization :: derive_support :: field_routing :: ToXmlEventsFields for Record where First : :: exemel :: serialization :: derive_support :: field_routing :: ToXmlEventsFields , Second : :: exemel :: serialization :: derive_support :: field_routing :: ToXmlEventsFields {
+            const NAMES : & 'static [:: exemel :: serialization :: derive_support :: field_routing :: FieldName] = {
+                let names : & 'static [:: exemel :: serialization :: derive_support :: field_routing :: FieldName] = & [:: exemel :: serialization :: derive_support :: field_routing :: FieldName :: Flatten (& []) , :: exemel :: serialization :: derive_support :: field_routing :: FieldName :: Flatten (< First as :: exemel :: serialization :: derive_support :: field_routing :: ToXmlEventsFields > :: NAMES) , :: exemel :: serialization :: derive_support :: field_routing :: FieldName :: Flatten (< Second as :: exemel :: serialization :: derive_support :: field_routing :: ToXmlEventsFields > :: NAMES)] ;
+                :: exemel :: serialization :: derive_support :: field_routing :: validate_static (names) ;
+                names
+            } ;
+            fn validate_fields (& self , reserved : & [:: exemel :: serialization :: derive_support :: field_routing :: FieldName]) -> :: core :: result :: Result < () , :: exemel :: serialization :: Error > {
+                if true {
+                    < First as :: exemel :: serialization :: derive_support :: field_routing :: ToXmlEventsFields > :: validate_fields (& self . first , reserved) . map_err (| error | error . at_field ("first")) ? ;
+
+                } if true {
+                    < Second as :: exemel :: serialization :: derive_support :: field_routing :: ToXmlEventsFields > :: validate_fields (& self . second , reserved) . map_err (| error | error . at_field ("second")) ? ;
+
+                } :: core :: result :: Result :: Ok (())
+            } fn fields_source < '__exemel_borrow > (& '__exemel_borrow self , __name : :: exemel :: model :: XmlName < '__exemel_borrow >) -> impl :: exemel :: serialization :: EventSource + '__exemel_borrow {
+                < Self as :: exemel :: serialization :: ToXmlEvents > :: element_source (self , __name)
+            }
+        } impl :: exemel :: serialization :: ToXmlEvents for Record where First : :: exemel :: serialization :: derive_support :: field_routing :: ToXmlEventsFields , Second : :: exemel :: serialization :: derive_support :: field_routing :: ToXmlEventsFields {
+            const ROOT_LOCAL : :: core :: option :: Option < & 'static str >= :: core :: option :: Option :: None ;
+            const ROOT_NAMESPACE : :: core :: option :: Option < & 'static str >= :: core :: option :: Option :: None ;
+            const ROOT_PREFIX : :: core :: option :: Option < & 'static str >= :: core :: option :: Option :: None ;
+            fn element_source < '__exemel_borrow > (& '__exemel_borrow self , __name : :: exemel :: model :: XmlName < '__exemel_borrow >) -> impl :: exemel :: serialization :: EventSource + '__exemel_borrow {
+                const {
+                    :: exemel :: serialization :: derive_support :: field_routing :: validate_static (& [:: exemel :: serialization :: derive_support :: field_routing :: FieldName :: Flatten (& []) , :: exemel :: serialization :: derive_support :: field_routing :: FieldName :: Flatten (< First as :: exemel :: serialization :: derive_support :: field_routing :: ToXmlEventsFields > :: NAMES) , :: exemel :: serialization :: derive_support :: field_routing :: FieldName :: Flatten (< Second as :: exemel :: serialization :: derive_support :: field_routing :: ToXmlEventsFields > :: NAMES)]) ;
+
+                } let __name = __name ;
+                let mut __source_0 = {
+                    let mut __stage = 0usize ;
+                    let mut __index = 0usize ;
+                    let mut __part = 0usize ;
+                    :: exemel :: serialization :: PublicSource :: new (move | __events : & mut :: exemel :: serialization :: EventContext < '_ > | -> :: core :: result :: Result < :: core :: option :: Option < :: exemel :: serialization :: GeneratedEvent > , :: exemel :: serialization :: Error > {
+                        loop {
+                            match __stage {
+                                0 => {
+                                    let context = __events . context () ;
+                                    context . limits () . check (:: exemel :: serialization :: Limit :: Depth , context . depth () . saturating_add (1)) ? ;
+                                    __stage = 1 ;
+                                    let mut __attrs = __exemel_derive_to_xml_events___exemelflattenfields___exemel_derive_flatten_source_record_8a4ff2bd9c13498c_63089384a690418c :: Vec :: new () ;
+                                    return __events . start (__name , __attrs) . map (:: core :: option :: Option :: Some) ;
+
+                                } 1usize => {
+                                    __stage = 2usize ;
+                                    return __events . end (__name) . map (:: core :: option :: Option :: Some) ;
+
+                                } _ => return :: core :: result :: Result :: Ok (:: core :: option :: Option :: None) ,
+                            }
+                        }
+                    })
+                } ;
+                let __include_1 = true ;
+                let mut __source_1 = if __include_1 {
+                    :: exemel :: serialization :: derive_support :: enum_support :: Either :: Left (< First as :: exemel :: serialization :: derive_support :: field_routing :: ToXmlEventsFields > :: fields_source (& self . first , __name))
+                } else {
+                    :: exemel :: serialization :: derive_support :: enum_support :: Either :: Right (:: exemel :: serialization :: ToXmlEvents :: element_source (& () , __name))
+                } ;
+                let __include_2 = true ;
+                let mut __source_2 = if __include_2 {
+                    :: exemel :: serialization :: derive_support :: enum_support :: Either :: Left (< Second as :: exemel :: serialization :: derive_support :: field_routing :: ToXmlEventsFields > :: fields_source (& self . second , __name))
+                } else {
+                    :: exemel :: serialization :: derive_support :: enum_support :: Either :: Right (:: exemel :: serialization :: ToXmlEvents :: element_source (& () , __name))
+                } ;
+                :: exemel :: serialization :: derive_support :: field_events :: source ([& [] , < First as :: exemel :: serialization :: derive_support :: field_routing :: ToXmlEventsFields > :: NAMES , < Second as :: exemel :: serialization :: derive_support :: field_routing :: ToXmlEventsFields > :: NAMES] , move | index , __events | {
+                    match index {
+                        0 => :: exemel :: serialization :: EventSource :: next_event (& mut __source_0 , __events) , 1usize => :: exemel :: serialization :: EventSource :: next_event (& mut __source_1 , __events) . map_err (| error | error . at_field ("first")) , 2usize => :: exemel :: serialization :: EventSource :: next_event (& mut __source_2 , __events) . map_err (| error | error . at_field ("second")) , _ => :: core :: result :: Result :: Ok (:: core :: option :: Option :: None)
+                    }
+                })
+            }
+        } const _ : () = {
+            :: exemel :: serialization :: derive_support :: field_routing :: validate_static (& [:: exemel :: serialization :: derive_support :: field_routing :: FieldName :: Flatten (& []) , :: exemel :: serialization :: derive_support :: field_routing :: FieldName :: Flatten (< First as :: exemel :: serialization :: derive_support :: field_routing :: ToXmlEventsFields > :: NAMES) , :: exemel :: serialization :: derive_support :: field_routing :: FieldName :: Flatten (< Second as :: exemel :: serialization :: derive_support :: field_routing :: ToXmlEventsFields > :: NAMES)]) ;
+
+        } ;
+
+    } ;
+
+}

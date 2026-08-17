@@ -1,0 +1,30 @@
+[package]
+name = "exemel_derive"
+version.workspace = true
+authors.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+documentation = "https://docs.rs/exemel_derive"
+description = "Derive macros for Exemel shape-specialized (de)serialization"
+keywords.workspace = true
+categories.workspace = true
+readme = "README.md"
+include = ["src/**", "README.md", "LICENSE"]
+
+[lib]
+proc-macro = true
+
+[dependencies]
+exemel_derive_impl = { workspace = true }
+
+[dev-dependencies]
+exemel = { workspace = true, features = ["std", "readwrite-dom", "readonly-dom"] }
+
+# The crate has no Cargo features to list.
+[package.metadata.docs.rs]
+rustdoc-args = ["--cfg", "docsrs"]
+
+[lints]
+workspace = true

@@ -1,0 +1,7 @@
+# Use x86-64-v3 code generation for local builds, not a library requirement.
+# memchr selects SIMD at runtime under std and at compile time under no_std.
+[build]
+rustflags = ["-C", "target-cpu=x86-64-v3"]
+
+[alias]
+bench-all = "bench --workspace --all-features"

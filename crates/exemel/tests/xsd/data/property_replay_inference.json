@@ -1,0 +1,15 @@
+{
+  "comments": false,
+  "generator_bytes": [],
+  "kind": "inference",
+  "mode": 0,
+  "oracle": "inference-round-trip / independent-numeric-equality / literal-subtree-v1",
+  "schema": "<schema><pattern><rule context=\"v\"><assert test=\". = '0'\">different</assert></rule></pattern></schema>",
+  "subset_child_index": 1,
+  "values": [
+    0,
+    1
+  ],
+  "version": 1,
+  "xml": "<r><v>0</v><v>1</v></r>"
+}

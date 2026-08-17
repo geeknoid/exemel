@@ -1,0 +1,28 @@
+simple_attributes: "<r a='1'>" start r r empty=false attributes=1 a a 1 namespaces=0 pos=9 depth=1 root=true open=[r] ns=[] pending_end=false pending=0 preserve=false ids=[] idrefs=[] frames=0
+simple_attributes: "<r a='1'/>" start r r empty=true attributes=1 a a 1 namespaces=0 pos=10 depth=1 root=true open=[r] ns=[] pending_end=true pending=0 preserve=false ids=[] idrefs=[] frames=0
+simple_attributes: "<r  a='1'  >" start r r empty=false attributes=1 a a 1 namespaces=0 pos=12 depth=1 root=true open=[r] ns=[] pending_end=false pending=0 preserve=false ids=[] idrefs=[] frames=0
+simple_attributes: "<r\ta = \"x y\"\r\n/>" start r r empty=true attributes=1 a a "x y" namespaces=0 pos=16 depth=1 root=true open=[r] ns=[] pending_end=true pending=0 preserve=false ids=[] idrefs=[] frames=0
+simple_attributes: "<r a='1' b='2'>" start r r empty=false attributes=2 a a 1 b b 2 namespaces=0 pos=15 depth=1 root=true open=[r] ns=[] pending_end=false pending=0 preserve=false ids=[] idrefs=[] frames=0
+simple_attributes: "<r a='1' b='2'/>" start r r empty=true attributes=2 a a 1 b b 2 namespaces=0 pos=16 depth=1 root=true open=[r] ns=[] pending_end=true pending=0 preserve=false ids=[] idrefs=[] frames=0
+simple_attributes: "<r a='1'b='2'>" none pos=2 depth=0 root=false open=[] ns=[] pending_end=false pending=0 preserve=false ids=[] idrefs=[] frames=0
+simple_attributes: "<r a='1' b='2' c='3'>" start r r empty=false attributes=3 a a 1 b b 2 c c 3 namespaces=0 pos=21 depth=1 root=true open=[r] ns=[] pending_end=false pending=0 preserve=false ids=[] idrefs=[] frames=0
+simple_attributes: "<r é='ü' b='2' ö='日本'/>" start r r empty=true attributes=3 "é" "é" "ü" b b 2 "ö" "ö" "日本" namespaces=0 pos=30 depth=1 root=true open=[r] ns=[] pending_end=true pending=0 preserve=false ids=[] idrefs=[] frames=0
+simple_attributes: "<r a='&amp;'>" none pos=2 depth=0 root=false open=[] ns=[] pending_end=false pending=0 preserve=false ids=[] idrefs=[] frames=0
+simple_attributes: "<r xmlns='u'>" start r {u}r empty=false attributes=0 namespaces=1 "" u pos=13 depth=1 root=true open=[r] ns=[""=u] pending_end=false pending=0 preserve=false ids=[] idrefs=[] frames=0
+simple_attributes: "<p:r a='1'>" none pos=4 depth=0 root=false open=[] ns=[] pending_end=false pending=0 preserve=false ids=[] idrefs=[] frames=0
+simple_attributes: "<p:r xmlns:p='u' p:a='1'/>" start p:r {u}r empty=true attributes=1 p:a {u}a 1 namespaces=1 p u pos=26 depth=1 root=true open=[p:r] ns=[p=u] pending_end=true pending=0 preserve=false ids=[] idrefs=[] frames=0
+simple_attributes: "<p:r xmlns:p='u' xml:space='preserve'>" start p:r {u}r empty=false attributes=1 xml:space {http://www.w3.org/XML/1998/namespace}space preserve namespaces=1 p u pos=38 depth=1 root=true open=[p:r+preserve] ns=[p=u] pending_end=false pending=0 preserve=true ids=[] idrefs=[] frames=0
+simple_attributes: "<r xml:id='i' a='1'>" start r r empty=false attributes=2 xml:id {http://www.w3.org/XML/1998/namespace}id i a a 1 namespaces=0 pos=20 depth=1 root=true open=[r] ns=[] pending_end=false pending=0 preserve=false ids=[] idrefs=[] frames=0
+simple_attributes: "<r a='1' xml:lang='en'/>" start r r empty=true attributes=2 a a 1 xml:lang {http://www.w3.org/XML/1998/namespace}lang en namespaces=0 pos=24 depth=1 root=true open=[r] ns=[] pending_end=true pending=0 preserve=false ids=[] idrefs=[] frames=0
+simple_attributes: "<r xmlns:p='u' xmlns:q='u' p:a='1' q:a='2'/>" none pos=2 depth=0 root=false open=[] ns=[] pending_end=false pending=0 preserve=false ids=[] idrefs=[] frames=0
+simple_attributes: "<p:r xmlns:p=''>" none pos=4 depth=0 root=false open=[] ns=[] pending_end=false pending=0 preserve=false ids=[] idrefs=[] frames=0
+simple_attributes: "<p:r xmlns:p='u' p:a='&amp;'>" none pos=4 depth=0 root=false open=[] ns=[] pending_end=false pending=0 preserve=false ids=[] idrefs=[] frames=0
+simple_attributes: "<r>" none pos=2 depth=0 root=false open=[] ns=[] pending_end=false pending=0 preserve=false ids=[] idrefs=[] frames=0
+simple_attributes: "<r a='1' ?" none pos=2 depth=0 root=false open=[] ns=[] pending_end=false pending=0 preserve=false ids=[] idrefs=[] frames=0
+simple_attributes max_attributes=0: "<r a='1' b='2'>" none pos=2 depth=0 root=false open=[] ns=[] pending_end=false pending=0 preserve=false ids=[] idrefs=[] frames=0
+simple_attributes max_attributes=1: "<r a='1' b='2'>" error "resource limit exceeded" "attribute count limit exceeded" pos=9 depth=0 root=false open=[] ns=[] pending_end=false pending=0 preserve=false ids=[] idrefs=[] frames=0
+simple_attributes max_attributes=2: "<r a='1' b='2'>" start r r empty=false attributes=2 a a 1 b b 2 namespaces=0 pos=15 depth=1 root=true open=[r] ns=[] pending_end=false pending=0 preserve=false ids=[] idrefs=[] frames=0
+simple_attributes max_depth=0: "<r a='1'>" error "maximum nesting depth exceeded" "" pos=9 depth=1 root=false open=[] ns=[] pending_end=false pending=0 preserve=false ids=[] idrefs=[] frames=0
+simple_attributes remaining: "<r a='1' b='2'>" start r r empty=false attributes=2 a a 1 b b 2 namespaces=0 pos=15 depth=1 root=true open=[r] ns=[] pending_end=false pending=0 preserve=false ids=[] idrefs=[] frames=0
+simple_attributes remaining: "<r a='1' b='2'/>" start r r empty=true attributes=2 a a 1 b b 2 namespaces=0 pos=16 depth=1 root=true open=[r] ns=[] pending_end=true pending=0 preserve=false ids=[] idrefs=[] frames=0
+reused_buffers: "<r/>" start r r empty=true attributes=0 namespaces=0 pos=4 depth=1 root=true open=[r] ns=[] pending_end=true pending=0 preserve=false ids=[] idrefs=[] frames=0

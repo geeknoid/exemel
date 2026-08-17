@@ -1,0 +1,33 @@
+fn register(criterion: &mut Criterion) {
+    let mut group = criterion.benchmark_group(XPATH_GROUP);
+    register_predicated_descendant_mutable(&mut group);
+    register_predicated_descendant_readonly(&mut group);
+    register_case_nodeset_function_eval(&mut group);
+    register_case_function_number_eval(&mut group);
+    register_case_function_boolean_eval(&mut group);
+    register_case_nodeset_cardinality_scale(&mut group);
+    register_case_axis_eval(&mut group);
+    register_case_reordered_union_first(&mut group);
+    register_case_reordered_union_repeated(&mut group);
+    register_case_predicate_eval(&mut group);
+    register_case_predicate_selectivity_scale(&mut group);
+    register_case_nested_predicate_depth_scale(&mut group);
+    register_case_compile_shapes(&mut group);
+    register_case_compile_descendant_chain(&mut group);
+    register_case_compile_and_evaluate(&mut group);
+    register_case_function_string_eval(&mut group);
+    register_case_translate_mapping_eval(&mut group);
+    register_case_string_search_eval(&mut group);
+    register_case_string_slice_eval(&mut group);
+    register_case_nodeset_eq_nodeset(&mut group);
+    register_case_data_size_scale(&mut group);
+    register_case_string_join_size_scale(&mut group);
+    register_case_data_allocations(&mut group);
+    register_case_string_join_allocations(&mut group);
+    register_case_nodeset_to_string(&mut group);
+    register_case_nodeset_to_number(&mut group);
+    register_case_nodeset_to_boolean(&mut group);
+    register_case_per_context_eval(&mut group);
+    register_case_per_context_step_cycle(&mut group);
+    group.finish();
+}
